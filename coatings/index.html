@@ -230,6 +230,30 @@ body.cmopen #cmPanel{display:flex}
 #cmPanel footer{padding:12px 16px;border-top:1px solid #d8d8d6;display:flex;flex-direction:column;gap:8px}
 #cmPanel .hint{font-size:12px;color:#6b6f75}#cmPanel .note{font-size:12px;color:#1c7c3c}
 body.cmopen #review{left:calc((100% - 380px) / 2)}
+
+/* ---------- Series update, Nov 30: black top nav, larger left column ---------- */
+.hdr{background:#101820;border-bottom:0;padding-right:64px}
+.hdr .home{padding:0 36px 0 64px}
+.hdr nav{border-left:1px solid rgba(255,255,255,.16)}
+.hdr nav button{color:#fff;font-size:var(--l);padding:0 14px}
+.hdr nav button.cur{background:none;color:#E2262D}
+.hdr .util{border-left:1px solid rgba(255,255,255,.16)}
+.hdr .util button{color:#fff;font-size:var(--l);padding:0 0 0 36px}
+.hdr .util button.cur{color:#E2262D}
+.lcol .label{font-size:30px}
+.lcol .detail{font-size:30px;line-height:1.42}
+.lcol .sub{border-top:0;gap:12px;margin-top:36px}
+.lcol .sub button{border:2px solid var(--line);min-height:80px;padding:14px 24px;font-size:30px;line-height:1.2;color:var(--gray);gap:18px}
+.lcol .sub button i{display:none}
+.lcol .sub button.cur{border-color:var(--ink);color:var(--ink)}
+.lcol .ctas{margin-top:12px;padding-top:0}
+.lcol:not(:has(.sub)) .ctas{margin-top:36px}
+.lcol .ctas .tk{height:auto;min-height:80px;flex-grow:1;justify-content:flex-start;text-align:left;line-height:1.2;border:2px solid var(--line);padding:14px 24px;font-size:30px;gap:16px}
+.lcol .ctas .tk img{width:36px;height:36px;flex:none}
+/* four or more sub-menu items: slightly tighter buttons so the column still fits */
+.lcol:has(.sub button:nth-child(4)) .sub{gap:10px}
+.lcol:has(.sub button:nth-child(4)) .sub button,.lcol:has(.sub button:nth-child(4)) .ctas .tk{min-height:68px;padding-top:10px;padding-bottom:10px}
+.lcol:has(.sub button:nth-child(4)) .ctas{margin-top:10px}
 </style>
 </head>
 <body>
@@ -336,9 +360,9 @@ document.documentElement.style.setProperty('--secs', CFG.secs + 's');
 const S = { view: {}, docs: [] };
 let cur = 'attract', curTopic = null;
 
-const header = active => `<header class="hdr"><button class="home" data-go="home" aria-label="Menu"><img src="img/roof-coatings-color.png" alt="GAF Roof Coatings"></button>
+const header = active => `<header class="hdr"><button class="home" data-go="home" aria-label="Menu"><img src="img/roof-coatings-reverse-ol.png" alt="GAF Roof Coatings"></button>
   <nav>${TOPICS.map(t => `<button data-go="${t.id}" class="${active === t.id ? 'cur' : ''}">${t.nav}</button>`).join('')}</nav>
-  <div class="util"><button data-go="map" style="${active === 'map' ? 'background:var(--red);color:#fff' : ''}">Plant map</button></div></header>`;
+  <div class="util"><button data-go="map" class="${active === 'map' ? 'cur' : ''}">Plant map</button></div></header>`;
 
 function rTopic(t) {
   const v = t.views.find(x => x.id === S.view[t.id]) || t.views[0];
