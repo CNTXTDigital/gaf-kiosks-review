@@ -8,3 +8,10 @@ Static review builds of the GAF Commercial trade show kiosks, by Context Digital
 
 No build step. Host the repository root as a static site (Netlify: build command empty, publish directory `.`).
 Review builds include a comments panel; set `COMMENTS = false` in a kiosk's `index.html` for show builds.
+
+## Shared review comments
+`netlify/functions/comments.mjs` serves `/api/comments` and stores comments in Netlify Blobs (one record per comment, per kiosk).
+With a `GITHUB_TOKEN` environment variable set in Netlify, every change is also copied to `comments/<kiosk>.json`
+on the `review-comments` branch (not published), so comments can be read from the repository.
+Each kiosk folder has a `review-resolved.json`: notes from Context on comments that have been actioned, keyed by comment id.
+Reviewers see those comments as resolved, with the note.

@@ -1,0 +1,9 @@
+{
+  "name": "gaf-kiosks-review",
+  "private": true,
+  "type": "module",
+  "description": "Review site for the GAF Commercial trade show kiosks. Static files plus one Netlify Function for shared review comments.",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.12"
+  }
+}

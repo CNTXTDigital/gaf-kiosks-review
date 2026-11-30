@@ -211,7 +211,7 @@ body.cmopen #cmPanel{display:flex}
 #cmPanel .item.done{border-left-color:#7a7f86;opacity:.7}#cmPanel .item.hi{box-shadow:0 0 0 2px #F5C400}
 #cmPanel .item .meta{font-size:12px;color:#6b6f75;margin-top:6px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 #cmPanel .item .meta a{color:#101820;text-decoration:underline;cursor:pointer}
-#cmPanel .item p{margin:0;white-space:pre-wrap}#cmPanel .num{display:inline-block;min-width:22px;height:22px;border-radius:11px;background:#D71920;color:#fff;font-weight:700;font-size:12px;text-align:center;line-height:22px;margin-right:8px}
+#cmPanel .item p{margin:0;white-space:pre-wrap}#cmPanel .item p.ctx{margin-top:8px;padding:8px 10px;background:#eef6f0;border-radius:4px;font-size:13px;color:#1c5a2e}#cmPanel .num{display:inline-block;min-width:22px;height:22px;border-radius:11px;background:#D71920;color:#fff;font-weight:700;font-size:12px;text-align:center;line-height:22px;margin-right:8px}
 #cmPanel .item.done .num{background:#7a7f86}
 #cmPanel .all a{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #e1e1de;color:#101820;text-decoration:none;cursor:pointer}#cmPanel .all a.cur{font-weight:700}
 #cmPanel footer{padding:12px 16px;border-top:1px solid #d8d8d6;display:flex;flex-direction:column;gap:8px}
@@ -629,7 +629,36 @@ loadDir().then(() => writeFiles(true));
 const COMMENTS = true;
 const CM_KEY = 'gafk-tpo-comments', CM_NAME = 'gafk-tpo-reviewer';
 let CM = (() => { try { return JSON.parse(localStorage.getItem(CM_KEY)) || []; } catch (e) { return []; } })();
-let cmDraft = null, cmHi = null, cmLastKey = '', cmMsg = '';
+let cmDraft = null, cmHi = null, cmLastKey = '', cmMsg = '', cmPending = [];
+/* Shared mode: on the hosted review site, comments live on the server (/api/comments) so every reviewer sees them.
+   Anywhere else (offline copy, Claude preview) they stay in this browser. review-resolved.json holds Context's notes on what was changed. */
+const CM_KIOSK = 'tpo'; let CM_SHARED = false, CTX = {};
+const cmDone = c => !!(c.resolved || (CTX[c.id] && !c.reopen));
+async function cmApi(method, body, qs = '') {
+  const r = await fetch('/api/comments?kiosk=' + CM_KIOSK + qs, { method, cache: 'no-store', headers: body ? { 'content-type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined });
+  if (!r.ok) throw new Error('HTTP ' + r.status); return r.json();
+}
+function cmLocal() { try { return JSON.parse(localStorage.getItem(CM_KEY)) || []; } catch (e) { return []; } }
+async function cmLoad(quiet) {
+  if (!/^https?:$/.test(location.protocol)) return;
+  try {
+    const j = await cmApi('GET'); if (!Array.isArray(j.comments)) return;
+    const del = new Set(CM.filter(c => c.del).map(c => c.id)), first = !CM_SHARED;
+    CM_SHARED = true; CM = j.comments.map(c => del.has(c.id) ? { ...c, del: true } : c);
+    if (first) cmPending = cmLocal().filter(c => !CM.some(x => x.id === c.id));
+    cmPins(); if (!(quiet && (cmDraft || $('#cmPanel').contains(document.activeElement)))) cmPanel();
+  } catch (e) {}
+}
+async function cmLoadCtx() { try { const r = await fetch('review-resolved.json', { cache: 'no-store' }); if (r.ok) { const j = await r.json(); CTX = j.resolved || {}; cmRefresh(); } } catch (e) {} }
+async function cmPut(list) {
+  list = [].concat(list).map(({ del, ...c }) => c);
+  if (!CM_SHARED) return cmSave();
+  try { await cmApi('POST', { comments: list }); } catch (e) { cmMsg = 'Couldn’t reach the comment server. Check your connection and try again.'; }
+}
+async function cmRemove(id) {
+  if (!CM_SHARED) return cmSave();
+  try { await cmApi('DELETE', null, '&id=' + encodeURIComponent(id)); } catch (e) { cmMsg = 'Couldn’t reach the comment server. Check your connection and try again.'; }
+}
 const cmEsc = x => String(x ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 function cmSave() { try { localStorage.setItem(CM_KEY, JSON.stringify(CM)); } catch (e) {} }
 function cmName() { try { return localStorage.getItem(CM_NAME) || ''; } catch (e) { return ''; } }
@@ -643,13 +672,13 @@ function cmScreen() {
 function cmOrder(key) { return CM.filter(c => c.screen === key).sort((a, b) => a.t < b.t ? -1 : 1); }
 function cmPins() {
   const { key } = cmScreen(), list = cmOrder(key);
-  $('#cm').innerHTML = list.map((c, i) => `<button class="pin ${c.resolved ? 'done' : ''} ${cmHi === c.id ? 'hi' : ''}" data-cm-pin="${c.id}" style="left:${c.x}px;top:${c.y}px" title="${cmEsc(c.text)}"><b>${i + 1}</b></button>`).join('')
+  $('#cm').innerHTML = list.map((c, i) => `<button class="pin ${cmDone(c) ? 'done' : ''} ${cmHi === c.id ? 'hi' : ''}" data-cm-pin="${c.id}" style="left:${c.x}px;top:${c.y}px" title="${cmEsc(c.text)}"><b>${i + 1}</b></button>`).join('')
     + (cmDraft && cmDraft.screen === key ? `<span class="pin draft" style="left:${cmDraft.x}px;top:${cmDraft.y}px"><b>+</b></span>` : '');
 }
 function cmPanel() {
   if (!document.body.classList.contains('cmopen')) return;
   const sc = cmScreen(), list = cmOrder(sc.key), name = cmName();
-  const screens = {}; CM.forEach(c => { (screens[c.screen] = screens[c.screen] || { label: c.label, n: 0, open: 0 }).n++; if (!c.resolved) screens[c.screen].open++; });
+  const screens = {}; CM.forEach(c => { (screens[c.screen] = screens[c.screen] || { label: c.label, n: 0, open: 0 }).n++; if (!cmDone(c)) screens[c.screen].open++; });
   const placing = document.body.classList.contains('cplace');
   $('#cmPanel').innerHTML = `<header><b>Review comments</b><button data-cm="close" aria-label="Close comments">×</button></header>
   <div class="body">
@@ -658,17 +687,18 @@ function cmPanel() {
     ${cmDraft ? `<div><h4>New comment</h4><textarea data-cm-text placeholder="What should change here?"></textarea><div class="row" style="margin-top:8px"><button class="btn red" data-cm="post">Save comment</button><button class="btn ghost" data-cm="cancel">Cancel</button></div></div>`
       : `<div class="row"><button class="btn red" data-cm="place">${placing ? 'Click a spot on the screen…' : '+ Add a comment'}</button>${placing ? '<button class="btn ghost" data-cm="cancel">Cancel</button>' : ''}</div>
          <p class="hint" style="margin:-6px 0 0">${placing ? 'Click where your comment applies. A numbered pin marks the spot.' : 'Use the kiosk as normal to reach any screen, then add a comment.'}</p>`}
-    ${list.length ? `<div style="display:flex;flex-direction:column;gap:8px">${list.map((c, i) => `<div class="item ${c.resolved ? 'done' : ''} ${cmHi === c.id ? 'hi' : ''}" data-cm-item="${c.id}"><p><span class="num">${i + 1}</span>${cmEsc(c.text)}</p>
-      <div class="meta"><span>${cmEsc(c.author || 'Anonymous')} · ${new Date(c.t).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}</span><a data-cm-res="${c.id}">${c.resolved ? 'Reopen' : 'Resolve'}</a>${c.del ? `<a data-cm-del2="${c.id}" style="color:#D71920">Delete it</a><a data-cm-keep="${c.id}">Keep</a>` : `<a data-cm-del="${c.id}">Delete</a>`}</div></div>`).join('')}</div>` : (cmDraft ? '' : '<p class="hint" style="margin:0">No comments on this screen yet.</p>')}
+    ${list.length ? `<div style="display:flex;flex-direction:column;gap:8px">${list.map((c, i) => `<div class="item ${cmDone(c) ? 'done' : ''} ${cmHi === c.id ? 'hi' : ''}" data-cm-item="${c.id}"><p><span class="num">${i + 1}</span>${cmEsc(c.text)}</p>${CTX[c.id] ? `<p class="ctx"><b>Context Digital:</b> ${cmEsc(CTX[c.id])}</p>` : ''}
+      <div class="meta"><span>${cmEsc(c.author || 'Anonymous')} · ${new Date(c.t).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}</span><a data-cm-res="${c.id}">${cmDone(c) ? 'Reopen' : 'Resolve'}</a>${c.del ? `<a data-cm-del2="${c.id}" style="color:#D71920">Delete it</a><a data-cm-keep="${c.id}">Keep</a>` : `<a data-cm-del="${c.id}">Delete</a>`}</div></div>`).join('')}</div>` : (cmDraft ? '' : '<p class="hint" style="margin:0">No comments on this screen yet.</p>')}
     <div class="all"><h4>All screens (${CM.length} comment${CM.length === 1 ? '' : 's'})</h4>${Object.keys(screens).length ? Object.entries(screens).sort((a, b) => a[1].label < b[1].label ? -1 : 1).map(([k, v]) => `<a data-cm-go="${cmEsc(k)}" class="${k === sc.key ? 'cur' : ''}"><span>${cmEsc(v.label)}</span><span>${v.open} open${v.n > v.open ? ` · ${v.n - v.open} resolved` : ''}</span></a>`).join('') : '<p class="hint" style="margin:0">None yet.</p>'}</div>
   </div>
   <footer><div class="row"><button class="btn" data-cm="export">Export comments</button><button class="btn ghost" data-cm="import">Import…</button><button class="btn ghost" data-cm="text">Save as text</button></div>
-    ${cmMsg ? `<span class="note">${cmEsc(cmMsg)}</span>` : '<span class="hint">Export saves a file of every comment. Email it to Context Digital. Import loads a file someone sent you.</span>'}
+    ${cmPending.length ? `<button class="btn red" data-cm="share-local">Share ${cmPending.length} comment${cmPending.length === 1 ? '' : 's'} saved in this browser</button>` : ''}
+    ${cmMsg ? `<span class="note">${cmEsc(cmMsg)}</span>` : CM_SHARED ? '<span class="hint"><b>Shared:</b> everyone with this link sees these comments as soon as they’re saved. Export is only needed for your own copy.</span>' : '<span class="hint">Saved in this browser only. Export saves a file of every comment to email to Context Digital. Import loads a file someone sent you.</span>'}
     <input type="file" accept=".json,application/json" data-cm-file hidden></footer>`;
   const ta = $('#cmPanel [data-cm-text]'); if (ta) ta.focus();
 }
 function cmRefresh() { cmPins(); cmPanel(); }
-function cmOpen(on) { document.body.classList.toggle('cmopen', on); document.body.classList.toggle('cmon', on); if (!on) { document.body.classList.remove('cplace'); cmDraft = null; } $('#cmBtn').classList.toggle('on', on); fit(); cmRefresh(); bump(); }
+function cmOpen(on) { if (on && CM_SHARED) cmLoad(); document.body.classList.toggle('cmopen', on); document.body.classList.toggle('cmon', on); if (!on) { document.body.classList.remove('cplace'); cmDraft = null; } $('#cmBtn').classList.toggle('on', on); fit(); cmRefresh(); bump(); }
 function cmGo(key) {
   const k = key.replace('+talk', ''), [t, v] = k.split(':');
   go(t); if (v && curTopic) { S.view[curTopic.id] = v; rerender(); }
@@ -683,7 +713,7 @@ const cmStamp = () => new Date().toISOString().slice(0, 10);
 const cmFileName = ext => `GAF-TPO-kiosk-comments_${(cmName() || 'reviewer').replace(/[^\w-]+/g, '-')}_${cmStamp()}.${ext}`;
 function cmText() {
   const by = {}; CM.forEach(c => (by[c.label] = by[c.label] || []).push(c));
-  return `GAF EverGuard TPO kiosk: review comments\nExported ${new Date().toLocaleString()}\n\n` + Object.keys(by).sort().map(l => `${l}\n` + by[l].sort((a, b) => a.t < b.t ? -1 : 1).map((c, i) => `  ${i + 1}. ${c.text.replace(/\n/g, '\n     ')}\n     ${c.author || 'Anonymous'}, ${new Date(c.t).toLocaleString()}${c.resolved ? ' (resolved)' : ''}`).join('\n')).join('\n\n') + '\n';
+  return `GAF EverGuard TPO kiosk: review comments\nExported ${new Date().toLocaleString()}\n\n` + Object.keys(by).sort().map(l => `${l}\n` + by[l].sort((a, b) => a.t < b.t ? -1 : 1).map((c, i) => `  ${i + 1}. ${c.text.replace(/\n/g, '\n     ')}\n     ${c.author || 'Anonymous'}, ${new Date(c.t).toLocaleString()}${cmDone(c) ? ' (resolved)' : ''}${CTX[c.id] ? `\n     Context Digital: ${CTX[c.id]}` : ''}`).join('\n')).join('\n\n') + '\n';
 }
 if (COMMENTS) {
   $('#cmBtn').onclick = () => cmOpen(!document.body.classList.contains('cmopen'));
@@ -703,16 +733,19 @@ if (COMMENTS) {
     if (d.cm === 'close') return cmOpen(false);
     if (d.cm === 'place') { cmDraft = null; document.body.classList.add('cplace'); }
     if (d.cm === 'cancel') { cmDraft = null; document.body.classList.remove('cplace'); }
-    if (d.cm === 'post') { const t = ($('#cmPanel [data-cm-text]').value || '').trim(); if (!t) return; CM.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), ...cmDraft, text: t, author: cmName(), t: new Date().toISOString(), resolved: false }); cmDraft = null; cmSave(); }
-    if (d.cmRes) { const c = CM.find(x => x.id === d.cmRes); if (c) { c.resolved = !c.resolved; cmSave(); } }
+    let changed = false;
+    if (d.cm === 'post') { const t = ($('#cmPanel [data-cm-text]').value || '').trim(); if (!t) return; const c = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), ...cmDraft, text: t, author: cmName(), t: new Date().toISOString(), resolved: false }; CM.push(c); cmDraft = null; await cmPut(c); changed = true; }
+    if (d.cmRes) { const c = CM.find(x => x.id === d.cmRes); if (c) { if (cmDone(c)) { c.resolved = false; if (CTX[c.id]) c.reopen = true; } else { c.resolved = true; c.reopen = false; } await cmPut(c); changed = true; } }
     if (d.cmDel) { const c = CM.find(x => x.id === d.cmDel); if (c) c.del = true; }
     if (d.cmKeep) { const c = CM.find(x => x.id === d.cmKeep); if (c) delete c.del; }
-    if (d.cmDel2) { CM = CM.filter(x => x.id !== d.cmDel2); cmSave(); }
+    if (d.cmDel2) { CM = CM.filter(x => x.id !== d.cmDel2); await cmRemove(d.cmDel2); changed = true; }
+    if (d.cm === 'share-local') { await cmPut(cmPending); if (!cmMsg) { cmMsg = `Shared ${cmPending.length} comments.`; cmPending = []; try { localStorage.removeItem(CM_KEY); } catch (er) {} } changed = true; }
     if (d.cmGo) return cmGo(d.cmGo);
     if (d.cmItem && !d.cmRes && !e.target.closest('a')) cmHi = cmHi === d.cmItem ? null : d.cmItem;
     if (d.cm === 'export') { await cmDownload(cmFileName('json'), JSON.stringify({ kiosk: 'GAF EverGuard TPO', exported: new Date().toISOString(), comments: CM.map(({ del, ...c }) => c) }, null, 2), 'application/json'); cmMsg = 'Exported ' + CM.length + ' comments.'; }
     if (d.cm === 'text') { await cmDownload(cmFileName('txt'), cmText(), 'text/plain'); cmMsg = 'Saved as text.'; }
     if (d.cm === 'import') return $('#cmPanel [data-cm-file]').click();
+    if (changed && CM_SHARED) { const m = cmMsg; await cmLoad(); cmMsg = m; }
     cmRefresh();
   });
   $('#cmPanel').addEventListener('change', async e => {
@@ -720,12 +753,14 @@ if (COMMENTS) {
     if (e.target.matches('[data-cm-file]') && e.target.files[0]) {
       try { const j = JSON.parse(await e.target.files[0].text()), inc = (j.comments || j).filter(c => c && c.id && c.screen && c.text); let n = 0;
         inc.forEach(c => { const i = CM.findIndex(x => x.id === c.id); if (i < 0) { CM.push(c); n++; } else CM[i] = { ...CM[i], ...c }; });
-        cmSave(); cmMsg = `Imported ${inc.length} comments (${n} new).`; } catch (er) { cmMsg = 'That file could not be read.'; }
+        await cmPut(inc); if (!cmMsg) cmMsg = `Imported ${inc.length} comments (${n} new).`; if (CM_SHARED) { const m = cmMsg; await cmLoad(); cmMsg = m; } } catch (er) { cmMsg = 'That file could not be read.'; }
       cmRefresh();
     }
   });
   $('#cmPanel').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey) && e.target.matches('[data-cm-text]')) $('#cmPanel [data-cm="post"]').click(); e.stopPropagation(); });
   // follow the reviewer around the kiosk: redraw pins when the screen changes
+  cmLoad(); cmLoadCtx();
+  setInterval(() => { if (CM_SHARED && document.body.classList.contains('cmopen') && !document.hidden) cmLoad(true); }, 15000);
   setInterval(() => { const k = cmScreen().key; if (k !== cmLastKey) { cmLastKey = k; if (cmDraft && cmDraft.screen !== k) cmDraft = null; cmHi = null; cmRefresh(); } }, 250);
 } else { $('#cmBtn').remove(); $('#cm').remove(); $('#cmPanel').remove(); }
 document.fonts.ready.then(() => go(location.hash.slice(1) || 'attract'));
