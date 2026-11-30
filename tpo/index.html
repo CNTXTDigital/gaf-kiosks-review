@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAF EverGuard TPO Kiosk — Design preview</title>
+<style>
+@font-face{font-family:Adventor;src:url(fonts/adventor-regular.woff2) format('woff2');font-weight:400}
+@font-face{font-family:Adventor;src:url(fonts/adventor-bold.woff2) format('woff2');font-weight:700}
+:root{--h1:54px;--h2:44px;--h3:32px;--l:26px;--m:22px;--s:18px;--red:#D71920;--ink:#101820;--gray:#636466;--line:#E2E1DE;--bg:#F4F4F2}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#2b2e33;overflow:hidden;font-family:Adventor,'Century Gothic',sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;background:#fff;overflow:hidden;transform-origin:0 0}
+.scr{position:absolute;inset:0;display:none}.scr.on{display:block}
+h1,h2,h3,p{margin:0}
+.fade{animation:fade .5s ease both}@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.reveal{animation:reveal .9s cubic-bezier(.2,.7,.2,1) both}@keyframes reveal{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+
+/* ---------- header: anchored topic menu ---------- */
+.hdr{position:absolute;left:0;right:0;top:0;height:112px;display:flex;align-items:stretch;border-bottom:1px solid var(--line);background:#fff;z-index:5}
+.hdr .home{display:flex;align-items:center;gap:18px;padding:0 32px 0 48px;border:0;background:none}
+.hdr .home img{height:54px}
+.hdr .home span{font-size:var(--m);font-weight:700;color:var(--red);white-space:nowrap}
+.hdr nav{display:flex;flex-grow:1;border-left:1px solid var(--line)}
+.hdr nav button{flex:1 1 auto;white-space:nowrap;border:0;background:none;font-size:var(--m);padding:0 22px;transition:background .25s,color .25s;position:relative;color:var(--ink);font-weight:700}
+.hdr nav button.cur{background:var(--red);color:#fff;font-weight:700}
+
+.hdr .util{display:flex;border-left:1px solid var(--line)}
+.hdr .util button{white-space:nowrap;border:0;background:none;padding:0 30px;font-size:var(--m);font-weight:700;display:flex;align-items:center;gap:12px}
+.hdr .util .take{background:var(--red);color:#fff;padding:0 30px}
+
+/* ---------- topic screen: statement left, media right ---------- */
+.topic{position:absolute;top:112px;left:0;right:0;bottom:0;display:grid;grid-template-columns:700px 1fr}
+.lcol{padding:64px 64px 52px;display:flex;flex-direction:column;min-height:0;position:relative;z-index:2}
+.label{font-size:var(--m);font-weight:700;color:var(--red);line-height:1.3}
+.state{margin-top:16px;font-size:var(--h1);line-height:1.08;font-weight:700;letter-spacing:-.01em}
+.detail{margin-top:26px;font-size:var(--l);line-height:1.5;color:var(--gray)}
+.sub{margin-top:32px;display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.sub button{display:flex;align-items:center;gap:20px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;padding:17px 0;font-size:var(--m);color:var(--gray)}
+.sub button i{width:14px;height:14px;background:#CBC9C7;flex-shrink:0}
+.sub button.cur{color:var(--ink);font-weight:700}.sub button.cur i{background:var(--red)}
+.sub button .k{margin-left:auto;font-size:var(--s);font-weight:700;color:var(--gray);opacity:.8}
+.ctas{margin-top:auto;display:flex;gap:14px;padding-top:28px}
+.ctas button{height:84px;border:0;font-size:var(--m);font-weight:700;padding:0 32px}
+.ctas .talk{background:var(--ink);color:#fff;flex-grow:1}
+.ctas .tk{background:#fff;border:2px solid var(--ink);display:flex;align-items:center;gap:14px}
+.ctas .tk img{width:44px;height:44px}
+.rcol{position:relative;background:var(--bg);overflow:hidden}
+.full{position:absolute;inset:0}.full img,.full video{width:100%;height:100%;object-fit:cover;display:block}
+.split{position:absolute;inset:0;display:grid;grid-template-rows:1fr auto}
+.split .m{position:relative;overflow:hidden}.split .m img,.split .m video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.split .t{background:#fff;padding:48px 64px 52px}
+.kicker{font-size:var(--h3);font-weight:700;line-height:1.2}
+.list{margin-top:22px;display:grid;gap:14px 48px}
+.list div{position:relative;padding-left:28px;font-size:var(--m);line-height:1.35}
+.list div:before{content:'';position:absolute;left:0;top:.42em;width:12px;height:12px;background:var(--red)}
+.vid{position:absolute;inset:0;background:#fff;display:flex;flex-direction:column;gap:0;padding:64px 56px 48px}
+.vid video{width:100%;aspect-ratio:16/9;object-fit:cover;background:#000;flex-shrink:0;border:1px solid var(--line);border-top:0}
+.vid .cap{order:-1;border:1px solid var(--line);border-bottom:0;background:var(--bg);padding:34px 40px 36px;color:var(--ink);font-size:var(--h2);line-height:1.12;font-weight:700;display:flex;justify-content:space-between;align-items:baseline;gap:40px}
+.vid .cap b{font:inherit}
+.vid .cap span{color:var(--gray);font-weight:400;font-size:var(--m);white-space:nowrap}
+.sheet{position:absolute;inset:0;padding:48px 64px;display:flex;gap:32px;align-items:center;justify-content:center}
+.sheet button{border:0;padding:0;background:#fff;box-shadow:0 10px 40px rgba(16,24,32,.14);height:100%;display:flex}
+.sheet img{height:100%;width:auto;display:block}
+.frame{position:absolute;border:solid #fff;pointer-events:none}
+.tag{display:inline-block;background:var(--red);color:#fff;font-size:var(--m);font-weight:700;padding:10px 16px}
+.slot{position:absolute;inset:0;background:var(--ink);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;text-align:center}
+.slot b{font-size:var(--h3)}.slot span{font-size:var(--m);color:#B1B3B3;max-width:640px;line-height:1.45}
+
+.dscroll{position:absolute;inset:0;overflow-y:auto;padding:56px 96px 120px;display:flex;flex-direction:column;gap:40px;scrollbar-width:thin}
+.dscroll img{width:100%;display:block;background:#fff;box-shadow:0 10px 40px rgba(16,24,32,.14)}
+.dhint{position:absolute;right:40px;bottom:32px;background:var(--ink);color:#fff;font-size:var(--s);font-weight:700;padding:12px 18px;pointer-events:none}
+.subhead{font-size:var(--h2);line-height:1.12;font-weight:700;letter-spacing:-.005em}
+.railwrap{position:absolute;inset:0;display:grid;grid-template-columns:1fr 460px}
+.rm{position:relative;overflow:hidden}.rm img,.rm video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rail{background:var(--bg);border-left:1px solid var(--line);padding:64px 44px 52px;display:flex;flex-direction:column;gap:30px;overflow:hidden}
+.rail img{mix-blend-mode:multiply}
+.callout2{position:relative;display:flex;flex-direction:column;align-items:flex-start;font-size:var(--m);line-height:1.2;font-weight:700;white-space:nowrap;z-index:1}.callout2 i{display:block;width:2px;background:var(--ink);margin-left:0;position:relative}.callout2 i:after{content:'';position:absolute;left:-5px;bottom:-6px;width:12px;height:12px;border-radius:50%;background:var(--ink)}.callout2 span{margin-bottom:10px}.callout2.up span{margin:10px 0 0}.callout2.up i:after{bottom:auto;top:-6px}
+.callout{position:absolute;display:flex;align-items:center;gap:14px;font-size:var(--m);line-height:1.2;font-weight:700;white-space:nowrap}.callout i{display:block;height:2px;background:currentColor;position:relative}.callout i:before{content:'';position:absolute;left:-6px;top:-5px;width:12px;height:12px;border-radius:50%;background:var(--ink)}
+.rail .kicker{font-size:var(--h3)}
+.rail .list{margin-top:0;grid-template-columns:1fr;gap:22px}.rail .list div{font-size:var(--m)}
+.rail .pull{font-size:var(--h2);line-height:1.12;font-weight:700}
+/* ---------- home ---------- */
+#home .hero{position:absolute;top:112px;left:0;right:0;height:300px;display:grid;grid-template-columns:780px 1fr}
+#home .hero .t{padding:52px 64px;display:flex;flex-direction:column;justify-content:center}
+#home .hero h1{font-size:var(--h1);line-height:1;font-weight:700;color:var(--red)}
+#home .hero p{margin-top:16px;font-size:var(--h3);font-weight:700}
+#home .hero .ph{position:relative;overflow:hidden}
+#home .hero .ph video{width:100%;height:100%;object-fit:cover;display:block}
+#home .grid{position:absolute;top:112px;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:1px;background:var(--line);border-top:1px solid var(--line)}
+.card{border:0;background:#fff;display:grid;grid-template-columns:250px 1fr;text-align:left;padding:0;overflow:hidden}
+.card .ph{position:relative;overflow:hidden}.card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card:active .ph img{transform:scale(1.04)}
+#home .card:nth-child(-n+3) .ph img{inset:0 0 12px 0;height:calc(100% - 12px)}#home .card:nth-child(n+4) .ph img{inset:12px 0 0 0;height:calc(100% - 12px)}
+.card .tx{padding:44px 40px 40px;display:flex;flex-direction:column}
+.card .p{font-size:var(--m);line-height:1.2;font-weight:700;color:var(--red)}
+.card h3{margin-top:16px;font-size:38px;line-height:1.12;font-weight:700}
+.card .go{margin-top:auto;font-size:var(--m);font-weight:700;display:flex;align-items:center;gap:12px}
+.card .go:before{content:'';width:12px;height:12px;background:var(--red)}
+.card .new{position:absolute;left:0;top:0;background:var(--red);color:#fff;font-size:var(--s);font-weight:700;padding:8px 14px;z-index:2}
+
+/* ---------- attract: copy beside video ---------- */
+#attract{background:var(--red);color:#fff}
+#attract .l{position:absolute;left:0;top:0;bottom:0;width:900px;padding:72px 88px;display:flex;flex-direction:column;background:var(--red);z-index:2;transition:width 1.1s cubic-bezier(.65,0,.25,1)}
+#attract .logo{position:absolute;left:88px;top:72px;height:114px;transition:all 1.1s cubic-bezier(.65,0,.25,1)}
+#attract .foot{transition:opacity .5s .9s}
+#attract.intro .foot{transition:none}
+#attract.intro .l,#attract.outro .l{width:1920px}
+#attract.outro .q,#attract.outro .a,#attract.outro .foot,#attract.outro .logo{opacity:0;transition:opacity .35s}
+#attract .logo.nt{transition:none}
+#attract .lead{position:absolute;left:332px;top:262px;font-size:132px;line-height:1;letter-spacing:-.01em;white-space:nowrap;font-weight:400;color:#fff;opacity:0;transform:translateY(24px);transition:opacity .3s,transform .3s;pointer-events:none}
+#attract.intro .lead{opacity:1;transform:none;transition:opacity .6s .6s,transform .8s .6s cubic-bezier(.2,.7,.2,1)}
+#attract.intro .logo{left:330px;top:470px;height:200px}
+#attract.intro .q,#attract.intro .a,#attract.intro .foot{opacity:0}
+#attract.intro .logo{animation:logoIn .9s cubic-bezier(.2,.7,.2,1) both}@keyframes logoIn{from{opacity:0;transform:translateX(220px)}to{opacity:1;transform:none}}
+#attract .lead{display:none}
+#attract .mq{position:absolute;left:0;top:476px;width:max-content;display:none;align-items:center;gap:44px;white-space:nowrap;font-size:132px;line-height:1;color:#fff;will-change:transform}
+#attract .mq img{height:188px;width:1386px;display:block;flex:none}#attract .mq span{flex:none}
+#attract.mqrun .mq{display:flex;animation:mq var(--mqd,3s) both,mqf var(--mqd,3s) linear both}
+/* fades up where the TPO logo does, travels until the whole GAF Commercial logo is in view, then picks up speed and fades as the TPO logo arrives */
+@keyframes mq{0%{transform:translateX(550px);animation-timing-function:linear}66%{transform:translateX(var(--mqa,-340px));animation-timing-function:cubic-bezier(.4,.14,.9,.6)}100%{transform:translateX(var(--mqx,-1500px))}}
+@keyframes mqf{0%{opacity:0}22%{opacity:1}68%{opacity:1}92%,100%{opacity:0}}
+#attract.mqon .logo{opacity:0;animation:none}
+#attract .q{width:724px;margin-top:194px;font-size:60px;line-height:1.08;font-weight:700}
+#attract .q span,#attract .a span{display:inline-block;opacity:0;transform:translateY(.45em);transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1)}
+#attract .in span{opacity:1;transform:none}
+#attract .a{width:724px;margin-top:36px;font-size:60px;line-height:1.1;font-weight:400}
+#attract .foot{position:absolute;left:88px;right:88px;bottom:72px;display:flex;align-items:center;justify-content:space-between}
+#attract .touch{display:flex;align-items:center;gap:18px;font-size:26px;font-weight:700}
+#attract .touch i{width:22px;height:22px;border:3px solid #fff;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{background:#fff}}
+#attract .ticks{display:flex;gap:10px}#attract .ticks span{width:96px;height:6px;background:rgba(255,255,255,.35);overflow:hidden}#attract .ticks b{display:block;height:100%;width:0;background:#fff}#attract .ticks .done b{width:100%}#attract .ticks .cur b{animation:fill var(--secs,11s) linear both}@keyframes fill{from{width:0}to{width:100%}}
+#attract .r{position:absolute;left:900px;right:0;top:0;bottom:0;background:#000;overflow:hidden}
+#attract .r .m{position:absolute;inset:0;opacity:0;transition:opacity .9s}#attract .r .m.on{opacity:1}
+#attract .r video,#attract .r img{width:100%;height:100%;object-fit:cover}
+#attract .r img.kb{animation:kb 11s linear both}@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.12)}}
+#attract .r .badge{position:absolute;right:48px;bottom:48px;background:#fff;color:var(--ink);font-size:20px;font-weight:700;padding:14px 20px}
+
+/* ---------- documents, map, modal ---------- */
+.docs{position:absolute;top:112px;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 600px}
+.docs .l{padding:64px}
+.dl{margin-top:36px;display:grid;grid-template-columns:1fr 1fr;gap:0 48px;border-top:1px solid var(--line)}
+.dl button{display:flex;align-items:center;gap:20px;border:0;border-bottom:1px solid var(--line);background:none;padding:22px 0;text-align:left}
+.dl i{width:40px;height:40px;border:3px solid #CBC9C7;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-weight:700}
+.dl .on i{background:var(--red);border-color:var(--red)}
+.dl b{display:block;font-size:var(--l);line-height:1.2}.dl small{display:block;margin-top:4px;font-size:var(--m);color:var(--gray)}
+.docs .r{background:var(--bg);padding:64px;display:flex;flex-direction:column;align-items:center;gap:28px;text-align:center}
+.docs .r img{width:360px;height:360px;padding:28px;background:#fff}
+#modal{position:absolute;inset:0;background:rgba(16,24,32,.6);display:none;align-items:center;justify-content:center;z-index:20}#modal.on{display:flex}
+#modal .box{width:1240px;background:#fff;padding:52px 56px;display:flex;flex-direction:column;gap:26px}
+#modal .em{height:86px;border:3px solid var(--ink);display:flex;align-items:center;padding:0 24px;font-size:var(--h3);font-weight:700}
+#modal .em.ph{color:#B1B3B3;font-weight:400}#modal .em i{width:3px;height:44px;background:var(--red);margin-left:4px;animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+#modal .chipb{height:60px;padding:0 24px;border:2px solid #CBC9C7;background:#fff;font-size:var(--m);font-weight:600}#modal .chipb.on{background:var(--ink);border-color:var(--ink);color:#fff}
+#modal .kb{display:flex;flex-direction:column;gap:8px;background:var(--bg);padding:14px}#modal .kb div{display:flex;gap:8px}
+#modal .kb button{flex:1;height:64px;border:0;background:#fff;font-size:var(--l);box-shadow:0 1px 0 #CBC9C7}#modal .kb button:active{background:var(--red);color:#fff}
+#modal .kb .w2{flex:2;font-size:var(--m);font-weight:700}#modal .kb .w3{flex:3;font-size:var(--m);font-weight:700}
+#modal input{display:block;width:100%;margin-top:8px;height:72px;border:2px solid #CBC9C7;font:inherit;font-size:var(--l);padding:0 20px}
+#modal label{font-size:var(--m);font-weight:700}
+#modal .row{display:flex;gap:14px;margin-top:12px}#modal .row button{height:80px;border:0;font-size:var(--m);font-weight:700;padding:0 36px}
+#lb{position:absolute;inset:0;background:rgba(16,24,32,.94);display:none;z-index:25;flex-direction:column;align-items:center;justify-content:center;gap:20px}#lb.on{display:flex}
+#lb .f{max-width:1760px;max-height:930px;overflow:auto;background:#fff}#lb img{display:block;max-width:1760px}
+#lb video{max-width:1700px;max-height:900px;display:none}
+#lb button{height:64px;padding:0 36px;border:0;background:#fff;font-size:var(--m);font-weight:700}
+
+sup.reg{font-size:.5em;line-height:0;vertical-align:.75em;margin-left:.03em}
+/* ---------- admin ---------- */
+#admin{position:absolute;inset:0;background:var(--bg);z-index:40;display:none;overflow:hidden}#admin.on{display:block}
+#admin .ah{height:112px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 48px}
+#admin .ah b{font-size:var(--h3)}#admin .ah button{height:64px;padding:0 32px;border:0;background:#fff;color:var(--ink);font-size:var(--m);font-weight:700}
+#admin .ab{display:grid;grid-template-columns:640px 1fr;gap:32px;padding:36px 48px;height:968px}
+#admin .card2{background:#fff;padding:28px 32px;display:flex;flex-direction:column;gap:14px}
+#admin h3{margin:0;font-size:var(--l)}#admin .row2{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#admin .opt{height:52px;padding:0 20px;border:2px solid #CBC9C7;background:#fff;font-size:var(--s);font-weight:700}#admin .opt.on{background:var(--ink);border-color:var(--ink);color:#fff}
+#admin input{height:52px;border:2px solid #CBC9C7;font:inherit;font-size:var(--m);padding:0 14px;width:100%}
+#review #idleBtn{white-space:nowrap}#admin .lbl{line-height:1.35;font-size:var(--s);color:var(--gray)}#admin .stat{display:flex;flex-direction:column}#admin .stat b{font-size:var(--h2);line-height:1}#admin .stat span{font-size:var(--s);color:var(--gray)}
+#admin .bars2 div{display:grid;grid-template-columns:260px 1fr 60px;gap:12px;align-items:center;font-size:var(--s);margin-bottom:8px}#admin .bars2 i{height:18px;background:var(--red);display:block}
+#admin .act{height:56px;padding:0 22px;border:0;background:var(--ink);color:#fff;font-size:var(--s);font-weight:700}#admin .act.ghost2{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+#admin .warn{color:var(--red);font-weight:700}
+#pin{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:24px}#pin .dots{display:flex;gap:18px}#pin .dots i{width:26px;height:26px;border:3px solid var(--ink)}#pin .dots i.f{background:var(--ink)}
+#pin .pad{display:grid;grid-template-columns:repeat(3,120px);gap:12px}#pin .pad button{height:100px;border:0;background:#fff;font-size:var(--h2);font-weight:700}
+/* ---------- review aids (not part of the kiosk) ---------- */
+.src{display:none;margin-top:18px;font-size:var(--s);line-height:1.4;color:#8A5A00;background:#FFF4D6;padding:8px 12px;align-self:flex-start}
+body.srcs .src{display:block}
+body.srcs .nw{background:#FFE9A8;box-shadow:0 0 0 4px #FFE9A8}
+body.srcs .card .src{position:absolute;right:16px;bottom:30px;margin:0}
+#review{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);display:flex;gap:4px;padding:6px;background:#101820;z-index:50;font:600 12px/1 system-ui,sans-serif;border-radius:4px}
+#review button{border:0;background:#2b2e33;color:#fff;padding:7px 9px;font:inherit;border-radius:3px;white-space:nowrap}
+body.cmopen #review{left:calc((100% - 380px) / 2)}
+#review button.on{background:#D71920}#review span{color:#B1B3B3;padding:7px 6px}
+/* ---------- review comments (review builds only) ---------- */
+#cm{position:absolute;inset:0;z-index:48;pointer-events:none;display:none}body.cmon #cm{display:block}
+body.cplace #cm{pointer-events:auto;cursor:crosshair;background:rgba(16,24,32,.06)}
+#cm .pin{position:absolute;width:52px;height:52px;margin:-52px 0 0 -4px;border:0;padding:0;background:none;pointer-events:auto;cursor:pointer}
+#cm .pin b{position:absolute;left:0;top:0;width:52px;height:52px;border-radius:50% 50% 50% 0;background:#D71920;color:#fff;font:700 24px/52px system-ui,sans-serif;text-align:center;box-shadow:0 3px 10px rgba(0,0,0,.35);border:3px solid #fff}
+#cm .pin.done b{background:#7a7f86}#cm .pin.draft b{background:#101820}#cm .pin.hi b{outline:5px solid #F5C400}
+#cmPanel{position:fixed;top:0;right:0;bottom:0;width:380px;background:#f6f6f5;border-left:1px solid #d8d8d6;z-index:60;display:none;flex-direction:column;font:14px/1.4 system-ui,sans-serif;color:#101820}
+body.cmopen #cmPanel{display:flex}
+#cmPanel header{padding:14px 16px;background:#101820;color:#fff;display:flex;align-items:center;justify-content:space-between}#cmPanel header b{font-size:15px}
+#cmPanel header button{background:none;border:0;color:#fff;font-size:20px;cursor:pointer}
+#cmPanel .body{flex:1;overflow:auto;padding:14px 16px;display:flex;flex-direction:column;gap:14px}
+#cmPanel h4{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#6b6f75}
+#cmPanel input,#cmPanel textarea{width:100%;box-sizing:border-box;border:1px solid #c9c9c6;border-radius:4px;padding:8px 10px;font:inherit;background:#fff}
+#cmPanel textarea{min-height:96px;resize:vertical}
+#cmPanel .btn{border:0;border-radius:4px;padding:8px 12px;font:600 13px system-ui,sans-serif;cursor:pointer;background:#101820;color:#fff}
+#cmPanel .btn.red{background:#D71920}#cmPanel .btn.ghost{background:#fff;color:#101820;border:1px solid #c9c9c6}
+#cmPanel .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#cmPanel .scrn{background:#fff;border:1px solid #e1e1de;border-radius:4px;padding:10px 12px;font-weight:600}
+#cmPanel .item{background:#fff;border:1px solid #e1e1de;border-left:4px solid #D71920;border-radius:4px;padding:10px 12px;cursor:pointer}
+#cmPanel .item.done{border-left-color:#7a7f86;opacity:.7}#cmPanel .item.hi{box-shadow:0 0 0 2px #F5C400}
+#cmPanel .item .meta{font-size:12px;color:#6b6f75;margin-top:6px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#cmPanel .item .meta a{color:#101820;text-decoration:underline;cursor:pointer}
+#cmPanel .item p{margin:0;white-space:pre-wrap}#cmPanel .num{display:inline-block;min-width:22px;height:22px;border-radius:11px;background:#D71920;color:#fff;font-weight:700;font-size:12px;text-align:center;line-height:22px;margin-right:8px}
+#cmPanel .item.done .num{background:#7a7f86}
+#cmPanel .all a{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #e1e1de;color:#101820;text-decoration:none;cursor:pointer}#cmPanel .all a.cur{font-weight:700}
+#cmPanel footer{padding:12px 16px;border-top:1px solid #d8d8d6;display:flex;flex-direction:column;gap:8px}
+#cmPanel .hint{font-size:12px;color:#6b6f75}#cmPanel .note{font-size:12px;color:#1c7c3c}
+</style>
+</head>
+<body>
+<div id="stage">
+<section class="scr" id="attract" aria-label="Touch to start"></section>
+<section class="scr" id="home"></section>
+<section class="scr" id="topic"></section>
+<section class="scr" id="docs"></section>
+<section class="scr" id="map"></section>
+<div id="modal" role="dialog" aria-modal="true"><div class="box" id="m-box"></div></div>
+<div id="admin" role="dialog" aria-modal="true" aria-label="Kiosk admin"></div>
+<div id="cm" aria-hidden="true"></div>
+<div id="lb" role="dialog" aria-modal="true"><div class="f"><img id="lb-img" alt=""></div><video id="lb-vid" controls playsinline></video><button data-act="lb-close">Close</button></div>
+</div>
+<aside id="cmPanel" aria-label="Review comments"></aside>
+<div id="review"><span>Preview</span><button data-go="attract">Loop</button><button data-go="home">Menu</button>
+<button data-go="recover">Recover</button><button data-go="qs15">QS15</button><button data-go="aerosols">Aerosols</button><button data-go="tape">Tape</button><button data-go="shield">MembraneShield</button><button data-go="sa">SA TPO</button><button data-go="map">Map</button><button data-go="docs">Docs</button>
+<button id="origBtn">2026 original</button><button id="cmBtn">Comments</button><button id="adminBtn">Admin</button><button id="idleBtn">Idle reset: off</button></div>
+<script>
+const $ = s => document.querySelector(s);
+const SRC = {
+  k: '2026 TPO kiosk',
+  rm: '2026 Repair & Maintenance kiosk',
+  loop: '2026 TPO attract loop',
+  g: 'GAF concept sketch (IRE kiosk)',
+  fb: 'GAF feedback, Nov 2026',
+  n: 'NEW: needs GAF approval'
+};
+const src = (...k) => `<p class="src">Copy: ${k.map(x => SRC[x] || x).join(' · ')}</p>`;
+const QR = 'img/qr.png';
+
+/* Topics, in the order GAF gave. head = GAF's new menu headline. Everything else is lifted from the source named. */
+const TOPICS = [
+  { id: 'recover', nav: 'TPO Recover', label: 'Recover with EverGuard® Fleece-Back TPO', card: 'img/recover-photo.jpg',
+    head: 'Skip the tear-off and re-cover straight over the old roof',
+    detail: 'Add years to a roof’s life in a fraction of the time and expense of a full reroof, by recovering with GAF EverGuard® Fleece-back single-ply TPO or PVC membrane.',
+    srcs: ['fb', 'k'], docs: [0, 1, 2, 3],
+    views: [
+      { id: 'why', n: 'Why recover with fleece-back?', orig: 'img/orig/fb_tpo4.jpg',
+        r: () => `<video src="vid/loop-recover.mp4" poster="img/loop-recover.jpg" autoplay muted loop playsinline></video>`,
+        rail: () => `<p class="subhead">Why recover with fleece-back membrane?</p><div class="list"><div>Reduces material</div><div>Offers increased protection against punctures</div><div>Easy to apply</div><div>Prevents potential bleed-through</div><div>Eliminate putting fasteners</div></div>` },
+      { id: 'fb', n: 'EverGuard® TPO Fleece-Back', orig: 'img/orig/fb_tpo1.jpg',
+        r: () => `<img src="img/fleece-photo.jpg" alt="Crew walking a new EverGuard Fleece-Back TPO roof" style="object-position:center 30%">`,
+        rail: () => `<p class="subhead">EverGuard® TPO Fleece-Back</p><span class="tag" style="background:#1D295B;align-self:flex-start;margin-top:-8px">Available in 60, 80, 100, 115 and 135 versions</span>
+        ${[['Simplified Installation', ['Faster systems; easy to install', 'Less material to order and handle']], ['Great for Recovers', ['Either mechanically attach or LRF over mod bit', 'Eliminates the need for separation sheets or cover boards']], ['Great for New Roofs', ['When applied using 2 part canister LRF adhesive the installation is substantially faster than traditional bucket adhesives']]].map(([h, l]) => `<div><p class="kicker" style="font-size:var(--m)">${h}</p><div class="list" style="margin-top:10px">${l.map(x => `<div>${x}</div>`).join('')}</div></div>`).join('')}` },
+      { id: 'tot', n: 'TPO over TPO', k: 'New', railW: 540,
+        r: () => `<div style="position:absolute;inset:0;background:#fff;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:40px 0 40px 8px">
+          <div class="fade" style="position:relative;width:640px;animation-delay:.1s">
+            <div class="callout2" style="width:calc(52% + 1px);align-items:flex-end"><span style="color:var(--red)">New smooth EverGuard® TPO</span><i style="height:64px"></i></div>
+            <img src="img/tpo-over-tpo-assembly.jpg" alt="Roof assembly: new smooth EverGuard TPO adhered over the existing TPO roof" style="position:relative;inset:auto;width:640px;height:auto;display:block">
+            <div class="callout2 up" style="margin-left:34%"><i style="height:312px;margin-top:-252px"></i><span>Existing TPO stays in place</span></div>
+          </div></div>`,
+        rail: () => `<div><span class="tag">Industry Exclusive</span><p class="subhead" style="margin-top:22px">TPO Smooth over TPO</p><p style="margin-top:18px;font-size:var(--m);line-height:1.45;color:var(--gray)">A new, industry-first membrane solution specifically developed for direct TPO-over-TPO recover applications.</p><p style="margin-top:14px;font-size:var(--m);font-weight:700;color:var(--red)">Labor-saving. Cost-effective</p></div>
+          <div style="margin-top:auto"><p class="kicker" style="font-size:var(--l)">Why recover with smooth EverGuard® TPO-over-TPO?</p><div class="list" style="margin-top:16px"><div>Get a new Guarantee at a lower cost</div><div>Minimize disruption and reduce labor</div><div>Virtually universal application</div></div></div>${src('g')}` },
+      { id: 'hail', n: 'Very Severe Hail TPO Assembly Options', orig: 'img/hail.jpg', r: () => `<div style="position:absolute;inset:0;background:#fff;padding:64px 40px 48px 56px;display:grid;grid-template-rows:auto 1fr 1fr;row-gap:24px">
+        <p class="subhead">Which GAF Hail System meets your roofing needs?</p>
+        ${[0, 1].map(r => `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:start;align-content:center">${HAIL.slice(r * 3, r * 3 + 3).map((c, k) => c ? `<figure class="fade" style="margin:0;animation-delay:${(r * 3 + k) * .06}s"><img src="img/hail-${r * 3 + k + 1}.jpg" alt="" style="width:100%;display:block"><figcaption style="margin-top:10px;font-size:var(--s);line-height:1.35;font-weight:700;text-align:center">${c}</figcaption></figure>` : `<div class="fade" style="animation-delay:.3s;display:flex;align-items:center;justify-content:center;gap:24px"><img src="img/hail-qr.png" alt="QR code to view all GAF hail systems" style="width:150px;height:150px"><p style="font-size:var(--h3);line-height:1.15;font-weight:700">Visit to<br>view all</p></div>`).join('')}</div>`).join('')}</div>` },
+      { id: 'ds', n: 'Fleece-Back data sheet', r: () => docScroll(['img/fb-ds-1.jpg', 'img/fb-ds-2.jpg'], 'EverGuard Fleece-Back TPO data sheet') }
+    ] },
+  { id: 'qs15', nav: 'Quick Spray 15', label: 'EverGuard® TPO Quick Spray Adhesive 15', card: 'img/qs-canister-clean.jpg', isNew: true,
+    head: 'Get more adhesive coverage than the industry standard',
+    detail: '<span class="nw">15 squares of coverage in the same size canister. 50% longer between changeovers, fewer canisters up and down the roof, and nothing new to learn.</span>',
+    srcs: ['fb', 'n'], docs: [4],
+    views: [
+      { id: 'more', n: 'More squares per canister', k: 'New', bleed: true, r: () => `<div style="position:absolute;inset:0;display:grid;grid-template-columns:1fr 440px">
+        <div class="fade" style="position:relative;background:#fff"><img src="img/qs-canister-clean.jpg" alt="EverGuard TPO Quick Spray Adhesive canister with hose and spray gun" style="position:absolute;right:-26px;top:50%;height:836px;transform:translateY(-48%)"></div>
+        <div style="display:grid;grid-template-rows:1fr 1fr;position:relative;z-index:1">
+        <div class="fade" style="background:var(--red);color:#fff;padding:48px 52px;display:flex;flex-direction:column;justify-content:flex-end"><p style="font-size:240px;line-height:.78;font-weight:700;letter-spacing:-.03em">15</p><p style="margin-top:26px;font-size:var(--h3);font-weight:700">squares per canister</p></div>
+        <div class="fade" style="animation-delay:.15s;background:var(--bg);padding:48px 52px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden"><svg aria-hidden="true" style="position:absolute;left:0;top:0;width:440px;height:484px" viewBox="0 0 440 484"><path d="M-2,104 C110,190 250,300 300,360 C350,420 250,440 180,410 C110,380 40,300 -2,268" fill="none" stroke="#101820" stroke-width="16" stroke-linecap="round" opacity=".09"/></svg><p style="position:relative;font-size:240px;line-height:.78;font-weight:700;letter-spacing:-.03em;color:#CBC9C7">10</p><p style="position:relative;margin-top:26px;font-size:var(--h3);font-weight:700;color:var(--gray)">the current canister</p></div></div></div>` },
+      { id: 'film', n: 'QS15 on the Roof Video', k: 'New', r: () => `<div class="slot"><svg width="96" height="96" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" fill="#D71920"/><path d="M17 13 L32 22 L17 31 Z" fill="#fff"/></svg><b>QS15 film</b><span>From the South Carolina shoot, now in edit. It drops in here, and its footage replaces the still in the loop.</span></div>` }
+    ] },
+  { id: 'aerosols', nav: 'Aerosols', label: 'Industry First Aerosol Accessories', card: 'img/card-aerosol.jpg',
+    head: 'Stop hauling heavy canisters up the ladder',
+    detail: 'Lightweight aerosol primer, cleaner, and adhesives do the job of heavy canisters and buckets, at a fraction of the weight, with no time-consuming hose or brush cleaning.',
+    srcs: ['fb', 'rm'], docs: [5],
+    views: [
+      { id: 'line', n: 'The aerosol line', orig: 'img/orig/ts_tpo9.jpg',
+        r: () => `<img src="img/hero-aerosol.jpg" alt="Spraying EverGuard TPO Quick Spray Adhesive LV50 from an aerosol can" style="object-position:center 40%">`,
+        rail: () => `<p class="pull">Less equipment, less cleanup and faster job completion!</p><div style="margin-top:auto;flex:1 1 0;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:12px">${['EverGuard® TPO Quick Spray Adhesive', 'EverGuard® TPO Quick Spray Adhesive LV50', 'EverGuard® TPO Primer', 'TPO Red Primer', 'EverGuard® TPO Seam Cleaner', 'SeamGuard™ PVC Membrane Cleaner'].map((n, k) => `<img class="fade" src="img/can-${k + 1}.jpg" alt="${n}" style="width:100%;height:100%;min-height:0;object-fit:contain;display:block;animation-delay:${k * .05}s">`).join('')}</div>` }
+    ] },
+  { id: 'tape', nav: 'Cover Tape', label: 'Industry First Primerless Cover Tape', card: 'img/tape-photo.jpg',
+    head: 'Eliminate primer and flash-off wait times on seams',
+    detail: 'Save time and labor costs with industry’s first primerless, self-adhered TPO cover tape. Used for stripping-in TPO end laps and edge metal, the factory-built, easy-to-install GAF EverGuard® TPO Primerless Cover Tape reduces risk of leaks and callbacks, and helps create a uniform aesthetic.',
+    srcs: ['fb', 'k'], docs: [6],
+    views: [
+      { id: 'tape', n: 'Primerless TPO Cover Tape', orig: 'img/orig/ts_tpo7.jpg',
+        r: () => `<img src="img/tape-photo.jpg" alt="Rolling Primerless TPO Cover Tape onto a seam" style="object-position:center 40%"><div class="frame" style="left:250px;top:250px;width:420px;height:420px;border-width:12px"></div>`,
+        rail: () => `<p class="pull">No primer to apply, no waiting for flash-off. Just peel, stick, roll.</p><img class="fade" src="img/tape-roll.jpg" alt="Roll of EverGuard Primerless TPO Cover Tape" style="width:100%;flex:1 1 0;min-height:0;object-fit:contain;animation-delay:.1s"><div><p style="font-size:80px;line-height:.9;font-weight:700;color:var(--red)">6″x100′</p><p style="margin-top:12px;font-size:var(--l);font-weight:700">rolls</p></div>` }
+    ] },
+  { id: 'shield', nav: 'MembraneShield', label: 'EverGuard® TPO with MembraneShield Temporary Dirt-Blocking Film', card: 'img/ms-photo.jpg',
+    head: 'Peel back the film and walk away from a spotless roof',
+    detail: 'MembraneShield is monolayer protective sheet that is factory applied and designed to keep the TPO clean during installations.',
+    srcs: ['fb', 'k'], docs: [7, 8],
+    views: [
+      { id: 'ov', n: 'Overview Video', r: () => `<div class="vid"><video src="vid/ms-15s.mp4" poster="img/poster-ms-15s.jpg" controls autoplay playsinline></video><div class="cap"><b>Overview Video</b><span>0:21</span></div></div>` },
+      { id: 'fb', n: 'Product Features and Benefits', orig: 'img/orig/tpo_ms_3.jpg',
+        r: () => `<img src="img/ms-photo.jpg" alt="Peeling MembraneShield film off white TPO">`,
+        rail: () => `<p class="subhead">Product Features and Benefits</p><div class="list" style="gap:14px">${['Great for tear offs and recovers where foot traffic can easily make a white roof dirty before the installation is completed', 'The monolayer MembraneShield is designed to be left on during installation of the roof and to be removed after installation is completed', 'Ideal for roofs that are highly visible', 'Removing a factory applied monolayer sheet is easier and less time consuming than finding a water source to get to your roof, dealing with the labor to clean the roof after installation, and understanding where the runoff goes after the cleaning', 'MembraneShield is available on EverGuard® TPO Smooth 60 mil and 80 mil, and EverGuard TPO Fleece Back 60 mil'].map(x => `<div style="line-height:1.32">${x}</div>`).join('')}</div>`, railW: 680 },
+      { id: 'ds', n: 'Data Sheet', r: () => docScroll(['img/ms-sellsheet.jpg'], 'MembraneShield data sheet') },
+      { id: 'rir', n: 'Roofing it Right: Installation Video', r: () => `<div class="vid"><video src="vid/ms-roofing-it-right.mp4" poster="img/poster-ms-roofing-it-right.jpg" controls playsinline></video><div class="cap"><b>Roofing it Right: Installation of EverGuard® TPO Membrane Shield</b><span>Video</span></div></div>` }
+    ] },
+  { id: 'sa', nav: 'SA TPO', label: 'EverGuard® Self-Adhered TPO', card: 'img/sa-poster-promo.jpg',
+    head: 'Peel, stick, and roll—no buckets, odors, or wait times',
+    detail: '', srcs: ['fb', 'k'], docs: [9],
+    views: [
+      { id: 'intro', n: 'Self-Adhered TPO Intro Video', r: () => `<div class="vid"><video src="vid/sa-promo.mp4" poster="img/sa-poster-promo.jpg" controls autoplay playsinline></video><div class="cap"><b>Self-Adhered TPO Intro</b><span>Video</span></div></div>` },
+      { id: 'tl', n: 'Adhesive Installation Timelapse Comparison Video', r: () => `<div class="vid"><video src="vid/sa-comparison.mp4" poster="img/sa-poster-comparison.jpg" controls playsinline></video><div class="cap"><b>Adhesive Installation Timelapse Comparison</b><span>Video</span></div></div>` },
+      { id: 'rir', n: 'Roofing it Right: Product Overview Video', r: () => `<div class="vid"><video src="vid/sa-overview.mp4" poster="img/sa-poster-overview.jpg" controls playsinline></video><div class="cap"><b>Roofing it Right: Self-Adhered Product Overview</b><span>Video</span></div></div>` }
+    ] }
+];
+const HAIL = ['Adhered EverGuard® TPO 60 mil Fleece-back Membrane over adhered 5/8” DEXcell FA VSH™ Glass Mat Roof Board', 'Adhered EverGuard® TPO 60 mil Fleece-back Membrane over adhered 5/8” DensDeck® StormX™ Prime Roof Board', 'Adhered EverGuard® TPO 60 mil Smooth Membrane over adhered 5/8” DEXcell FA VSH™ Glass Mat Roof Board', 'Adhered EverGuard® TPO 80 mil Fleece-back Membrane over simultaneously fastened 5/8” DEXcell FA VSH™ Glass Mat Roof Board', 'Adhered EverGuard® TPO 60 mil Fleece-back Membrane over simultaneously fastened 7/16” OSB', null];
+const docScroll = (pages, alt) => `<div class="dscroll">${pages.map((f, i) => `<img src="${f}" alt="${alt}, page ${i + 1}">`).join('')}</div><span class="dhint">Scroll to read</span>`;
+const BYID = Object.fromEntries(TOPICS.map(t => [t.id, t]));
+const DOCS = [['Data sheet', 'EverGuard® TPO Fleece-Back'], ['Brochure', 'Re-roof with Fleeceback'], ['Brochure', 'TPO over TPO'], ['Assemblies', 'GAF Hail Systems'], ['Data sheet', 'TPO Quick Spray Adhesive'], ['Product page', 'EverGuard® Aerosols'], ['Product page', 'Primerless TPO Cover Tape'], ['Data sheet', 'MembraneShield'], ['Video', 'Roofing it Right: MembraneShield'], ['Video', 'Roofing it Right: Self-Adhered TPO']];
+/* ---------- kiosk settings (admin), saved on this kiosk ---------- */
+const CFG_KEY = 'gafk-tpo-settings';
+const CFG = Object.assign({ kiosk: 'TPO-01', show: 'Show name', idle: 60, secs: 11, pin: '2026' }, (() => { try { return JSON.parse(localStorage.getItem(CFG_KEY)) || {}; } catch (e) { return {}; } })());
+function saveCfg() { try { localStorage.setItem(CFG_KEY, JSON.stringify(CFG)); } catch (e) {} }
+const LOOP_ALL = [   // client copy, Nov 30
+  { id: 'shield', go: 'shield', label: 'MembraneShield', q: 'Tired of scrubbing brand-new white TPO before handoff?', a: 'Install it. Peel it. Walk away. Factory-applied dirt-blocking film keeps roofs spotless up to 90&nbsp;days.', m: '<video src="vid/loop-ms.mp4" muted loop playsinline></video>', s: 'loop' },
+  { id: 'extreme', go: 'home', label: 'EverGuard Extreme', q: 'What kills standard TPO in extreme heat?', a: 'Heat aging. EverGuard Extreme® is built for high-temp, high-UV roofs where standard TPO taps out.', m: '<img class="kb" src="img/recover-photo.jpg" alt="">', s: 'n', badge: 'Placeholder: EverGuard Extreme footage needed' },
+  { id: 'recover', go: 'recover', label: 'TPO Recover', q: 'Why pay for a tear-off when the deck is dry?', a: 'Skip the dumpster. Recover directly over existing roofs to cut labor, landfill costs, and building disruption.', m: '<video src="vid/loop-recover.mp4" muted loop playsinline></video>', s: 'loop' },
+  { id: 'qs15', go: 'qs15', label: 'Quick Spray 15', q: 'Still burning crew hours with buckets and rollers?', a: 'Spray, flash, roll. QS15 cuts adhesive labor in half with fast, consistent spray coverage.', m: '<video src="vid/loop-qs15.mp4" muted loop playsinline></video>', s: 'n', badge: 'Placeholder: rough drone clip from the South Carolina shoot' }
+];
+if (!Array.isArray(CFG.loopOff)) CFG.loopOff = [];
+const LOOP = LOOP_ALL.filter(c => !CFG.loopOff.includes(c.id)).length ? LOOP_ALL.filter(c => !CFG.loopOff.includes(c.id)) : LOOP_ALL;
+document.documentElement.style.setProperty('--secs', CFG.secs + 's');
+
+const S = { view: {}, docs: [] };
+let cur = 'attract', curTopic = null;
+
+const header = active => `<header class="hdr"><button class="home" data-go="home" aria-label="Menu"><img src="img/everguard-tpo-color.png" alt="GAF EverGuard TPO Single-Ply Roofing Systems"></button>
+  <nav>${TOPICS.map(t => `<button data-go="${t.id}" class="${active === t.id ? 'cur' : ''}">${t.nav}</button>`).join('')}</nav>
+  <div class="util"><button data-go="map" style="${active === 'map' ? 'background:var(--red);color:#fff' : ''}">Plant map</button></div></header>`;
+
+function rTopic(t) {
+  const v = t.views.find(x => x.id === S.view[t.id]) || t.views[0];
+  return header(t.id) + `<div class="topic"><div class="lcol fade">
+    <h1 class="state" style="margin-top:0">${t.head}</h1><p class="label" style="margin-top:40px">${t.label}</p>${t.detail ? `<p class="detail" style="margin-top:10px">${t.detail}</p>` : ''}
+    ${t.views.length > 1 ? `<div class="sub">${t.views.map(x => `<button data-view="${x.id}" class="${x === v ? 'cur' : ''}"><i></i><span>${x.n}</span>${x.k ? `<span class="k">${x.k}</span>` : ''}</button>`).join('')}</div>` : ''}
+    ${src(...t.srcs.map(s => s === 'fb' ? 'Headline: ' + SRC.fb : s === 'n' ? SRC.n : 'Body: ' + SRC[s]))}
+    <div class="ctas"><button class="talk" data-act="talk">Talk to GAF</button><button class="tk" data-act="take" data-t="${t.id}"><img src="${QR}" alt="">Take it with you</button></div></div>
+    <div class="rcol fade" style="animation-delay:.08s${v.bleed ? ';overflow:visible;background:#fff' : ''}">${v.rail ? `<div class="railwrap"${v.railW ? ` style="grid-template-columns:1fr ${v.railW}px"` : ''}><div class="rm">${v.r()}</div><aside class="rail">${v.rail()}</aside></div>` : v.r()}</div></div>`;
+}
+function rHome() {
+  return header() + `
+    <div class="grid">${TOPICS.map((t, i) => `<button class="card fade" data-go="${t.id}" style="animation-delay:${i * .05}s;position:relative"><span class="ph">${t.isNew ? '<span class="new">New</span>' : ''}<img src="${t.card}" alt=""></span>
+    <span class="tx"><span class="p">${t.label.replace(/ Temporary Dirt-Blocking Film| Adhesive 15/, m => m === ' Adhesive 15' ? ' 15' : '').replace('Spray 15', 'Spray&nbsp;15')}</span><h3>${t.head.replace(/(\S+-\S+)/g, '<span style="white-space:nowrap">$1</span>')}</h3><span class="go">See how</span></span><p class="src">Headline: GAF feedback</p></button>`).join('')}</div>`;
+}
+function rDocs() {
+  const n = S.docs.length;
+  return header('docs') + `<div class="docs"><div class="l"><p class="label">Take it with you</p><h1 class="state" style="margin-top:12px">Tap what you want. Scan once.</h1>
+    <div class="dl">${DOCS.map(([k, t], i) => `<button data-doc="${i}" class="${S.docs.includes(i) ? 'on' : ''}"><i>${S.docs.includes(i) ? '✓' : ''}</i><span><b>${t}</b><small>${k}</small></span></button>`).join('')}</div></div>
+    <div class="r"><p style="font-size:var(--h2);font-weight:700;line-height:1.15">${n ? n + (n === 1 ? ' item' : ' items') + ' ready' : 'Pick what to take'}</p><img src="${QR}" alt="QR code" style="opacity:${n ? 1 : .2}">
+    <p style="font-size:var(--m);line-height:1.45;color:var(--gray)">Scan with your phone camera. Everything you picked opens on one page, with a way to reach your GAF rep.</p>
+    <p class="src">QR points to gaf.com for now; the landing page is still to build</p>
+    <button data-act="talk" style="margin-top:auto;width:100%;height:84px;border:0;background:var(--ink);color:#fff;font-size:var(--m);font-weight:700">Talk to GAF</button></div></div>`;
+}
+function rMap() {
+  return header('map') + `<div class="topic"><div class="lcol fade"><h1 class="state" style="margin-top:0">EverGuard® TPO Manufacturing Locations</h1>
+    <div class="list" style="margin-top:40px;font-size:var(--l)">${['Cedar City, UT', 'Mount Vernon, IN', 'Gainesville, TX', 'New Columbia, PA', 'Valdosta, GA'].map(x => `<div style="font-size:var(--h3)">${x}</div>`).join('')}</div>${src('k')}
+    <div class="ctas" style="width:440px"><button class="talk" data-act="talk">Talk to GAF</button></div></div>
+    <div class="rcol" style="background:transparent;overflow:visible;z-index:2;pointer-events:none"><img class="fade" src="img/plant-map-us.png" alt="Map of EverGuard TPO plants" style="position:absolute;left:-150px;top:50%;width:1306px;height:auto;margin-top:-404px;mix-blend-mode:multiply"></div></div>`;
+}
+function rAttract() {
+  return `<div class="l"><div class="mq" aria-label="What’s new at GAF Commercial"><span>What’s new at</span><img src="img/gaf-commercial-reverse-framed.png" alt="GAF Commercial"></div><p class="lead">What’s new?</p><img class="logo" src="img/everguard-tpo-reverse.png" alt="GAF EverGuard TPO Single-Ply Roofing Systems"><h1 class="q"></h1><p class="a"></p>
+    <div class="foot"><span class="touch"><i></i>Touch to start</span><span class="ticks">${LOOP.map(() => '<span><b></b></span>').join('')}</span></div></div>
+    <div class="r">${LOOP.map((c, i) => `<div class="m" data-i="${i}">${c.m}${c.badge ? `<span class="badge src">${c.badge}</span>` : ''}</div>`).join('')}</div>`;
+}
+
+/* loop: question, then answer beside the video; 4.5 s + 6.5 s per topic */
+let li = 0, lt = [];
+let BIG = 0;
+function bigSize(q) { // one size for the whole series: the largest that fits every question in the rail
+  if (BIG) return BIG; const keep = q.innerHTML; let fs = 150;
+  const fits = () => LOOP.every(c => { q.textContent = c.q; return q.scrollHeight <= 660 && q.scrollWidth <= q.clientWidth + 1; });
+  q.style.fontSize = fs + 'px'; while (fs > 60 && !fits()) { fs -= 2; q.style.fontSize = fs + 'px'; }
+  q.innerHTML = keep; return BIG = fs;
+}
+function shrinkQ(q) { // the large question shrinks toward the top left as it fades; the small version fades in word by word
+  const g = q.cloneNode(true); g.classList.add('ghost');
+  Object.assign(g.style, { position: 'absolute', left: q.offsetLeft + 'px', top: q.offsetTop + 'px', margin: 0, transformOrigin: '0 0', pointerEvents: 'none' });
+  q.parentNode.appendChild(g);
+  const ws = [...q.children]; ws.forEach(w => w.style.transitionProperty = 'none');
+  q.classList.remove('in'); q.style.fontSize = '60px'; void q.offsetWidth; ws.forEach(w => w.style.transitionProperty = '');
+  g.style.transition = 'transform .7s cubic-bezier(.65,0,.25,1), opacity .5s ease .05s'; void g.offsetWidth;
+  g.style.transform = 'scale(.6)'; g.style.opacity = 0;
+  lt.push(setTimeout(() => q.classList.add('in'), 280)); lt.push(setTimeout(() => g.remove(), 900));
+}
+function loopStep(i) {
+  lt.forEach(clearTimeout); lt = [];
+  const A = $('#attract'), c = LOOP[i];
+  A.querySelectorAll('.ghost').forEach(x => x.remove());
+  const words = (el, t) => { el.classList.remove('in'); el.innerHTML = t.split(' ').map((w, k) => `<span style="transition-delay:${k * 60}ms">${w}</span>`).join(' '); };
+  const q = A.querySelector('.q'), a = A.querySelector('.a'); words(q, c.q); words(a, c.a);
+  supReg(q); supReg(a);
+  // start the question as large as the rail allows, then shrink it to 60px to make room for the answer
+  q.style.transition = 'none'; q.style.fontSize = bigSize(q) + 'px'; void A.offsetWidth; q.style.transition = '';
+  lt.push(setTimeout(() => q.classList.add('in'), 150));
+  lt.push(setTimeout(() => shrinkQ(q), 3800));
+  A.querySelectorAll('.r .m').forEach((m, k) => { m.classList.toggle('on', k === i); const v = m.querySelector('video'); if (v) k === i ? (v.currentTime = 0, v.play().catch(() => {})) : v.pause(); const im = m.querySelector('img.kb'); if (im && k === i) { im.style.animation = 'none'; void im.offsetWidth; im.style.animation = ''; } });
+  [...A.querySelectorAll('.ticks span')].forEach((s, k) => { s.classList.remove('cur'); s.classList.toggle('done', k < i); }); void A.offsetWidth; A.querySelectorAll('.ticks span')[i].classList.add('cur');
+  lt.push(setTimeout(() => a.classList.add('in'), 4900));
+  lt.push(setTimeout(() => { li = (i + 1) % LOOP.length; li === 0 ? endLoop() : loopStep(li); }, CFG.secs * 1000));
+}
+function endLoop() {
+  lt.forEach(clearTimeout); lt = [];
+  const A = $('#attract'), lg = A.querySelector('.logo');
+  A.classList.add('outro');
+  lt.push(setTimeout(() => { lg.classList.add('nt'); A.classList.remove('outro'); A.classList.add('intro'); void lg.offsetWidth; lg.classList.remove('nt'); startLoop(true); }, 1250));
+}
+function startLoop(fromEnd) {
+  lt.forEach(clearTimeout); lt = []; li = 0;
+  const A = $('#attract'); A.classList.add('intro'); A.querySelector('.q').innerHTML = ''; A.querySelector('.a').innerHTML = '';
+  A.querySelectorAll('.ticks span').forEach(t => t.classList.remove('cur', 'done'));
+  A.querySelectorAll('.r .m').forEach((m, k) => { m.classList.toggle('on', k === 0); const v = m.querySelector('video'); if (v) { v.pause(); v.currentTime = 0; } });
+  // "What's new at GAF Commercial" fades up, travels until the whole logo is in view, then speeds off and fades as the TPO logo comes up
+  const mq = A.querySelector('.mq'); A.classList.add('mqrun');
+  const w = mq.scrollWidth || 2300, d = 3, full = 1920 - w - 80;   // left edge when the GAF Commercial logo is fully on screen
+  A.style.setProperty('--mqa', full + 'px'); A.style.setProperty('--mqx', (full - 1250) + 'px'); A.style.setProperty('--mqd', d + 's');
+  A.classList.remove('mqrun'); void mq.offsetWidth; A.classList.add('mqon', 'mqrun');
+  const t0 = d * 1000 * .94;   // TPO logo starts only after the line has fully faded
+  lt.push(setTimeout(() => A.classList.remove('mqon'), t0));
+  lt.push(setTimeout(() => A.classList.remove('mqrun'), d * 1000));
+  lt.push(setTimeout(() => A.classList.remove('intro'), t0 + 2400));
+  lt.push(setTimeout(() => loopStep(0), t0 + 3300));
+}
+function supReg(root) {
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => n.nodeValue.includes('®') && !n.parentNode.closest('sup.reg') ? 1 : 2 }), list = [];
+  while (w.nextNode()) list.push(w.currentNode);
+  list.forEach(n => { const f = document.createDocumentFragment(); n.nodeValue.split('®').forEach((t, i) => { if (i) { const s = document.createElement('sup'); s.className = 'reg'; s.textContent = '®'; f.appendChild(s); } f.appendChild(document.createTextNode(t)); }); n.replaceWith(f); });
+}
+function stopLoop() { lt.forEach(clearTimeout); lt = []; document.querySelectorAll('#attract video').forEach(v => v.pause()); }
+
+function go(n) {
+  if (!['attract', 'home', 'docs', 'map'].includes(n) && !BYID[n]) n = 'attract';
+  stopLoop(); $('#modal').classList.remove('on'); closeLb();
+  document.querySelectorAll('#stage video').forEach(v => v.pause());
+  const scr = BYID[n] ? 'topic' : n; cur = n; curTopic = BYID[n] || null;
+  document.querySelectorAll('.scr').forEach(s => s.classList.toggle('on', s.id === scr));
+  const el = $('#' + scr);
+  if (n === 'attract') { el.innerHTML = rAttract(); startLoop(); }
+  else el.innerHTML = n === 'home' ? rHome() : n === 'docs' ? rDocs() : n === 'map' ? rMap() : rTopic(curTopic);
+  supReg(el);
+  document.querySelectorAll('#review [data-go]').forEach(b => b.classList.toggle('on', b.dataset.go === n));
+  try { history.replaceState(null, '', '#' + n); } catch (e) {}
+  syncOrig();
+}
+function rerender() { if (curTopic) $('#topic').innerHTML = rTopic(curTopic); else if (cur === 'docs') $('#docs').innerHTML = rDocs(); supReg($('#' + (curTopic ? 'topic' : cur))); syncOrig(); }
+function origFor() { if (cur === 'attract') return 'vid/tpo-attract-2026.mp4'; if (cur === 'map') return 'img/orig/plant-map.jpg'; if (!curTopic) return null; const v = curTopic.views.find(x => x.id === S.view[curTopic.id]) || curTopic.views[0]; return v.orig || null; }
+function syncOrig() { const o = origFor(); $('#origBtn').style.opacity = o ? 1 : .35; }
+/* Talk to GAF: email + reason, typed on an on-screen keyboard */
+const REASONS = ['Product questions', 'Pricing and availability', 'Specs and details', 'Training', 'Request a call'];
+const KEYS = [['1','2','3','4','5','6','7','8','9','0'],['q','w','e','r','t','y','u','i','o','p'],['a','s','d','f','g','h','j','k','l','@'],['z','x','c','v','b','n','m','.','-','_']];
+const T = { email: '', why: [] };
+function openTalk() { T.email = ''; T.why = []; drawTalk(); $('#modal').classList.add('on'); }
+function okEmail(e) { return /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(e); }
+function drawTalk() {
+  const ok = okEmail(T.email);
+  $('#m-box').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:40px"><div><p class="label">Talk to GAF</p><h2 style="margin-top:10px;font-size:var(--h2);line-height:1.1">Leave your email and GAF will follow up</h2></div><button data-act="close" aria-label="Close" style="border:0;background:var(--bg);width:72px;height:72px;font-size:var(--h3);flex-shrink:0">×</button></div>
+  <div class="em ${T.email ? '' : 'ph'}" aria-label="Email address">${T.email || 'you@company.com'}<i></i></div>
+  <div><p style="font-size:var(--m);font-weight:700;margin-bottom:12px">What would you like to hear about? <span style="font-weight:400;color:var(--gray)">Optional</span></p>
+  <div style="display:flex;flex-wrap:wrap;gap:10px">${REASONS.map((r, k) => `<button class="chipb ${T.why.includes(k) ? 'on' : ''}" data-why="${k}">${r}</button>`).join('')}</div></div>
+  <div class="kb">${KEYS.map(r => `<div>${r.map(k => `<button data-key="${k}">${k}</button>`).join('')}</div>`).join('')}
+  <div><button data-key=".com" class="w2">.com</button><button data-key="@gmail.com" class="w3">@gmail.com</button><button data-key="clear" class="w2">Clear</button><button data-key="del" class="w2">⌫ Delete</button></div></div>
+  <button data-act="send" ${ok ? '' : 'disabled'} style="height:84px;border:0;font-size:var(--l);font-weight:700;background:${ok ? 'var(--red)' : '#E2E1DE'};color:${ok ? '#fff' : 'var(--gray)'}">Send to GAF</button>`;
+}
+document.addEventListener('click', e => {
+  const k = e.target.closest('[data-key]'), w = e.target.closest('[data-why]'), sd = e.target.closest('[data-act="send"]');
+  if (k) { const v = k.dataset.key; T.email = v === 'del' ? T.email.slice(0, -1) : v === 'clear' ? '' : (T.email + v).slice(0, 60); drawTalk(); }
+  else if (w) { const n = +w.dataset.why; T.why = T.why.includes(n) ? T.why.filter(x => x !== n) : T.why.concat(n); drawTalk(); }
+  else if (sd && okEmail(T.email)) $('#m-box').innerHTML = `<p class="label">Talk to GAF</p><h2 style="font-size:var(--h2);line-height:1.1">Thanks. GAF will be in touch.</h2><p style="font-size:var(--l);line-height:1.45;color:var(--gray)">We’ll email <b style="color:var(--ink)">${T.email}</b>${T.why.length ? ' about ' + T.why.map(n => REASONS[n].toLowerCase()).join(', ') : ''}${curTopic ? ' and ' + curTopic.nav : ''}.</p><p class="src" style="display:block">Preview: nothing was sent</p><button data-act="close" style="height:84px;border:0;background:var(--ink);color:#fff;font-size:var(--l);font-weight:700">Done</button>`;
+});
+document.addEventListener('keydown', e => { if (!$('#modal').classList.contains('on') || !$('#m-box .kb')) return; if (e.key === 'Backspace') T.email = T.email.slice(0, -1); else if (e.key.length === 1 && /[\w@.\-+]/.test(e.key)) T.email = (T.email + e.key.toLowerCase()).slice(0, 60); else return; e.preventDefault(); drawTalk(); });
+function lightbox(src) { const v = /\.mp4$/.test(src); $('#lb .f').style.display = v ? 'none' : 'block'; const lv = $('#lb-vid'); lv.style.display = v ? 'block' : 'none'; if (v) { lv.src = src; lv.play().catch(() => {}); } else $('#lb-img').src = src; $('#lb').classList.add('on'); }
+function closeLb() { $('#lb-vid').pause(); $('#lb').classList.remove('on'); }
+
+document.addEventListener('click', e => {
+  bump();
+  if (e.target.closest('video')) return;
+  if (cur === 'attract' && e.target.closest('#attract')) { const c = LOOP[li]; go(c.go); return; }
+  const g = e.target.closest('[data-go]'); if (g) { go(g.dataset.go); return; }
+  const v = e.target.closest('[data-view]'); if (v) { S.view[curTopic.id] = v.dataset.view; rerender(); return; }
+  const l = e.target.closest('[data-lb]'); if (l) { lightbox(l.dataset.lb); return; }
+  const d = e.target.closest('[data-doc]'); if (d) { const i = +d.dataset.doc; S.docs = S.docs.includes(i) ? S.docs.filter(x => x !== i) : S.docs.concat(i); rerender(); return; }
+  const a = e.target.closest('[data-act]'); if (!a) { if (e.target.id === 'modal') $('#modal').classList.remove('on'); return; }
+  if (a.dataset.act === 'talk') openTalk();
+  if (a.dataset.act === 'close') $('#modal').classList.remove('on');
+  if (a.dataset.act === 'lb-close') closeLb();
+  if (a.dataset.act === 'take') { S.docs = [...new Set(S.docs.concat(BYID[a.dataset.t].docs))]; go('docs'); }
+});
+$('#review').addEventListener('click', e => e.stopPropagation());
+document.querySelectorAll('#review [data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
+$('#origBtn').onclick = () => { const o = origFor(); if (o) { stopLoop(); lightbox(o); } };
+
+let it;
+function bump() { clearTimeout(it); if (CFG.idle && cur !== 'attract' && !$('#admin').classList.contains('on') && !document.body.classList.contains('cmopen')) it = setTimeout(() => { track('idle_reset'); S.view = {}; S.docs = []; go('attract'); }, CFG.idle * 1000); }
+function idleLabel() { $('#idleBtn').textContent = 'Idle reset: ' + (CFG.idle ? CFG.idle + ' s' : 'off'); $('#idleBtn').classList.toggle('on', !!CFG.idle); }
+$('#idleBtn').onclick = () => { CFG.idle = CFG.idle ? 0 : 60; saveCfg(); idleLabel(); bump(); }; idleLabel();
+function fit() { const pw = document.body.classList.contains('cmopen') ? 380 : 0, s = Math.min((innerWidth - pw) / 1920, (innerHeight - 44) / 1080); $('#stage').style.transform = `translate(${-960 * s - pw / 2}px,${-540 * s - 18}px) scale(${s})`; }
+addEventListener('resize', fit); fit();
+addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h && h !== cur) go(h); });
+
+/* ================= Interaction log: saved locally, written to a folder automatically ================= */
+const EV_KEY = 'gafk-tpo-events', LD_KEY = 'gafk-tpo-leads';
+const load = k => { try { return JSON.parse(localStorage.getItem(k)) || []; } catch (e) { return []; } };
+let EV = load(EV_KEY), LD = load(LD_KEY), sess = null, sessStart = 0, dirty = false;
+function persist() { try { localStorage.setItem(EV_KEY, JSON.stringify(EV.slice(-60000))); localStorage.setItem(LD_KEY, JSON.stringify(LD)); } catch (e) {} dirty = true; }
+function track(event, o = {}) {
+  if (!sess && event !== 'session_end') { sess = Date.now().toString(36); sessStart = Date.now(); EV.push(row('session_start', {})); }
+  if (!sess) return; EV.push(row(event, o)); persist();
+}
+function row(event, o) { return { t: new Date().toISOString(), kiosk: CFG.kiosk, show: CFG.show, session: sess, event, topic: o.topic || (curTopic ? curTopic.id : cur), view: o.view || '', detail: o.detail || '', value: o.value ?? '' }; }
+function endSession() { if (!sess) return; EV.push(row('session_end', { value: Math.round((Date.now() - sessStart) / 1000) })); sess = null; persist(); writeFiles(); }
+// hook navigation
+const _go = go; go = function (n) { if (n === 'attract') endSession(); else if (n !== cur) track('screen', { topic: n }); return _go(n); };
+document.addEventListener('click', e => {
+  if (e.target.closest('#review,#admin,#cm,#cmPanel')) return;
+  const v = e.target.closest('[data-view]'); if (v && curTopic) track('subview', { view: v.dataset.view });
+  const d = e.target.closest('[data-doc]'); if (d) track(S.docs.includes(+d.dataset.doc) ? 'doc_unpick' : 'doc_pick', { detail: DOCS[+d.dataset.doc][1] });
+  const a = e.target.closest('[data-act]');
+  if (a && a.dataset.act === 'take') track('take_it_with_you');
+  if (a && a.dataset.act === 'talk') track('talk_open');
+  if (a && a.dataset.act === 'send' && okEmail(T.email)) { track('talk_submit', { detail: T.why.map(n => REASONS[n]).join('; ') }); LD.push({ t: new Date().toISOString(), kiosk: CFG.kiosk, show: CFG.show, session: sess, email: T.email, reasons: T.why.map(n => REASONS[n]).join('; '), topic: curTopic ? curTopic.nav : cur }); persist(); writeFiles(); }
+  if (cur === 'attract' && e.target.closest('#attract')) track('loop_touch', { topic: LOOP[li] && LOOP[li].id });
+}, true);
+// video plays and how far people watch (25/50/75/100%)
+document.addEventListener('play', e => { if (e.target.closest && e.target.closest('#attract')) return; e.target._m = 0; track('video_play', { detail: (e.target.getAttribute('src') || '').split('/').pop() }); }, true);
+document.addEventListener('timeupdate', e => { const v = e.target; if (!v.duration || v.closest('#attract')) return; const p = Math.floor(v.currentTime / v.duration * 4) * 25; if (p > (v._m || 0)) { v._m = p; track('video_progress', { detail: (v.getAttribute('src') || '').split('/').pop(), value: p }); } }, true);
+
+/* ---- CSV + automatic folder writes (Chrome's File System Access; the folder is picked once in Admin) ---- */
+const csvCell = x => /[",\n]/.test(String(x)) ? '"' + String(x).replace(/"/g, '""') + '"' : String(x);
+const toCSV = (rows, cols) => [cols.join(',')].concat(rows.map(r => cols.map(c => csvCell(r[c] ?? '')).join(','))).join('\n');
+const files = () => { const base = (CFG.kiosk + '_' + CFG.show).replace(/[^\w-]+/g, '-'); return [[base + '_interactions.csv', toCSV(EV, ['t', 'kiosk', 'show', 'session', 'event', 'topic', 'view', 'detail', 'value'])], [base + '_leads.csv', toCSV(LD, ['t', 'kiosk', 'show', 'session', 'email', 'reasons', 'topic'])], [base + '_summary.json', JSON.stringify(summary(), null, 2)]]; };
+let DIR = null, lastWrite = null, writeErr = '';
+const idb = (mode, fn) => new Promise((res, rej) => { const r = indexedDB.open('gafk', 1); r.onupgradeneeded = () => r.result.createObjectStore('h'); r.onsuccess = () => { const tx = r.result.transaction('h', mode); const q = fn(tx.objectStore('h')); tx.oncomplete = () => res(q && q.result); tx.onerror = () => rej(tx.error); }; r.onerror = () => rej(r.error); });
+async function loadDir() { try { DIR = await idb('readonly', st => st.get('dir')) || null; } catch (e) { DIR = null; } }
+async function pickDir() { try { DIR = await window.showDirectoryPicker({ mode: 'readwrite', id: 'gafk' }); await idb('readwrite', st => st.put(DIR, 'dir')); writeErr = ''; await writeFiles(true); } catch (e) { writeErr = e.name === 'AbortError' ? '' : 'Folder access isn’t available here. Run the kiosk in Chrome on the kiosk PC.'; } drawAdmin(); }
+async function writeFiles(force) {
+  if (!DIR || (!dirty && !force)) return;
+  try { if ((await DIR.queryPermission({ mode: 'readwrite' })) !== 'granted') { writeErr = 'Folder permission needs renewing: open Admin and tap Reconnect.'; return; }
+    for (const [name, text] of files()) { const fh = await DIR.getFileHandle(name, { create: true }); const w = await fh.createWritable(); await w.write(text); await w.close(); }
+    lastWrite = new Date(); dirty = false; writeErr = ''; } catch (e) { writeErr = 'Write failed: ' + e.message; }
+}
+setInterval(() => writeFiles(), 60000);
+addEventListener('pagehide', () => { endSession(); });
+function download(name, text) { cmDownload(name, text, 'text/csv'); }
+
+/* ---- summary for the admin dashboard ---- */
+function summary() {
+  const ends = EV.filter(e => e.event === 'session_end'), by = (f, k) => EV.filter(f).reduce((m, e) => (m[e[k]] = (m[e[k]] || 0) + 1, m), {});
+  return { kiosk: CFG.kiosk, show: CFG.show, generated: new Date().toISOString(), sessions: ends.length + (sess ? 1 : 0), avg_session_seconds: ends.length ? Math.round(ends.reduce((a, e) => a + (+e.value || 0), 0) / ends.length) : 0,
+    topic_visits: by(e => e.event === 'screen', 'topic'), loop_touches: by(e => e.event === 'loop_touch', 'topic'), video_plays: by(e => e.event === 'video_play', 'detail'),
+    video_completes: by(e => e.event === 'video_progress' && +e.value === 100, 'detail'), docs_picked: by(e => e.event === 'doc_pick', 'detail'), leads: LD.length };
+}
+
+/* ---- admin screen: hold the top-left logo 3 s, then PIN ---- */
+let pinIn = '', adminOk = false, holdT = null, eatClick = false;
+document.addEventListener('pointerdown', e => { if (e.target.closest('.hdr .home img, #attract .logo')) holdT = setTimeout(() => { eatClick = true; openAdmin(); }, 3000); }, true);
+['pointerup', 'pointercancel'].forEach(t => document.addEventListener(t, () => clearTimeout(holdT), true));
+document.addEventListener('click', e => { if (eatClick) { eatClick = false; e.stopImmediatePropagation(); e.preventDefault(); } }, true);
+$('#adminBtn').onclick = () => openAdmin();
+
+function openAdmin() { stopLoop(); pinIn = ''; adminOk = false; $('#admin').classList.add('on'); drawAdmin(); }
+function closeAdmin() { $('#admin').classList.remove('on'); if (cur === 'attract') go('attract'); bump(); }
+function drawAdmin() {
+  const A = $('#admin');
+  if (!adminOk) { A.innerHTML = `<div class="ah"><b>Kiosk admin</b><button data-ad="close">Cancel</button></div><div id="pin"><p style="font-size:var(--l);font-weight:700">Enter PIN</p><div class="dots">${[0, 1, 2, 3].map(k => `<i class="${k < pinIn.length ? 'f' : ''}"></i>`).join('')}</div><div class="pad">${['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', '⌫'].map(k => k ? `<button data-pin="${k}">${k}</button>` : '<span></span>').join('')}</div></div>`; return; }
+  const sm = summary(), tv = Object.entries(sm.topic_visits).filter(([k]) => BYID[k]).sort((a, b) => b[1] - a[1]), mx = Math.max(1, ...tv.map(x => x[1]));
+  const st = !DIR ? '<span class="warn">No folder chosen. Data is saved on this kiosk only.</span>' : writeErr ? `<span class="warn">${writeErr}</span>` : `Writing to <b>${DIR.name}</b>${lastWrite ? ' · last write ' + lastWrite.toLocaleTimeString() : ''}`;
+  A.innerHTML = `<div class="ah"><b>Kiosk admin · ${CFG.kiosk}</b><button data-ad="close">Close</button></div><div class="ab">
+  <div style="display:flex;flex-direction:column;gap:16px">
+    <div class="card2"><h3>This kiosk</h3><div class="row2" style="flex-wrap:nowrap"><label style="flex:1"><span class="lbl">Kiosk ID</span><input data-cfg="kiosk" value="${CFG.kiosk}"></label><label style="flex:2"><span class="lbl">Show</span><input data-cfg="show" value="${CFG.show}"></label></div></div>
+    <div class="card2"><h3>Idle reset</h3><div class="row2">${[0, 30, 60, 90, 120].map(v => `<button class="opt ${CFG.idle === v ? 'on' : ''}" data-set-idle="${v}">${v ? v + ' s' : 'Off'}</button>`).join('')}</div><span class="lbl">Returns to the loop and clears choices after this long without a touch.</span></div>
+    <div class="card2"><h3>Loop</h3><div class="row2">${LOOP_ALL.map(c => `<button class="opt ${CFG.loopOff.includes(c.id) ? '' : 'on'}" data-loop="${c.id}">${c.label}</button>`).join('')}</div>
+      <div class="row2"><span class="lbl" style="margin-right:8px">Seconds per topic</span>${[8, 11, 15].map(v => `<button class="opt ${CFG.secs === v ? 'on' : ''}" data-secs="${v}">${v}</button>`).join('')}</div><span class="lbl">Loop changes apply when you close Admin.</span></div>
+    <div class="card2"><h3>Data files</h3><p style="margin:0;font-size:var(--s);line-height:1.4">${st}</p>
+      <div class="row2"><button class="act" data-ad="pick">${DIR ? 'Change folder' : 'Choose folder'}</button>${DIR ? '<button class="act ghost2" data-ad="reconnect">Reconnect</button><button class="act ghost2" data-ad="write">Write now</button>' : ''}</div>
+      <span class="lbl">Files update after every visitor and every minute: interactions, leads and a summary.</span></div>
+  </div>
+  <div class="card2" style="overflow:auto"><h3>${CFG.show} · ${sm.sessions} visitors</h3>
+    <div class="row2" style="gap:40px;margin:6px 0 10px"><div class="stat"><b>${sm.sessions}</b><span>visitors</span></div><div class="stat"><b>${sm.avg_session_seconds}s</b><span>average visit</span></div><div class="stat"><b>${Object.values(sm.video_plays).reduce((a, b) => a + b, 0)}</b><span>video plays</span></div><div class="stat"><b>${Object.values(sm.docs_picked).reduce((a, b) => a + b, 0)}</b><span>documents picked</span></div><div class="stat"><b>${sm.leads}</b><span>emails</span></div></div>
+    <p class="lbl" style="margin:0">Topic visits</p><div class="bars2">${tv.length ? tv.map(([k, n]) => `<div><span>${BYID[k].nav}</span><i style="width:${n / mx * 100}%"></i><b>${n}</b></div>`).join('') : '<p class="lbl">No visits yet.</p>'}</div>
+    <div class="row2" style="margin-top:auto"><button class="act" data-ad="csv">Export interactions CSV</button><button class="act" data-ad="leads">Export leads CSV</button>${CFG._clr ? '<span class="warn" style="font-size:var(--s)">Clear everything on this kiosk?</span><button class="act" style="background:var(--red)" data-ad="clear-yes">Yes, clear</button><button class="act ghost2" data-ad="clear-no">Keep</button>' : '<button class="act ghost2" data-ad="clear">Clear data…</button>'}</div></div>
+  </div>`;
+}
+$('#admin').addEventListener('click', async e => {
+  e.stopPropagation(); const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.pin) { pinIn = b.dataset.pin === '⌫' ? pinIn.slice(0, -1) : (pinIn + b.dataset.pin).slice(0, 4); if (pinIn.length === 4) { adminOk = pinIn === CFG.pin; if (!adminOk) pinIn = ''; } drawAdmin(); return; }
+  if (b.dataset.setIdle) { CFG.idle = +b.dataset.setIdle; saveCfg(); idleLabel(); }
+  if (b.dataset.loop) { const g = b.dataset.loop; CFG.loopOff = CFG.loopOff.includes(g) ? CFG.loopOff.filter(x => x !== g) : CFG.loopOff.concat(g); if (CFG.loopOff.length >= LOOP_ALL.length) CFG.loopOff = CFG.loopOff.filter(x => x !== g); saveCfg(); CFG._reload = true; }
+  if (b.dataset.secs) { CFG.secs = +b.dataset.secs; saveCfg(); CFG._reload = true; }
+  const ad = b.dataset.ad;
+  if (ad === 'close') { if (CFG._reload) { delete CFG._reload; location.hash = 'attract'; location.reload(); return; } closeAdmin(); return; }
+  if (ad === 'pick') await pickDir();
+  if (ad === 'reconnect' && DIR) { try { await DIR.requestPermission({ mode: 'readwrite' }); await writeFiles(true); } catch (er) { writeErr = 'Reconnect failed: ' + er.message; } }
+  if (ad === 'write') await writeFiles(true);
+  if (ad === 'csv') download(files()[0][0], files()[0][1]);
+  if (ad === 'leads') download(files()[1][0], files()[1][1]);
+  if (ad === 'clear') { CFG._clr = true; }
+  if (ad === 'clear-yes') { EV = []; LD = []; persist(); delete CFG._clr; await writeFiles(true); }
+  if (ad === 'clear-no') delete CFG._clr;
+  drawAdmin();
+});
+$('#admin').addEventListener('change', e => { const k = e.target.dataset.cfg; if (k) { CFG[k] = e.target.value.trim() || CFG[k]; saveCfg(); dirty = true; drawAdmin(); } });
+loadDir().then(() => writeFiles(true));
+
+/* ================= Review comments =================
+   Review builds only. Set COMMENTS to false (or delete this block, #cm, #cmPanel and #cmBtn) for show kiosks.
+   Comments are kept in this browser; Export saves a file to send back, Import loads someone else's file. */
+const COMMENTS = true;
+const CM_KEY = 'gafk-tpo-comments', CM_NAME = 'gafk-tpo-reviewer';
+let CM = (() => { try { return JSON.parse(localStorage.getItem(CM_KEY)) || []; } catch (e) { return []; } })();
+let cmDraft = null, cmHi = null, cmLastKey = '', cmMsg = '';
+const cmEsc = x => String(x ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function cmSave() { try { localStorage.setItem(CM_KEY, JSON.stringify(CM)); } catch (e) {} }
+function cmName() { try { return localStorage.getItem(CM_NAME) || ''; } catch (e) { return ''; } }
+// Which screen is showing: the screen, plus the sub-menu view, plus Talk to GAF when it's open
+function cmScreen() {
+  let key = cur, label = cur === 'attract' ? 'Loop' : cur === 'home' ? 'Menu' : cur === 'map' ? 'Plant map' : cur === 'docs' ? 'Take it with you' : '';
+  if (curTopic) { const v = curTopic.views.find(x => x.id === S.view[curTopic.id]) || curTopic.views[0]; key = curTopic.id + ':' + v.id; label = curTopic.nav + ' › ' + v.n; }
+  if ($('#modal').classList.contains('on')) { key += '+talk'; label += ' › Talk to GAF'; }
+  return { key, label: label.replace(/®/g, '') };
+}
+function cmOrder(key) { return CM.filter(c => c.screen === key).sort((a, b) => a.t < b.t ? -1 : 1); }
+function cmPins() {
+  const { key } = cmScreen(), list = cmOrder(key);
+  $('#cm').innerHTML = list.map((c, i) => `<button class="pin ${c.resolved ? 'done' : ''} ${cmHi === c.id ? 'hi' : ''}" data-cm-pin="${c.id}" style="left:${c.x}px;top:${c.y}px" title="${cmEsc(c.text)}"><b>${i + 1}</b></button>`).join('')
+    + (cmDraft && cmDraft.screen === key ? `<span class="pin draft" style="left:${cmDraft.x}px;top:${cmDraft.y}px"><b>+</b></span>` : '');
+}
+function cmPanel() {
+  if (!document.body.classList.contains('cmopen')) return;
+  const sc = cmScreen(), list = cmOrder(sc.key), name = cmName();
+  const screens = {}; CM.forEach(c => { (screens[c.screen] = screens[c.screen] || { label: c.label, n: 0, open: 0 }).n++; if (!c.resolved) screens[c.screen].open++; });
+  const placing = document.body.classList.contains('cplace');
+  $('#cmPanel').innerHTML = `<header><b>Review comments</b><button data-cm="close" aria-label="Close comments">×</button></header>
+  <div class="body">
+    <div><h4>Your name</h4><input data-cm-name value="${cmEsc(name)}" placeholder="So GAF and Context know who commented"></div>
+    <div><h4>This screen</h4><div class="scrn">${cmEsc(sc.label)}</div></div>
+    ${cmDraft ? `<div><h4>New comment</h4><textarea data-cm-text placeholder="What should change here?"></textarea><div class="row" style="margin-top:8px"><button class="btn red" data-cm="post">Save comment</button><button class="btn ghost" data-cm="cancel">Cancel</button></div></div>`
+      : `<div class="row"><button class="btn red" data-cm="place">${placing ? 'Click a spot on the screen…' : '+ Add a comment'}</button>${placing ? '<button class="btn ghost" data-cm="cancel">Cancel</button>' : ''}</div>
+         <p class="hint" style="margin:-6px 0 0">${placing ? 'Click where your comment applies. A numbered pin marks the spot.' : 'Use the kiosk as normal to reach any screen, then add a comment.'}</p>`}
+    ${list.length ? `<div style="display:flex;flex-direction:column;gap:8px">${list.map((c, i) => `<div class="item ${c.resolved ? 'done' : ''} ${cmHi === c.id ? 'hi' : ''}" data-cm-item="${c.id}"><p><span class="num">${i + 1}</span>${cmEsc(c.text)}</p>
+      <div class="meta"><span>${cmEsc(c.author || 'Anonymous')} · ${new Date(c.t).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}</span><a data-cm-res="${c.id}">${c.resolved ? 'Reopen' : 'Resolve'}</a>${c.del ? `<a data-cm-del2="${c.id}" style="color:#D71920">Delete it</a><a data-cm-keep="${c.id}">Keep</a>` : `<a data-cm-del="${c.id}">Delete</a>`}</div></div>`).join('')}</div>` : (cmDraft ? '' : '<p class="hint" style="margin:0">No comments on this screen yet.</p>')}
+    <div class="all"><h4>All screens (${CM.length} comment${CM.length === 1 ? '' : 's'})</h4>${Object.keys(screens).length ? Object.entries(screens).sort((a, b) => a[1].label < b[1].label ? -1 : 1).map(([k, v]) => `<a data-cm-go="${cmEsc(k)}" class="${k === sc.key ? 'cur' : ''}"><span>${cmEsc(v.label)}</span><span>${v.open} open${v.n > v.open ? ` · ${v.n - v.open} resolved` : ''}</span></a>`).join('') : '<p class="hint" style="margin:0">None yet.</p>'}</div>
+  </div>
+  <footer><div class="row"><button class="btn" data-cm="export">Export comments</button><button class="btn ghost" data-cm="import">Import…</button><button class="btn ghost" data-cm="text">Save as text</button></div>
+    ${cmMsg ? `<span class="note">${cmEsc(cmMsg)}</span>` : '<span class="hint">Export saves a file of every comment. Email it to Context Digital. Import loads a file someone sent you.</span>'}
+    <input type="file" accept=".json,application/json" data-cm-file hidden></footer>`;
+  const ta = $('#cmPanel [data-cm-text]'); if (ta) ta.focus();
+}
+function cmRefresh() { cmPins(); cmPanel(); }
+function cmOpen(on) { document.body.classList.toggle('cmopen', on); document.body.classList.toggle('cmon', on); if (!on) { document.body.classList.remove('cplace'); cmDraft = null; } $('#cmBtn').classList.toggle('on', on); fit(); cmRefresh(); bump(); }
+function cmGo(key) {
+  const k = key.replace('+talk', ''), [t, v] = k.split(':');
+  go(t); if (v && curTopic) { S.view[curTopic.id] = v; rerender(); }
+  if (key.endsWith('+talk')) document.querySelector('#stage [data-act="talk"]')?.click();
+  cmRefresh();
+}
+async function cmDownload(name, text, type) {
+  try { if (window.claude && claude.use) { const d = await claude.use('downloads'); if (d) { await d.save({ filename: name, data: text }); return true; } } } catch (e) {}
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); return true;
+}
+const cmStamp = () => new Date().toISOString().slice(0, 10);
+const cmFileName = ext => `GAF-TPO-kiosk-comments_${(cmName() || 'reviewer').replace(/[^\w-]+/g, '-')}_${cmStamp()}.${ext}`;
+function cmText() {
+  const by = {}; CM.forEach(c => (by[c.label] = by[c.label] || []).push(c));
+  return `GAF EverGuard TPO kiosk: review comments\nExported ${new Date().toLocaleString()}\n\n` + Object.keys(by).sort().map(l => `${l}\n` + by[l].sort((a, b) => a.t < b.t ? -1 : 1).map((c, i) => `  ${i + 1}. ${c.text.replace(/\n/g, '\n     ')}\n     ${c.author || 'Anonymous'}, ${new Date(c.t).toLocaleString()}${c.resolved ? ' (resolved)' : ''}`).join('\n')).join('\n\n') + '\n';
+}
+if (COMMENTS) {
+  $('#cmBtn').onclick = () => cmOpen(!document.body.classList.contains('cmopen'));
+  // placing a pin: the layer catches the click so the kiosk doesn't react
+  $('#cm').addEventListener('click', e => {
+    const pin = e.target.closest('[data-cm-pin]');
+    if (pin) { e.stopPropagation(); cmHi = pin.dataset.cmPin; if (!document.body.classList.contains('cmopen')) cmOpen(true); cmRefresh(); return; }
+    if (!document.body.classList.contains('cplace')) return;
+    e.stopPropagation(); e.preventDefault();
+    const r = $('#stage').getBoundingClientRect(), k = r.width / 1920, sc = cmScreen();
+    cmDraft = { x: Math.round((e.clientX - r.left) / k), y: Math.round((e.clientY - r.top) / k), screen: sc.key, label: sc.label };
+    document.body.classList.remove('cplace'); cmRefresh();
+  });
+  $('#cmPanel').addEventListener('click', async e => {
+    const a = e.target.closest('[data-cm],[data-cm-res],[data-cm-del],[data-cm-del2],[data-cm-keep],[data-cm-go],[data-cm-item]'); if (!a) return;
+    const d = a.dataset; cmMsg = '';
+    if (d.cm === 'close') return cmOpen(false);
+    if (d.cm === 'place') { cmDraft = null; document.body.classList.add('cplace'); }
+    if (d.cm === 'cancel') { cmDraft = null; document.body.classList.remove('cplace'); }
+    if (d.cm === 'post') { const t = ($('#cmPanel [data-cm-text]').value || '').trim(); if (!t) return; CM.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), ...cmDraft, text: t, author: cmName(), t: new Date().toISOString(), resolved: false }); cmDraft = null; cmSave(); }
+    if (d.cmRes) { const c = CM.find(x => x.id === d.cmRes); if (c) { c.resolved = !c.resolved; cmSave(); } }
+    if (d.cmDel) { const c = CM.find(x => x.id === d.cmDel); if (c) c.del = true; }
+    if (d.cmKeep) { const c = CM.find(x => x.id === d.cmKeep); if (c) delete c.del; }
+    if (d.cmDel2) { CM = CM.filter(x => x.id !== d.cmDel2); cmSave(); }
+    if (d.cmGo) return cmGo(d.cmGo);
+    if (d.cmItem && !d.cmRes && !e.target.closest('a')) cmHi = cmHi === d.cmItem ? null : d.cmItem;
+    if (d.cm === 'export') { await cmDownload(cmFileName('json'), JSON.stringify({ kiosk: 'GAF EverGuard TPO', exported: new Date().toISOString(), comments: CM.map(({ del, ...c }) => c) }, null, 2), 'application/json'); cmMsg = 'Exported ' + CM.length + ' comments.'; }
+    if (d.cm === 'text') { await cmDownload(cmFileName('txt'), cmText(), 'text/plain'); cmMsg = 'Saved as text.'; }
+    if (d.cm === 'import') return $('#cmPanel [data-cm-file]').click();
+    cmRefresh();
+  });
+  $('#cmPanel').addEventListener('change', async e => {
+    if (e.target.matches('[data-cm-name]')) { try { localStorage.setItem(CM_NAME, e.target.value.trim()); } catch (er) {} return; }
+    if (e.target.matches('[data-cm-file]') && e.target.files[0]) {
+      try { const j = JSON.parse(await e.target.files[0].text()), inc = (j.comments || j).filter(c => c && c.id && c.screen && c.text); let n = 0;
+        inc.forEach(c => { const i = CM.findIndex(x => x.id === c.id); if (i < 0) { CM.push(c); n++; } else CM[i] = { ...CM[i], ...c }; });
+        cmSave(); cmMsg = `Imported ${inc.length} comments (${n} new).`; } catch (er) { cmMsg = 'That file could not be read.'; }
+      cmRefresh();
+    }
+  });
+  $('#cmPanel').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey) && e.target.matches('[data-cm-text]')) $('#cmPanel [data-cm="post"]').click(); e.stopPropagation(); });
+  // follow the reviewer around the kiosk: redraw pins when the screen changes
+  setInterval(() => { const k = cmScreen().key; if (k !== cmLastKey) { cmLastKey = k; if (cmDraft && cmDraft.screen !== k) cmDraft = null; cmHi = null; cmRefresh(); } }, 250);
+} else { $('#cmBtn').remove(); $('#cm').remove(); $('#cmPanel').remove(); }
+document.fonts.ready.then(() => go(location.hash.slice(1) || 'attract'));
+</script>
+</body>
+</html>
