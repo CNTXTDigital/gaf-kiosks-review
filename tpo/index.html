@@ -42,6 +42,16 @@ h1,h2,h3,p{margin:0}
 .sub button i{width:14px;height:14px;background:#CBC9C7;flex-shrink:0}
 .sub button.cur{color:var(--ink);font-weight:700}.sub button.cur i{background:var(--red)}
 .sub button .k{margin-left:auto;font-size:var(--s);font-weight:700;color:var(--gray);opacity:.8}
+/* Larger sub-menu (tiles), used on TPO Recover */
+.sub.menuA{border-top:0;gap:10px;margin-top:56px}
+.sub.menuA button{background:var(--bg);border:0;min-height:104px;padding:20px 28px;font-size:var(--l);line-height:1.2;font-weight:700;color:var(--ink);gap:16px;transition:background .2s,color .2s}
+.sub.menuA button i{display:none}
+.sub.menuA button:after{content:'';flex:none;margin-left:auto;width:14px;height:14px;border-top:3px solid currentColor;border-right:3px solid currentColor;transform:rotate(45deg);opacity:.55}
+.sub.menuA button .k{margin-left:auto;background:var(--red);color:#fff;opacity:1;padding:5px 10px}
+.sub.menuA button .k+*{display:none}.sub.menuA button .k~:after{display:none}
+.sub.menuA button.cur{background:var(--red);color:#fff}.sub.menuA button.cur:after{opacity:1}
+.sub.menuA button.cur .k{background:#fff;color:var(--red)}
+.sub.menuA button .k{margin-right:0}.sub.menuA button:has(.k):after{margin-left:0}
 .ctas{margin-top:auto;display:flex;gap:14px;padding-top:28px}
 .ctas button{height:84px;border:0;font-size:var(--m);font-weight:700;padding:0 32px}
 .ctas .talk{background:var(--ink);color:#fff;flex-grow:1}
@@ -254,7 +264,7 @@ const TOPICS = [
   { id: 'recover', cta: 'See Recover Options', nav: 'TPO Recover', label: 'Recover with EverGuard® Fleece-Back TPO', card: 'img/recover-photo.jpg',
     head: 'Skip the tear-off and re-cover straight over the old roof',
     detail: 'Add years to a roof’s life in a fraction of the time and expense of a full reroof, by recovering with GAF EverGuard® Fleece-back single-ply TPO or PVC membrane.',
-    srcs: ['fb', 'k'], docs: [0, 1, 2, 3], hideIntro: true, brochure: true,   // client edits Nov 30
+    srcs: ['fb', 'k'], docs: [0, 1, 2, 3], hideIntro: true, brochure: true, subStyle: 'menuA',   // client edits Nov 30
     views: [
       { id: 'why', n: 'Signs of a Roof Recover Opportunity', orig: 'img/orig/fb_tpo4.jpg',
         r: () => `<video src="vid/loop-recover.mp4" poster="img/loop-recover.jpg" autoplay muted loop playsinline></video>`,
@@ -353,7 +363,7 @@ function rTopic(t) {
   const v = t.views.find(x => x.id === S.view[t.id]) || t.views[0];
   return header(t.id) + `<div class="topic"><div class="lcol fade">
     <h1 class="state" style="margin-top:0">${t.head}</h1>${t.hideIntro ? '' : `<p class="label" style="margin-top:40px">${t.label}</p>${t.detail ? `<p class="detail" style="margin-top:10px">${t.detail}</p>` : ''}`}
-    ${t.views.length > 1 ? `<div class="sub">${t.views.map(x => `<button data-view="${x.id}" class="${x === v ? 'cur' : ''}"><i></i><span>${x.n}</span>${x.k ? `<span class="k">${x.k}</span>` : ''}</button>`).join('')}</div>` : ''}
+    ${t.views.length > 1 ? `<div class="sub ${t.subStyle || ''}">${t.views.map(x => `<button data-view="${x.id}" class="${x === v ? 'cur' : ''}"><i></i><span>${x.n}</span>${x.k ? `<span class="k">${x.k}</span>` : ''}</button>`).join('')}</div>` : ''}
     ${src(...t.srcs.map(s => s === 'fb' ? 'Headline: ' + SRC.fb : s === 'n' ? SRC.n : 'Body: ' + SRC[s]))}
     <div class="ctas">${t.brochure ? `<button class="tk" data-act="brochure"><img src="img/qr-recover-brochure.png" alt="">Get the recover brochure</button>` : `<button class="tk" data-act="take" data-t="${t.id}"><img src="${QR}" alt="">Take it with you</button>`}</div></div>
     <div class="rcol fade" style="animation-delay:.08s${v.bleed ? ';overflow:visible;background:#fff' : ''}">${v.rail ? `<div class="railwrap"${v.railW ? ` style="grid-template-columns:1fr ${v.railW}px"` : ''}><div class="rm">${v.r()}</div><aside class="rail">${v.rail()}</aside></div>` : v.r()}</div></div>`;
