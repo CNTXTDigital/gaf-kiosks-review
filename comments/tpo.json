@@ -1,6 +1,6 @@
 {
   "kiosk": "tpo",
-  "updated": "2026-11-30T19:22:16.061Z",
+  "updated": "2026-11-30T19:30:04.123Z",
   "comments": [
     {
       "id": "mx3nl0suml4j",
@@ -40,6 +40,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-11-30T19:22:15.967Z"
+    },
+    {
+      "id": "mx3nx5q43bbc",
+      "screen": "home",
+      "label": "Menu",
+      "x": 855,
+      "y": 396,
+      "text": "Use the attached image instead",
+      "author": "Kate",
+      "t": "2026-11-30T19:30:03.964Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-11-30T19:30:03.997Z"
     }
   ]
 }
