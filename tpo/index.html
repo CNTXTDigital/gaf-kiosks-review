@@ -42,6 +42,13 @@ h1,h2,h3,p{margin:0}
 .sub button i{width:14px;height:14px;background:#CBC9C7;flex-shrink:0}
 .sub button.cur{color:var(--ink);font-weight:700}.sub button.cur i{background:var(--red)}
 .sub button .k{margin-left:auto;font-size:var(--s);font-weight:700;color:var(--gray);opacity:.8}
+/* Larger left column, trial on Quick Spray 15 */
+.lcol.big .label{font-size:var(--l)}
+.lcol.big .detail{font-size:30px;line-height:1.42}
+.lcol.big .sub{border-top:0;gap:12px;margin-top:36px}
+.lcol.big .sub button{border:2px solid var(--line);padding:22px 24px;font-size:var(--l);color:var(--gray);gap:18px}
+.lcol.big .sub button.cur{border-color:var(--ink);color:var(--ink)}
+.lcol.big .sub button i{display:none}
 /* Larger sub-menu (tiles), used on TPO Recover */
 .sub.menuA{border-top:0;gap:10px;margin-top:56px}
 .sub.menuA button{background:var(--bg);border:0;min-height:104px;padding:20px 28px;font-size:var(--l);line-height:1.2;font-weight:700;color:var(--ink);gap:16px;transition:background .2s,color .2s}
@@ -260,11 +267,12 @@ const src = (...k) => `<p class="src">Copy: ${k.map(x => SRC[x] || x).join(' · 
 const QR = 'img/qr.png';
 
 /* Topics, in the order GAF gave. head = GAF's new menu headline. Everything else is lifted from the source named. */
+const BROCHURE_RECOVER = 'https://www.gaf.com/en-us/document-library/documents/brochures-&-literature/single-ply-recover-brochure-comeg528.pdf';
 const TOPICS = [
   { id: 'recover', cta: 'See Recover Options', nav: 'TPO Recover', label: 'Recover with EverGuard® Fleece-Back TPO', card: 'img/recover-photo.jpg',
     head: 'Skip the tear-off and re-cover straight over the old roof',
     detail: 'Add years to a roof’s life in a fraction of the time and expense of a full reroof, by recovering with GAF EverGuard® Fleece-back single-ply TPO or PVC membrane.',
-    srcs: ['fb', 'k'], docs: [0, 1, 2, 3], hideIntro: true, brochure: true,   // client edits Nov 30
+    srcs: ['fb', 'k'], docs: [0, 1, 2, 3], hideIntro: true, brochure: { label: 'Get the recover brochure', title: 'Single-Ply Recover brochure', url: BROCHURE_RECOVER, qr: 'img/qr-recover-brochure.png' },   // client edits Nov 30
     views: [
       { id: 'why', n: 'Signs of a Roof Recover Opportunity', orig: 'img/orig/fb_tpo4.jpg',
         r: () => `<video src="vid/loop-recover.mp4" poster="img/loop-recover.jpg" autoplay muted loop playsinline></video>`,
@@ -286,7 +294,7 @@ const TOPICS = [
   { id: 'qs15', cta: 'Learn about QuickSpray 15', nav: 'Quick Spray 15', label: 'EverGuard® TPO Quick Spray Adhesive 15', card: 'img/qs-canister-clean.jpg', isNew: true,
     head: 'Get more adhesive coverage than the industry standard',
     detail: '<span class="nw">15 squares of coverage in the same size canister. 50% longer between changeovers, fewer canisters up and down the roof, and nothing new to learn.</span>',
-    srcs: ['fb', 'n'], docs: [4],
+    srcs: ['fb', 'n'], docs: [4], lcolBig: true, brochure: { label: 'Get the QuickSpray 15 brochure', title: 'QuickSpray 15 brochure' },   // trial layout, Nov 30
     views: [
       { id: 'more', n: 'More squares per canister', k: 'New', bleed: true, r: () => `<div style="position:absolute;inset:0;display:grid;grid-template-columns:1fr 440px">
         <div class="fade" style="position:relative;background:#fff"><img src="img/qs-canister-clean.jpg" alt="EverGuard TPO Quick Spray Adhesive canister with hose and spray gun" style="position:absolute;right:-26px;top:50%;height:836px;transform:translateY(-48%)"></div>
@@ -361,11 +369,11 @@ const header = active => `<header class="hdr"><button class="home" data-go="home
 
 function rTopic(t) {
   const v = t.views.find(x => x.id === S.view[t.id]) || t.views[0];
-  return header(t.id) + `<div class="topic"><div class="lcol fade">
+  return header(t.id) + `<div class="topic"><div class="lcol fade${t.lcolBig ? ' big' : ''}">
     <h1 class="state" style="margin-top:0">${t.head}</h1>${t.hideIntro ? '' : `<p class="label" style="margin-top:40px">${t.label}</p>${t.detail ? `<p class="detail" style="margin-top:10px">${t.detail}</p>` : ''}`}
     ${t.views.length > 1 ? `<div class="sub ${t.subStyle || ''}">${t.views.map(x => `<button data-view="${x.id}" class="${x === v ? 'cur' : ''}"><i></i><span>${x.n}</span>${x.k ? `<span class="k">${x.k}</span>` : ''}</button>`).join('')}</div>` : ''}
     ${src(...t.srcs.map(s => s === 'fb' ? 'Headline: ' + SRC.fb : s === 'n' ? SRC.n : 'Body: ' + SRC[s]))}
-    <div class="ctas">${t.brochure ? `<button class="tk" data-act="brochure"><img src="img/qr-recover-brochure.png" alt="">Get the recover brochure</button>` : `<button class="tk" data-act="take" data-t="${t.id}"><img src="${QR}" alt="">Take it with you</button>`}</div></div>
+    <div class="ctas">${t.brochure ? `<button class="tk" data-act="brochure" data-t="${t.id}">${t.brochure.qr ? `<img src="${t.brochure.qr}" alt="">` : `<img src="${QR}" alt="">`}${t.brochure.label}</button>` : `<button class="tk" data-act="take" data-t="${t.id}"><img src="${QR}" alt="">Take it with you</button>`}</div></div>
     <div class="rcol fade" style="animation-delay:.08s${v.bleed ? ';overflow:visible;background:#fff' : ''}">${v.rail ? `<div class="railwrap"${v.railW ? ` style="grid-template-columns:1fr ${v.railW}px"` : ''}><div class="rm">${v.r()}</div><aside class="rail">${v.rail()}</aside></div>` : v.r()}</div></div>`;
 }
 function rHome() {
@@ -477,12 +485,16 @@ function syncOrig() { const o = origFor(); $('#origBtn').style.opacity = o ? 1 :
 const REASONS = ['Product questions', 'Pricing and availability', 'Specs and details', 'Training', 'Request a call'];
 const KEYS = [['1','2','3','4','5','6','7','8','9','0'],['q','w','e','r','t','y','u','i','o','p'],['a','s','d','f','g','h','j','k','l','@'],['z','x','c','v','b','n','m','.','-','_']];
 const T = { email: '', why: [] };
-const BROCHURE = 'https://www.gaf.com/en-us/document-library/documents/brochures-&-literature/single-ply-recover-brochure-comeg528.pdf';
-function openBrochure() {
+function openBrochure(id) {
+  const t = BYID[id || (curTopic && curTopic.id)] || BYID.recover, b = t.brochure;
   MODAL = 'brochure';
-  $('#m-box').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:40px"><div><p class="label">Single-Ply Recover brochure</p><h2 style="margin-top:10px;font-size:var(--h2);line-height:1.1">Get the recover brochure</h2></div><button data-act="close" aria-label="Close" style="width:72px;height:72px;border:0;background:var(--bg);font-size:36px;flex:none">×</button></div>
-    <div style="display:flex;gap:48px;align-items:center;margin-top:36px"><img src="img/qr-recover-brochure.png" alt="QR code for the GAF Single-Ply Recover brochure" style="width:300px;height:300px;flex:none;border:1px solid var(--line)">
-    <div><p style="font-size:var(--l);line-height:1.45">Scan with your phone camera to open the brochure as a PDF.</p><a href="${BROCHURE}" target="_blank" rel="noopener" style="display:inline-block;margin-top:28px;font-size:var(--m);font-weight:700;color:var(--red)">Open the brochure ↗</a></div></div>`;
+  const body = b.url ? `<img src="${b.qr}" alt="QR code for the ${b.title}" style="width:300px;height:300px;flex:none;border:1px solid var(--line)">
+    <div><p style="font-size:var(--l);line-height:1.45">Scan with your phone camera to open the brochure as a PDF.</p>
+    <a href="${b.url}" target="_blank" rel="noopener" style="display:inline-block;margin-top:28px;font-size:var(--m);font-weight:700;color:var(--red)">Open the brochure ↗</a></div>`
+    : `<div style="width:300px;height:300px;flex:none;border:2px dashed #CBC9C7;display:flex;align-items:center;justify-content:center;text-align:center;font-size:var(--s);color:var(--gray);padding:24px">QR code</div>
+    <div><p style="font-size:var(--l);line-height:1.45">Scan with your phone camera to open the brochure as a PDF.</p><p class="src" style="display:block;margin-top:18px;font-size:var(--s);color:var(--gray)">Brochure link to come from GAF</p></div>`;
+  $('#m-box').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:40px"><div><p class="label">${b.title}</p><h2 style="margin-top:10px;font-size:var(--h2);line-height:1.1">${b.label}</h2></div><button data-act="close" aria-label="Close" style="width:72px;height:72px;border:0;background:var(--bg);font-size:36px;flex:none">×</button></div>
+    <div style="display:flex;gap:48px;align-items:center;margin-top:36px">${body}</div>`;
   $('#modal').classList.add('on');
 }
 let MODAL = '';
@@ -518,7 +530,7 @@ document.addEventListener('click', e => {
   const d = e.target.closest('[data-doc]'); if (d) { const i = +d.dataset.doc; S.docs = S.docs.includes(i) ? S.docs.filter(x => x !== i) : S.docs.concat(i); rerender(); return; }
   const a = e.target.closest('[data-act]'); if (!a) { if (e.target.id === 'modal') $('#modal').classList.remove('on'); return; }
   if (a.dataset.act === 'talk') openTalk();
-  if (a.dataset.act === 'brochure') openBrochure();
+  if (a.dataset.act === 'brochure') openBrochure(a.dataset.t);
   if (a.dataset.act === 'close') $('#modal').classList.remove('on');
   if (a.dataset.act === 'lb-close') closeLb();
   if (a.dataset.act === 'take') { S.docs = [...new Set(S.docs.concat(BYID[a.dataset.t].docs))]; go('docs'); }
@@ -555,7 +567,7 @@ document.addEventListener('click', e => {
   const a = e.target.closest('[data-act]');
   if (a && a.dataset.act === 'take') track('take_it_with_you');
   if (a && a.dataset.act === 'talk') track('talk_open');
-  if (a && a.dataset.act === 'brochure') track('brochure_qr', { detail: 'Single-Ply Recover brochure' });
+  if (a && a.dataset.act === 'brochure') track('brochure_qr', { detail: (BYID[a.dataset.t] || {}).brochure ? BYID[a.dataset.t].brochure.title : '' });
   if (a && a.dataset.act === 'send' && okEmail(T.email)) { track('talk_submit', { detail: T.why.map(n => REASONS[n]).join('; ') }); LD.push({ t: new Date().toISOString(), kiosk: CFG.kiosk, show: CFG.show, session: sess, email: T.email, reasons: T.why.map(n => REASONS[n]).join('; '), topic: curTopic ? curTopic.nav : cur }); persist(); writeFiles(); }
   if (cur === 'attract' && e.target.closest('#attract')) track('loop_touch', { topic: LOOP[li] && LOOP[li].id });
 }, true);
