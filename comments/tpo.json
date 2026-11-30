@@ -1,5 +1,19 @@
 {
   "kiosk": "tpo",
-  "updated": "2026-11-30T14:55:16.958Z",
-  "comments": []
+  "updated": "2026-11-30T19:20:37.964Z",
+  "comments": [
+    {
+      "id": "mx3nl0suml4j",
+      "screen": "home",
+      "label": "Menu",
+      "x": 1818,
+      "y": 1008,
+      "text": "The main menu is getting there, but it is hard to tell that those are individual sections. They all kind of blend together.",
+      "author": "Kate",
+      "t": "2026-11-30T19:20:37.710Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-11-30T19:20:37.840Z"
+    }
+  ]
 }
