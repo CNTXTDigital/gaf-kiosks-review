@@ -47,6 +47,7 @@ h1,h2,h3,p{margin:0}
 .ctas .talk{background:var(--ink);color:#fff;flex-grow:1}
 .ctas .tk{background:#fff;border:2px solid var(--ink);display:flex;align-items:center;gap:14px}
 .ctas .tk img{width:44px;height:44px}
+.ctas .tk{flex-grow:1;justify-content:center}
 .rcol{position:relative;background:var(--bg);overflow:hidden}
 .full{position:absolute;inset:0}.full img,.full video{width:100%;height:100%;object-fit:cover;display:block}
 .split{position:absolute;inset:0;display:grid;grid-template-rows:1fr auto}
@@ -109,8 +110,9 @@ h1,h2,h3,p{margin:0}
 .card .tx{padding:44px 40px 40px;display:flex;flex-direction:column}
 .card .p{font-size:var(--m);line-height:1.2;font-weight:700;color:var(--red)}
 .card h3{margin-top:16px;font-size:38px;line-height:1.12;font-weight:700}
-.card .go{margin-top:auto;font-size:var(--m);font-weight:700;display:flex;align-items:center;gap:12px}
-.card .go:before{content:'';width:12px;height:12px;background:var(--red)}
+.card .go{margin-top:auto;font-size:var(--m);line-height:1.3;font-weight:700;display:flex;align-items:flex-start;gap:12px}
+.card .go:before{content:'';flex:none;width:12px;height:12px;background:var(--red);margin-top:.4em}
+.card .go b{font-weight:inherit;text-wrap:balance}
 .card .new{position:absolute;left:0;top:0;background:var(--red);color:#fff;font-size:var(--s);font-weight:700;padding:8px 14px;z-index:2}
 
 /* ---------- attract: copy beside video ---------- */
@@ -287,31 +289,31 @@ const projectRail = p => `<p class="subhead">${p.name}</p><div style="display:fl
   <div style="margin-top:auto"><p class="kicker" style="font-size:var(--m)">Materials used</p><div class="list" style="margin-top:12px;gap:10px">${p.mats.map(m => `<div style="font-size:var(--s)">${m}</div>`).join('')}</div>${p.extra ? `<img src="${p.extra}" alt="Orland Park accolades: thermal emittance, solar reflectivity and SRI" style="width:100%;margin-top:18px;display:block">` : ''}</div>`;
 
 const TOPICS = [
-  { id: 'clear', nav: 'Ultra Clear', label: 'GAF Ultra Clear SEBS Roof Sealant', card: 'img/feat-ultraclear.jpg', isNew: true,
+  { id: 'clear', cta: 'Learn about Ultra Clear', nav: 'Ultra Clear', label: 'GAF Ultra Clear SEBS Roof Sealant', card: 'img/feat-ultraclear.jpg', isNew: true,
     head: 'What if your roof repairs could perform and look better?', detail: '', docs: [0],
     views: [{ id: 'p', n: 'GAF Ultra Clear SEBS Roof Sealant', orig: 'img/orig/intro-Coatings_Intro_2.jpg',
       r: () => `<img src="img/feat-ultraclear.jpg" alt="GAF Ultra Clear SEBS Roof Sealant cartridge laying a clear bead">`,
       rail: () => `<p class="subhead">GAF Ultra Clear SEBS Roof Sealant</p><div class="list"><div>Durable and high-performance sealing</div><div>Crystal-clear, non-yellowing finish</div><div>Seals seams, vents, flashings, gutters &amp; hail damage</div><div>Blends seamlessly with any surface</div></div>` }] },
-  { id: 'kymax', nav: 'Kymax', label: 'GAF Kymax® Coating', card: 'img/feat-kymax.jpg', isNew: true,
+  { id: 'kymax', cta: 'Learn about Kymax', nav: 'Kymax', label: 'GAF Kymax® Coating', card: 'img/feat-kymax.jpg', isNew: true,
     head: 'Want a roof that’s as bold as your vision?', detail: 'GAF Kymax® Coating delivers durable, vibrant color for logos, custom colors, and high-visibility roofs.', docs: [1],
     views: [{ id: 'p', n: 'GAF Kymax® Coating', orig: 'img/orig/intro-Coatings_Intro_4.jpg',
       r: () => `<img src="img/feat-kymax.jpg" alt="Kia Forum roof with its logo in GAF Kymax Coating">`,
       rail: () => `<p class="subhead">GAF Kymax® Coating</p><div class="list"><div>High color retention</div><div>Custom colors available</div><div>Compatible over most roofing substrates</div></div>` }] },
-  { id: 'mastic', nav: 'Silicone Mastic', label: 'GAF Silicone Mastic', card: 'img/feat-mastic.jpg', isNew: true,
+  { id: 'mastic', cta: 'Learn about Silicone Mastic', nav: 'Silicone Mastic', label: 'GAF Silicone Mastic', card: 'img/feat-mastic.jpg', isNew: true,
     head: 'What if a high-build sealant was actually easy to work with?', detail: 'GAF Silicone Mastic brushes on smooth, cures fast, and adheres to a variety of substrates all with low odor and no hassle.', docs: [2],
     views: [{ id: 'p', n: 'GAF Silicone Mastic', orig: 'img/orig/intro-Coatings_Intro_6.jpg',
       r: () => `<div class="full"><img src="img/feat-mastic.jpg" alt="Roofer carrying a pail of GAF Silicone Mastic across a roof" style="object-position:center 35%"></div>` }] },
-  { id: 'projects', nav: 'Project Profiles', label: 'Liquid Applied Roof Systems', card: 'img/kia-center-hero.jpg', cardP: 'KIA Center, Paradise Point, Circus Circus, Orland Park',
+  { id: 'projects', cta: 'See project profiles', nav: 'Project Profiles', label: 'Liquid Applied Roof Systems', card: 'img/kia-center-hero.jpg', cardP: 'KIA Center, Paradise Point, Circus Circus, Orland Park',
     head: 'Coatings Project Profiles', detail: '', docs: [3, 4, 5, 6],
     views: Object.entries(PROJ).map(([id, p]) => ({ id, n: p.name, k: p.video ? 'Video' : '', orig: p.hero, railW: 640, r: () => projectMedia(p), rail: () => projectRail(p) })) },
-  { id: 'restore', nav: 'Restoration', label: 'Liquid Applied Roof Systems', card: 'img/asm-premium-hydrostop-roof-system.jpg', cardP: 'Guides in English and Spanish, and common assemblies',
+  { id: 'restore', cta: 'See restoration guides', nav: 'Restoration', label: 'Liquid Applied Roof Systems', card: 'img/asm-premium-hydrostop-roof-system.jpg', cardP: 'Guides in English and Spanish, and common assemblies',
     head: '5-Step Roof Restoration Guides', detail: '', docs: [7, 8, 9],
     views: [
       { id: 'en', n: '5-Step Roof Restoration Guides', orig: 'img/guide/en-silicone-over-asphaltic.jpg', r: () => picker('en', GUIDES_EN, g => docScroll([`img/guide/${g[1]}.jpg`], g[0] + ' restoration guide')) },
       { id: 'es', n: 'Restauración Del Techo En Cinco Pasos', k: 'Español', orig: 'img/guide/es-silicona-sobre-metal.jpg', r: () => picker('es', GUIDES_ES, g => docScroll([`img/guide/${g[1]}.jpg`], g[0])) },
       { id: 'asm', n: 'Common Roof Coatings Assemblies', orig: 'img/asm-premium-hydrostop-roof-system.jpg', r: () => picker('asm', ASM, a => `<button data-lb="img/asm-${a[1]}.jpg" style="position:absolute;inset:48px;border:0;background:#fff;padding:32px;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 40px rgba(16,24,32,.14)"><img src="img/asm-${a[1]}.jpg" alt="${a[0]} assembly" style="max-width:100%;max-height:100%;mix-blend-mode:multiply"></button><span class="dhint">Tap to enlarge</span>`) }
     ] },
-  { id: 'lineup', nav: 'Product Lineup', label: 'Liquid Applied Roof Systems', card: 'img/cat-silicone.jpg', cardP: 'Every GAF coating, sealant and primer',
+  { id: 'lineup', cta: 'View the product lineup', nav: 'Product Lineup', label: 'Liquid Applied Roof Systems', card: 'img/cat-silicone.jpg', cardP: 'Every GAF coating, sealant and primer',
     head: 'GAF Roof Coatings Product Lineup', detail: '', docs: [10],
     views: [{ id: 'l', n: 'GAF Roof Coatings Product Lineup', orig: 'img/lineup.jpg', r: () => docScroll(['img/lineup.jpg'], 'GAF Roof Coatings product lineup') }] }
 ];
@@ -343,13 +345,13 @@ function rTopic(t) {
   return header(t.id) + `<div class="topic"><div class="lcol fade">
     <h1 class="state" style="margin-top:0">${t.head}</h1><p class="label" style="margin-top:40px">${t.label}</p>${t.detail ? `<p class="detail" style="margin-top:10px">${t.detail}</p>` : ''}
     ${t.views.length > 1 ? `<div class="sub">${t.views.map(x => `<button data-view="${x.id}" class="${x === v ? 'cur' : ''}"><i></i><span>${x.n}</span>${x.k ? `<span class="k">${x.k}</span>` : ''}</button>`).join('')}</div>` : ''}
-    <div class="ctas"><button class="talk" data-act="talk">Talk to GAF</button><button class="tk" data-act="take" data-t="${t.id}"><img src="${QR}" alt="">Take it with you</button></div></div>
+    <div class="ctas"><button class="tk" data-act="take" data-t="${t.id}"><img src="${QR}" alt="">Take it with you</button></div></div>
     <div class="rcol fade" style="animation-delay:.08s${v.bleed ? ';overflow:visible;background:#fff' : ''}">${v.rail ? `<div class="railwrap"${v.railW ? ` style="grid-template-columns:1fr ${v.railW}px"` : ''}><div class="rm">${v.r()}</div><aside class="rail">${v.rail()}</aside></div>` : v.r()}</div></div>`;
 }
 function rHome() {
   return header() + `
     <div class="grid">${TOPICS.map((t, i) => `<button class="card fade" data-go="${t.id}" style="animation-delay:${i * .05}s;position:relative"><span class="ph">${t.isNew ? '<span class="new">New</span>' : ''}<img src="${t.card}" alt=""></span>
-    <span class="tx"><span class="p">${t.cardP || t.label}</span><h3>${t.head.replace(/(\S+-\S+)/g, '<span style="white-space:nowrap">$1</span>')}</h3><span class="go">See how</span></span></button>`).join('')}</div>`;
+    <span class="tx"><span class="p">${t.cardP || t.label}</span><h3>${t.head.replace(/(\S+-\S+)/g, '<span style="white-space:nowrap">$1</span>')}</h3><span class="go"><b>${(t.cta || 'See how').replace(/ (Clear|Kymax|Mastic|profiles|guides|lineup)$/, '&nbsp;$1')}</b></span></span></button>`).join('')}</div>`;
 }
 function rDocs() {
   const n = S.docs.length;
@@ -357,13 +359,11 @@ function rDocs() {
     <div class="dl">${DOCS.map(([k, t], i) => `<button data-doc="${i}" class="${S.docs.includes(i) ? 'on' : ''}"><i>${S.docs.includes(i) ? '✓' : ''}</i><span><b>${t}</b><small>${k}</small></span></button>`).join('')}</div></div>
     <div class="r"><p style="font-size:var(--h2);font-weight:700;line-height:1.15">${n ? n + (n === 1 ? ' item' : ' items') + ' ready' : 'Pick what to take'}</p><img src="${QR}" alt="QR code" style="opacity:${n ? 1 : .2}">
     <p style="font-size:var(--m);line-height:1.45;color:var(--gray)">Scan with your phone camera. Everything you picked opens on one page, with a way to reach your GAF rep.</p>
-    <p class="src">QR points to gaf.com for now; the landing page is still to build</p>
-    <button data-act="talk" style="margin-top:auto;width:100%;height:84px;border:0;background:var(--ink);color:#fff;font-size:var(--m);font-weight:700">Talk to GAF</button></div></div>`;
+    <p class="src">QR points to gaf.com for now; the landing page is still to build</p></div></div>`;
 }
 function rMap() {
   return header('map') + `<div class="topic"><div class="lcol fade"><h1 class="state" style="margin-top:0">GAF Roof Coatings Manufacturing Locations</h1>
-    <div class="list" style="margin-top:40px">${['Phoenix, AZ', 'Gum Springs, AR', 'Avon Lake, OH'].map(x => `<div style="font-size:var(--h3)">${x}</div>`).join('')}</div>
-    <div class="ctas" style="width:440px"><button class="talk" data-act="talk">Talk to GAF</button></div></div>
+    <div class="list" style="margin-top:40px">${['Phoenix, AZ', 'Gum Springs, AR', 'Avon Lake, OH'].map(x => `<div style="font-size:var(--h3)">${x}</div>`).join('')}</div></div>
     <div class="rcol fade" style="background:#fff"><div class="railwrap"><div class="rm" style="background:#fff"><img src="img/locations-map.jpg" alt="Map of GAF roof coatings plants: Phoenix, AZ; Gum Springs, AR; Avon Lake, OH" style="object-fit:contain;padding:12px;mix-blend-mode:multiply"></div>
     <aside class="rail"><p class="subhead">Silicone Capabilities in Avon Lake, OH</p><img src="img/avon-lake.jpg" alt="Aerial view of the Avon Lake, Ohio plant" style="width:100%;mix-blend-mode:normal;display:block"><p style="font-size:var(--m);line-height:1.42;color:var(--gray)">Located on 4.5 acres just west of Cleveland, this 41,000 sq. ft third party greenfield project is dedicated to manufacturing silicone coatings, primers, mastics and sealants for GAF.</p><p style="font-size:var(--m);line-height:1.42;font-weight:700">This facility also features a CARE Contractor Training Center!</p></aside></div></div></div>`;
 }
