@@ -1,6 +1,6 @@
 {
   "kiosk": "tpo",
-  "updated": "2026-11-30T19:20:37.964Z",
+  "updated": "2026-11-30T19:21:35.421Z",
   "comments": [
     {
       "id": "mx3nl0suml4j",
@@ -14,6 +14,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-11-30T19:20:37.840Z"
+    },
+    {
+      "id": "mx3nm97evek5",
+      "screen": "home",
+      "label": "Menu",
+      "x": 1007,
+      "y": 206,
+      "text": "Correct name: GAF TPO Quick Spray Elite15™ Adhesive",
+      "author": "Kate",
+      "t": "2026-11-30T19:21:35.258Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-11-30T19:21:35.289Z"
     }
   ]
 }
