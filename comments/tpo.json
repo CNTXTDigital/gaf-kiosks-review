@@ -1,6 +1,6 @@
 {
   "kiosk": "tpo",
-  "updated": "2026-11-30T19:21:35.421Z",
+  "updated": "2026-11-30T19:22:16.061Z",
   "comments": [
     {
       "id": "mx3nl0suml4j",
@@ -27,6 +27,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-11-30T19:21:35.289Z"
+    },
+    {
+      "id": "mx3nn4l84yz8",
+      "screen": "home",
+      "label": "Menu",
+      "x": 1455,
+      "y": 325,
+      "text": "Can we zoom this out so you can see the aerosol, please",
+      "author": "Kate",
+      "t": "2026-11-30T19:22:15.932Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-11-30T19:22:15.967Z"
     }
   ]
 }
