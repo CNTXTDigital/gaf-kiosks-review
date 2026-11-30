@@ -15,3 +15,5 @@ With a `GITHUB_TOKEN` environment variable set in Netlify, every change is also 
 on the `review-comments` branch (not published), so comments can be read from the repository.
 Each kiosk folder has a `review-resolved.json`: notes from Context on comments that have been actioned, keyed by comment id.
 Reviewers see those comments as resolved, with the note.
+
+Netlify environment: `GITHUB_TOKEN` set Nov 30, 2026 (expires Feb 28, 2027; renew it then or the GitHub copy of comments stops).
