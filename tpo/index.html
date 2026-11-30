@@ -202,7 +202,7 @@ body.cmopen #cmPanel{display:flex}
 #cmPanel .body{flex:1;overflow:auto;padding:14px 16px;display:flex;flex-direction:column;gap:14px}
 #cmPanel h4{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#6b6f75}
 #cmPanel input,#cmPanel textarea{width:100%;box-sizing:border-box;border:1px solid #c9c9c6;border-radius:4px;padding:8px 10px;font:inherit;background:#fff}
-#cmPanel textarea{min-height:96px;resize:vertical}
+#cmPanel textarea{min-height:96px;resize:vertical}#cmPanel input.err{border-color:#D71920;box-shadow:0 0 0 2px rgba(215,25,32,.15)}#cmPanel .err-t{margin:6px 0 0;font-size:12px;color:#D71920}
 #cmPanel .btn{border:0;border-radius:4px;padding:8px 12px;font:600 13px system-ui,sans-serif;cursor:pointer;background:#101820;color:#fff}
 #cmPanel .btn.red{background:#D71920}#cmPanel .btn.ghost{background:#fff;color:#101820;border:1px solid #c9c9c6}
 #cmPanel .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -629,7 +629,7 @@ loadDir().then(() => writeFiles(true));
 const COMMENTS = true;
 const CM_KEY = 'gafk-tpo-comments', CM_NAME = 'gafk-tpo-reviewer';
 let CM = (() => { try { return JSON.parse(localStorage.getItem(CM_KEY)) || []; } catch (e) { return []; } })();
-let cmDraft = null, cmHi = null, cmLastKey = '', cmMsg = '', cmPending = [];
+let cmDraft = null, cmHi = null, cmLastKey = '', cmMsg = '', cmPending = [], cmNeedName = false;
 /* Shared mode: on the hosted review site, comments live on the server (/api/comments) so every reviewer sees them.
    Anywhere else (offline copy, Claude preview) they stay in this browser. review-resolved.json holds Context's notes on what was changed. */
 const CM_KIOSK = 'tpo'; let CM_SHARED = false, CTX = {};
@@ -682,7 +682,7 @@ function cmPanel() {
   const placing = document.body.classList.contains('cplace');
   $('#cmPanel').innerHTML = `<header><b>Review comments</b><button data-cm="close" aria-label="Close comments">×</button></header>
   <div class="body">
-    <div><h4>Your name</h4><input data-cm-name value="${cmEsc(name)}" placeholder="So GAF and Context know who commented"></div>
+    <div><h4>Your name <span style="color:#D71920">*</span></h4><input data-cm-name class="${cmNeedName && !name ? 'err' : ''}" value="${cmEsc(name)}" placeholder="Required, so everyone knows who commented">${cmNeedName && !name ? '<p class="err-t">Enter your name to add a comment.</p>' : ''}</div>
     <div><h4>This screen</h4><div class="scrn">${cmEsc(sc.label)}</div></div>
     ${cmDraft ? `<div><h4>New comment</h4><textarea data-cm-text placeholder="What should change here?"></textarea><div class="row" style="margin-top:8px"><button class="btn red" data-cm="post">Save comment</button><button class="btn ghost" data-cm="cancel">Cancel</button></div></div>`
       : `<div class="row"><button class="btn red" data-cm="place">${placing ? 'Click a spot on the screen…' : '+ Add a comment'}</button>${placing ? '<button class="btn ghost" data-cm="cancel">Cancel</button>' : ''}</div>
@@ -731,6 +731,7 @@ if (COMMENTS) {
     const a = e.target.closest('[data-cm],[data-cm-res],[data-cm-del],[data-cm-del2],[data-cm-keep],[data-cm-go],[data-cm-item]'); if (!a) return;
     const d = a.dataset; cmMsg = '';
     if (d.cm === 'close') return cmOpen(false);
+    if ((d.cm === 'place' || d.cm === 'post') && !cmName()) { cmMsg = ''; cmNeedName = true; cmPanel(); const n = $('#cmPanel [data-cm-name]'); n.focus(); return; }
     if (d.cm === 'place') { cmDraft = null; document.body.classList.add('cplace'); }
     if (d.cm === 'cancel') { cmDraft = null; document.body.classList.remove('cplace'); }
     let changed = false;
@@ -749,7 +750,7 @@ if (COMMENTS) {
     cmRefresh();
   });
   $('#cmPanel').addEventListener('change', async e => {
-    if (e.target.matches('[data-cm-name]')) { try { localStorage.setItem(CM_NAME, e.target.value.trim()); } catch (er) {} return; }
+    if (e.target.matches('[data-cm-name]')) { try { localStorage.setItem(CM_NAME, e.target.value.trim()); } catch (er) {} if (e.target.value.trim()) { cmNeedName = false; e.target.classList.remove('err'); $('#cmPanel .err-t')?.remove(); } return; }
     if (e.target.matches('[data-cm-file]') && e.target.files[0]) {
       try { const j = JSON.parse(await e.target.files[0].text()), inc = (j.comments || j).filter(c => c && c.id && c.screen && c.text); let n = 0;
         inc.forEach(c => { const i = CM.findIndex(x => x.id === c.id); if (i < 0) { CM.push(c); n++; } else CM[i] = { ...CM[i], ...c }; });
@@ -757,6 +758,7 @@ if (COMMENTS) {
       cmRefresh();
     }
   });
+  $('#cmPanel').addEventListener('input', e => { if (e.target.matches('[data-cm-name]')) { try { localStorage.setItem(CM_NAME, e.target.value.trim()); } catch (er) {} if (e.target.value.trim() && cmNeedName) { cmNeedName = false; e.target.classList.remove('err'); $('#cmPanel .err-t')?.remove(); } } });
   $('#cmPanel').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey) && e.target.matches('[data-cm-text]')) $('#cmPanel [data-cm="post"]').click(); e.stopPropagation(); });
   // follow the reviewer around the kiosk: redraw pins when the screen changes
   cmLoad(); cmLoadCtx();
