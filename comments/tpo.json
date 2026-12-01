@@ -1,6 +1,6 @@
 {
   "kiosk": "tpo",
-  "updated": "2026-11-30T19:30:04.123Z",
+  "updated": "2026-12-01T01:36:46.705Z",
   "comments": [
     {
       "id": "mx3nl0suml4j",
@@ -53,6 +53,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-11-30T19:30:03.997Z"
+    },
+    {
+      "id": "mx410r0b2nez",
+      "screen": "home",
+      "label": "Menu",
+      "x": 578,
+      "y": 562,
+      "text": "Streamline the CTAs a bit below for each card. Please use a small arrow instead of a bullet. \nFleece-Back TPO - Explore Recover →\nQuickSpray 15 - See specs →\nAerosols - View aerosols →\nCover Tape - Explore Cover Tape →\nMembraneShield - See how it works →\nSelf-Adhered TPO- Explore SA TPO →",
+      "author": "Kate",
+      "t": "2026-12-01T01:36:46.523Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-01T01:36:46.565Z"
     }
   ]
 }
