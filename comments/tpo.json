@@ -1,6 +1,6 @@
 {
   "kiosk": "tpo",
-  "updated": "2026-12-01T02:19:24.419Z",
+  "updated": "2026-12-01T02:21:23.187Z",
   "comments": [
     {
       "id": "mx3nl0suml4j",
@@ -209,6 +209,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-01T02:19:24.278Z"
+    },
+    {
+      "id": "mx42m45tm0jh",
+      "screen": "qs15:more",
+      "label": "Quick Spray 15 › More squares per canister",
+      "x": 431,
+      "y": 504,
+      "text": "I am starting to like it when there are headers and menu buttons on the left. Can we put the copy on the right side just for QS to see how it will look under Recover & QS15.",
+      "author": "Kate",
+      "t": "2026-12-01T02:21:22.961Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-01T02:21:23.008Z"
     }
   ]
 }
