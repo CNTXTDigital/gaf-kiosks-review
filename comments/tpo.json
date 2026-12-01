@@ -1,6 +1,6 @@
 {
   "kiosk": "tpo",
-  "updated": "2026-12-01T02:12:32.364Z",
+  "updated": "2026-12-01T02:19:24.419Z",
   "comments": [
     {
       "id": "mx3nl0suml4j",
@@ -196,6 +196,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-01T02:12:32.205Z"
+    },
+    {
+      "id": "mx42jkjnf610",
+      "screen": "qs15:more",
+      "label": "Quick Spray 15 › More squares per canister",
+      "x": 828,
+      "y": 80,
+      "text": "Instead of changing the color of the words, can we put a red line under where the tab is \"active\"",
+      "author": "Kate",
+      "t": "2026-12-01T02:19:24.227Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-01T02:19:24.278Z"
     }
   ]
 }
