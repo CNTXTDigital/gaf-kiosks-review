@@ -1,6 +1,6 @@
 {
   "kiosk": "tpo",
-  "updated": "2026-12-01T01:50:33.482Z",
+  "updated": "2026-12-01T01:52:24.886Z",
   "comments": [
     {
       "id": "mx3nl0suml4j",
@@ -131,6 +131,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-01T01:50:33.331Z"
+    },
+    {
+      "id": "mx41kuy3lzi0",
+      "screen": "recover:tot",
+      "label": "TPO Recover › TPO over TPO Recover",
+      "x": 589,
+      "y": 643,
+      "text": "Change to \"Industry Exclusive\"",
+      "author": "Kate",
+      "t": "2026-12-01T01:52:24.747Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-01T01:52:24.783Z"
     }
   ]
 }
