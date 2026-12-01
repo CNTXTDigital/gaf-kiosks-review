@@ -1,6 +1,6 @@
 {
   "kiosk": "tpo",
-  "updated": "2026-12-01T02:23:16.306Z",
+  "updated": "2026-12-01T02:33:53.919Z",
   "comments": [
     {
       "id": "mx3nl0suml4j",
@@ -235,6 +235,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-01T02:23:16.048Z"
+    },
+    {
+      "id": "mx4327htc16i",
+      "screen": "map",
+      "label": "Plant map",
+      "x": 1771,
+      "y": 74,
+      "text": "Change this one to \"EverGuard® TPO Extreme\"",
+      "author": "Kate",
+      "t": "2026-12-01T02:33:53.777Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-01T02:33:53.818Z"
     }
   ]
 }
