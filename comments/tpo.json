@@ -1,6 +1,6 @@
 {
   "kiosk": "tpo",
-  "updated": "2026-12-01T01:48:59.540Z",
+  "updated": "2026-12-01T01:50:33.482Z",
   "comments": [
     {
       "id": "mx3nl0suml4j",
@@ -118,6 +118,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-01T01:48:59.406Z"
+    },
+    {
+      "id": "mx41igy6t526",
+      "screen": "home",
+      "label": "Menu",
+      "x": 1071,
+      "y": 317,
+      "text": "Let's cut this a bit to balance it with the other cards: \"Let more coverage than industry-standard adhesives\"",
+      "author": "Kate",
+      "t": "2026-12-01T01:50:33.294Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-01T01:50:33.331Z"
     }
   ]
 }
