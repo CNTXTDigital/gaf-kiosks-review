@@ -1,6 +1,6 @@
 {
   "kiosk": "tpo",
-  "updated": "2026-12-01T01:48:30.263Z",
+  "updated": "2026-12-01T01:48:59.540Z",
   "comments": [
     {
       "id": "mx3nl0suml4j",
@@ -105,6 +105,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-01T01:46:50.344Z"
+    },
+    {
+      "id": "mx41ggh8dra8",
+      "screen": "home",
+      "label": "Menu",
+      "x": 235,
+      "y": 223,
+      "text": "Add breathing room between cards: Because the text block of one card sits right up against the photo of the next with only a faint divider, it takes an extra beat to see which image belongs to which headline. Adding a clear gutter (16–24px) or a subtle light gray card background will make each card read as a distinct unit.",
+      "author": "Kate",
+      "t": "2026-12-01T01:48:59.372Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-01T01:48:59.406Z"
     }
   ]
 }
