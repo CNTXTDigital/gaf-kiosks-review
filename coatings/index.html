@@ -284,6 +284,13 @@ body.cmopen #review{left:calc((100% - 380px) / 2)}
 #attract .aonly .a{margin-top:194px}
 .lcol:has(.sub button:nth-child(4)) .sub button,.lcol:has(.sub button:nth-child(4)) .ctas .tk{min-height:64px}
 .lcol .ctas .tk{align-items:center}
+
+/* ---------- Main menu, Dec 1: each card lifts off the page; touch shows a red line across the top ---------- */
+#home .grid{gap:24px;padding:24px;background:#E9E9E7}
+#home .card{position:relative;background:#fff;box-shadow:0 1px 2px rgba(16,24,32,.08),0 8px 24px rgba(16,24,32,.12);transition:transform .12s ease,box-shadow .12s ease}
+#home .card:after{content:'';position:absolute;left:0;right:0;top:0;height:6px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .18s ease;z-index:2}
+#home .card:active{transform:translateY(2px);box-shadow:0 1px 2px rgba(16,24,32,.08),0 3px 10px rgba(16,24,32,.12)}
+#home .card:active:after{transform:scaleX(1)}
 </style>
 </head>
 <body>

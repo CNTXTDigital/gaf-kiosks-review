@@ -18,6 +18,7 @@
   "mx42jkjnf610": "The active page now shows in bold white with a red bar under it. Applied across the series.",
   "mx42m45tm0jh": "On the canister view the product copy now sits on the right, above the canister. The header, product name and tabs stay on the left.",
   "mx42ojdjft2k": "Added Recover with GAF TPO in red under the headline.",
-  "mx43dyt3ced1": "Lead-ins added in bold. The first two sentences were trimmed so they don't repeat the lead-ins."
+  "mx43dyt3ced1": "Lead-ins added in bold. The first two sentences were trimmed so they don't repeat the lead-ins.",
+  "mx537y5h79gf": "Each card now sits on gray as its own white panel with a soft drop shadow. A touchscreen has no hover, so the accent line comes on touch instead: when a card is pressed, a red line runs across its top and the card dips slightly. Applied to the Coatings kiosk too."
  }
 }
