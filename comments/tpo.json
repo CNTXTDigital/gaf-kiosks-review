@@ -1,6 +1,6 @@
 {
   "kiosk": "tpo",
-  "updated": "2026-12-01T01:37:40.380Z",
+  "updated": "2026-12-01T01:38:34.294Z",
   "comments": [
     {
       "id": "mx3nl0suml4j",
@@ -79,6 +79,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-01T01:37:40.243Z"
+    },
+    {
+      "id": "mx41321hy5dh",
+      "screen": "home",
+      "label": "Menu",
+      "x": 422,
+      "y": 658,
+      "text": "Let's put \"Industry First\" on the image, similar to QS15. And keep just \"Primerless Cover Tape\" as the red header.",
+      "author": "Kate",
+      "t": "2026-12-01T01:38:34.133Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-01T01:38:34.181Z"
     }
   ]
 }
