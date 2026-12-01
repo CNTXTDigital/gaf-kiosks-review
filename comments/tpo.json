@@ -1,6 +1,6 @@
 {
   "kiosk": "tpo",
-  "updated": "2026-12-01T01:46:50.481Z",
+  "updated": "2026-12-01T01:48:30.263Z",
   "comments": [
     {
       "id": "mx3nl0suml4j",
@@ -11,9 +11,9 @@
       "text": "The main menu is getting there, but it is hard to tell that those are individual sections. They all kind of blend together.",
       "author": "Kate",
       "t": "2026-11-30T19:20:37.710Z",
-      "resolved": false,
+      "resolved": true,
       "reopen": false,
-      "updated": "2026-11-30T19:20:37.840Z"
+      "updated": "2026-12-01T01:48:30.119Z"
     },
     {
       "id": "mx3nm97evek5",
