@@ -1,6 +1,6 @@
 {
   "kiosk": "tpo",
-  "updated": "2026-12-01T01:54:30.217Z",
+  "updated": "2026-12-01T02:00:13.051Z",
   "comments": [
     {
       "id": "mx3nl0suml4j",
@@ -157,6 +157,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-01T01:54:30.065Z"
+    },
+    {
+      "id": "mx41uw570obv",
+      "screen": "recover:why",
+      "label": "TPO Recover › Signs of a Roof Recover Opportunity",
+      "x": 258,
+      "y": 274,
+      "text": "Let's use \"recover\" where instead of \"re-cover\"",
+      "author": "Kate",
+      "t": "2026-12-01T02:00:12.859Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-01T02:00:12.892Z"
     }
   ]
 }
