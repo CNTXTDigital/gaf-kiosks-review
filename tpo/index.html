@@ -138,7 +138,7 @@ h1,h2,h3,p{margin:0}
 #attract .q{width:724px;margin-top:194px;font-size:60px;line-height:1.08;font-weight:700}
 #attract .q span,#attract .a span{display:inline-block;opacity:0;transform:translateY(.45em);transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1)}
 #attract .in span{opacity:1;transform:none}
-#attract .a{width:724px;margin-top:36px;font-size:60px;line-height:1.1;font-weight:400}
+#attract .a{width:724px;margin-top:36px;font-size:75px;line-height:1.1;font-weight:400}
 #attract .foot{position:absolute;left:88px;right:88px;bottom:72px;display:flex;align-items:center;justify-content:space-between}
 #attract .touch{display:flex;align-items:center;gap:18px;font-size:26px;font-weight:700}
 #attract .touch i{width:22px;height:22px;border:3px solid #fff;animation:pulse 1.6s infinite}
@@ -351,7 +351,7 @@ const TOPICS = [
         <div style="display:grid;grid-template-rows:1fr 1fr;position:relative;z-index:1">
         <div class="fade" style="background:var(--red);color:#fff;padding:48px 52px;display:flex;flex-direction:column;justify-content:flex-end"><p style="font-size:240px;line-height:.78;font-weight:700;letter-spacing:-.03em">15</p><p style="margin-top:26px;font-size:var(--h3);font-weight:700">squares per canister</p></div>
         <div class="fade" style="animation-delay:.15s;background:var(--bg);padding:48px 52px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden"><svg aria-hidden="true" style="position:absolute;left:0;top:0;width:440px;height:484px" viewBox="0 0 440 484"><path d="M-2,104 C110,190 250,300 300,360 C350,420 250,440 180,410 C110,380 40,300 -2,268" fill="none" stroke="#101820" stroke-width="16" stroke-linecap="round" opacity=".09"/></svg><p style="position:relative;font-size:240px;line-height:.78;font-weight:700;letter-spacing:-.03em;color:#CBC9C7">10</p><p style="position:relative;margin-top:26px;font-size:var(--h3);font-weight:700;color:var(--gray)">the current canister</p></div></div></div>` },
-      { id: 'film', n: 'QS15 on the Roof Video', k: 'New', r: () => `<div class="slot"><svg width="96" height="96" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" fill="#D71920"/><path d="M17 13 L32 22 L17 31 Z" fill="#fff"/></svg><b>QS15 film</b><span>From the South Carolina shoot, now in edit. It drops in here, and its footage replaces the still in the loop.</span></div>` }
+      { id: 'film', n: 'QS15 on the Roof Video', k: 'New', r: () => `<div class="vid"><video src="vid/qs15-spray-pattern.mp4" poster="img/poster-qs15-spray.jpg" controls autoplay playsinline></video><div class="cap"><b>Quick Spray Elite 15: Spray Pattern</b><span>0:16</span></div></div>` }
     ] },
   { id: 'aerosols', cta: 'View aerosols', nav: 'Aerosols', label: 'Aerosol Accessories', badge: 'Industry First', card: 'img/card-aerosol.jpg',
     head: 'Stop hauling heavy canisters up the ladder',
