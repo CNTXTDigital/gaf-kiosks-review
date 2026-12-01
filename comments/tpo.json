@@ -1,6 +1,6 @@
 {
   "kiosk": "tpo",
-  "updated": "2026-12-01T19:20:08.120Z",
+  "updated": "2026-12-01T19:26:07.943Z",
   "comments": [
     {
       "id": "mx3nl0suml4j",
@@ -261,6 +261,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-01T19:20:07.899Z"
+    },
+    {
+      "id": "mx537y5h79gf",
+      "screen": "home",
+      "label": "Menu",
+      "x": 757,
+      "y": 238,
+      "text": "Right now, the cards blend into each other too much. Can we give them a subtle drop shadow so they lift off the page with a slight 3D effect? On hover, could we also add either a bolder outline or an accent line across the top of each card?",
+      "author": "Kate",
+      "t": "2026-12-01T19:26:07.781Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-01T19:26:07.828Z"
     }
   ]
 }
