@@ -1,6 +1,6 @@
 {
   "kiosk": "tpo",
-  "updated": "2026-12-01T01:36:46.705Z",
+  "updated": "2026-12-01T01:37:40.380Z",
   "comments": [
     {
       "id": "mx3nl0suml4j",
@@ -66,6 +66,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-01T01:36:46.565Z"
+    },
+    {
+      "id": "mx411wfhaqr3",
+      "screen": "home",
+      "label": "Menu",
+      "x": 1713,
+      "y": 178,
+      "text": "Let's put \"Industry First\" on the image, similar to QS15. And then just keep \"Aerosol Accessories\"",
+      "author": "Kate",
+      "t": "2026-12-01T01:37:40.205Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-01T01:37:40.243Z"
     }
   ]
 }
