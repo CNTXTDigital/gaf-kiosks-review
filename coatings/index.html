@@ -254,6 +254,36 @@ body.cmopen #review{left:calc((100% - 380px) / 2)}
 .lcol:has(.sub button:nth-child(4)) .sub{gap:10px}
 .lcol:has(.sub button:nth-child(4)) .sub button,.lcol:has(.sub button:nth-child(4)) .ctas .tk{min-height:68px;padding-top:10px;padding-bottom:10px}
 .lcol:has(.sub button:nth-child(4)) .ctas{margin-top:10px}
+/* ---------- Series update, Dec 1: client review notes ---------- */
+/* top nav: regular weight, current page bold with a red bar; widths held so nothing shifts */
+.hdr nav button,.hdr .util button{font-weight:400;display:flex;justify-content:center;align-items:stretch}
+.hdr nav button span,.hdr .util button span{position:relative;display:inline-flex;flex-direction:column;justify-content:center;padding:0 10px}
+.hdr nav button span:before,.hdr .util button span:before{content:attr(data-t);font-weight:700;height:0;overflow:hidden;visibility:hidden}
+.hdr nav button.cur,.hdr .util button.cur{color:#fff;font-weight:700}
+.hdr nav button.cur span:after,.hdr .util button.cur span:after{content:'';position:absolute;left:0;right:0;bottom:0;height:6px;background:#E2262D}
+.hdr .util button{padding:0 0 0 26px}
+/* left menu: inactive tabs gray, active tab white with red edge, shadow and chevron; same size either way */
+.lcol .sub button{border:0;background:#EDEDEB;color:#77787A;position:relative;box-shadow:none}
+.lcol .sub button .chev{display:none;width:12px;height:20px;flex:none;color:var(--red)}
+.lcol .sub button .k{margin-left:auto}
+.lcol .sub button.cur{background:#fff;color:var(--ink);font-weight:700;box-shadow:inset 8px 0 0 var(--red),0 3px 14px rgba(16,24,32,.16)}
+.lcol .sub button.cur .chev{display:block;margin-left:auto}
+.lcol .sub button.cur .k~.chev{margin-left:0}
+/* the brochure / take-away button reads as an action: white, outlined, download mark, set apart */
+.lcol .sub+div+.ctas,.lcol .sub~.ctas{margin-top:32px}
+.lcol .ctas .tk{background:#fff;border:2px solid var(--line);box-shadow:0 3px 14px rgba(16,24,32,.10);font-weight:700}
+.lcol .ctas .tk span{flex:1 1 auto}
+.lcol .ctas .tk .dlic{width:30px;height:30px;flex:none;color:var(--ink)}
+.lcol:has(.sub button:nth-child(4)) .sub~.ctas{margin-top:16px}
+/* main menu: cards separated by a gutter on light gray */
+#home .grid{gap:20px;padding:20px;background:var(--bg);border-top:0}
+#home .card:nth-child(n) .ph img{inset:0;height:100%}
+.card .tx{padding:36px 36px 34px}
+.card .go:before{display:none}
+/* loop: answer takes the question's place */
+#attract .aonly .a{margin-top:194px}
+.lcol:has(.sub button:nth-child(4)) .sub button,.lcol:has(.sub button:nth-child(4)) .ctas .tk{min-height:64px}
+.lcol .ctas .tk{align-items:center}
 </style>
 </head>
 <body>
@@ -361,21 +391,22 @@ const S = { view: {}, docs: [] };
 let cur = 'attract', curTopic = null;
 
 const header = active => `<header class="hdr"><button class="home" data-go="home" aria-label="Menu"><img src="img/roof-coatings-reverse-ol.png" alt="GAF Roof Coatings"></button>
-  <nav>${TOPICS.map(t => `<button data-go="${t.id}" class="${active === t.id ? 'cur' : ''}">${t.nav}</button>`).join('')}</nav>
-  <div class="util"><button data-go="map" class="${active === 'map' ? 'cur' : ''}">Plant map</button></div></header>`;
+  <nav>${TOPICS.map(t => `<button data-go="${t.id}" class="${active === t.id ? 'cur' : ''}"><span data-t="${t.nav}">${t.nav}</span></button>`).join('')}</nav>
+  <div class="util"><button data-go="map" class="${active === 'map' ? 'cur' : ''}"><span data-t="Plant map">Plant map</span></button></div></header>`;
 
+const DL = '<svg class="dlic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M6.5 9.5 12 15l5.5-5.5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>';
 function rTopic(t) {
   const v = t.views.find(x => x.id === S.view[t.id]) || t.views[0];
   return header(t.id) + `<div class="topic"><div class="lcol fade">
     <h1 class="state" style="margin-top:0">${t.head}</h1><p class="label" style="margin-top:40px">${t.label}</p>${t.detail ? `<p class="detail" style="margin-top:10px">${t.detail}</p>` : ''}
-    ${t.views.length > 1 ? `<div class="sub">${t.views.map(x => `<button data-view="${x.id}" class="${x === v ? 'cur' : ''}"><i></i><span>${x.n}</span>${x.k ? `<span class="k">${x.k}</span>` : ''}</button>`).join('')}</div>` : ''}
-    <div class="ctas"><button class="tk" data-act="take" data-t="${t.id}"><img src="${QR}" alt="">Take it with you</button></div></div>
+    ${t.views.length > 1 ? `<div class="sub">${t.views.map(x => `<button data-view="${x.id}" class="${x === v ? 'cur' : ''}"><i></i><span>${x.n}</span>${x.k ? `<span class="k">${x.k}</span>` : ''}<svg class="chev" viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3"/></svg></button>`).join('')}</div>` : ''}
+    <div class="ctas"><button class="tk" data-act="take" data-t="${t.id}"><img src="${QR}" alt=""><span>Take it with you</span>${DL}</button></div></div>
     <div class="rcol fade" style="animation-delay:.08s${v.bleed ? ';overflow:visible;background:#fff' : ''}">${v.rail ? `<div class="railwrap"${v.railW ? ` style="grid-template-columns:1fr ${v.railW}px"` : ''}><div class="rm">${v.r()}</div><aside class="rail">${v.rail()}</aside></div>` : v.r()}</div></div>`;
 }
 function rHome() {
   return header() + `
     <div class="grid">${TOPICS.map((t, i) => `<button class="card fade" data-go="${t.id}" style="animation-delay:${i * .05}s;position:relative"><span class="ph">${t.isNew ? '<span class="new">New</span>' : ''}<img src="${t.card}" alt=""></span>
-    <span class="tx"><span class="p">${t.cardP || t.label}</span><h3>${t.head.replace(/(\S+-\S+)/g, '<span style="white-space:nowrap">$1</span>')}</h3><span class="go"><b>${(t.cta || 'See how').replace(/ (Clear|Kymax|Mastic|profiles|guides|lineup)$/, '&nbsp;$1')}</b></span></span></button>`).join('')}</div>`;
+    <span class="tx"><span class="p">${t.cardP || t.label}</span><h3>${t.head.replace(/(\S+-\S+)/g, '<span style="white-space:nowrap">$1</span>')}</h3><span class="go"><b>${(t.cta || 'See how').replace(/ (Clear|Kymax|Mastic|profiles|guides|lineup)$/, '&nbsp;$1')}&nbsp;→</b></span></span></button>`).join('')}</div>`;
 }
 function rDocs() {
   const n = S.docs.length;
@@ -416,17 +447,21 @@ function shrinkQ(q) { // the large question shrinks toward the top left as it fa
   g.style.transform = 'scale(.6)'; g.style.opacity = 0;
   lt.push(setTimeout(() => q.classList.add('in'), 280)); lt.push(setTimeout(() => g.remove(), 900));
 }
+function dropQ(q) { // the question fades out; the answer takes its place
+  q.style.transition = 'opacity .45s ease'; q.style.opacity = 0;
+  lt.push(setTimeout(() => { q.style.display = 'none'; q.style.opacity = ''; q.style.transition = ''; q.parentNode.classList.add('aonly'); }, 480));
+}
 function loopStep(i) {
   lt.forEach(clearTimeout); lt = [];
   const A = $('#attract'), c = LOOP[i];
   A.querySelectorAll('.ghost').forEach(x => x.remove());
   const words = (el, t) => { el.classList.remove('in'); el.innerHTML = t.split(' ').map((w, k) => `<span style="transition-delay:${k * 60}ms">${w}</span>`).join(' '); };
-  const q = A.querySelector('.q'), a = A.querySelector('.a'); words(q, c.q); words(a, c.a);
+  const q = A.querySelector('.q'), a = A.querySelector('.a'); q.style.display = ''; q.parentNode.classList.remove('aonly'); words(q, c.q); words(a, c.a);
   supReg(q); supReg(a);
   // start the question as large as the rail allows, then shrink it to 60px to make room for the answer
   q.style.transition = 'none'; q.style.fontSize = bigSize(q) + 'px'; void A.offsetWidth; q.style.transition = '';
   lt.push(setTimeout(() => q.classList.add('in'), 150));
-  lt.push(setTimeout(() => shrinkQ(q), 3800));
+  lt.push(setTimeout(() => dropQ(q), 3800));   // series, Dec 1: answer screens show the answer only
   A.querySelectorAll('.r .m').forEach((m, k) => { m.classList.toggle('on', k === i); const v = m.querySelector('video'); if (v) k === i ? (v.currentTime = 0, v.play().catch(() => {})) : v.pause(); const im = m.querySelector('img.kb'); if (im && k === i) { im.style.animation = 'none'; void im.offsetWidth; im.style.animation = ''; } });
   [...A.querySelectorAll('.ticks span')].forEach((s, k) => { s.classList.remove('cur'); s.classList.toggle('done', k < i); }); void A.offsetWidth; A.querySelectorAll('.ticks span')[i].classList.add('cur');
   lt.push(setTimeout(() => a.classList.add('in'), 4900));
