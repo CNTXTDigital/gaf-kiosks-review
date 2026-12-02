@@ -1,6 +1,6 @@
 {
   "kiosk": "tpo",
-  "updated": "2026-12-01T19:26:07.943Z",
+  "updated": "2026-12-02T03:21:40.466Z",
   "comments": [
     {
       "id": "mx3nl0suml4j",
@@ -274,6 +274,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-01T19:26:07.828Z"
+    },
+    {
+      "id": "mx5k7hza52gv",
+      "screen": "qs15:film",
+      "label": "QuickSpray 15 › QS15 on the Roof Video",
+      "x": 599,
+      "y": 888,
+      "text": "Instead of the new and the arrow, can we put a play button in a circle to indicate it is a video?",
+      "author": "Kate",
+      "t": "2026-12-02T03:21:40.294Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-02T03:21:40.206Z"
     }
   ]
 }
