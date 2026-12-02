@@ -310,6 +310,14 @@ body.cmopen #cmPanel{display:flex}
 .lcol:has(.sub button:nth-child(4)) .ctas .tk.qc img,.lcol:has(.sub button:nth-child(4)) .ctas .tk.qc .qph{width:68px;height:68px;padding:5px}
 .lcol.bigl .label{font-size:var(--h1)!important;line-height:1.08;letter-spacing:-.01em;margin-top:6px!important}
 .lcol.bigl .sub{margin-top:48px}
+
+/* ---------- Dec 1: QS15 copy sits lower and wraps around the spray gun and wand ---------- */
+.rcopy{top:218px;left:56px;right:40px}
+.rcopy .rwrap{float:right;width:684px;height:520px;shape-outside:polygon(684px 0,684px 520px,214px 520px,214px 400px,500px 215px,500px 96px)}
+.rcopy .nw{white-space:normal}
+/* red product line on the left matches the headline size, all sections */
+.lcol .label{font-size:var(--h1)!important;line-height:1.08;letter-spacing:-.01em;margin-top:6px!important}
+.lcol .label+.detail{margin-top:20px!important}
 </style>
 </head>
 <body>
@@ -371,7 +379,7 @@ const TOPICS = [
     srcs: ['fb', 'n'], docs: [4], brochure: { label: 'Get the QS15 brochure', title: 'QS15 brochure' },   // trial layout, Nov 30
     views: [
       { id: 'more', n: 'More squares per canister', k: 'New', bleed: true, copyR: true, r: () => `<div style="position:absolute;inset:0;display:grid;grid-template-columns:1fr 440px">
-        <div class="fade" style="position:relative;background:#fff"><p class="rcopy">${BYID.qs15.detail}</p><img src="img/qs-canister-clean.jpg" alt="EverGuard TPO Quick Spray Adhesive canister with hose and spray gun" style="position:absolute;right:-20px;bottom:20px;height:640px"></div>
+        <div class="fade" style="position:relative;background:#fff"><p class="rcopy"><i class="rwrap" aria-hidden="true"></i>${BYID.qs15.detail}</p><img src="img/qs-canister-clean.jpg" alt="EverGuard TPO Quick Spray Adhesive canister with hose and spray gun" style="position:absolute;right:-20px;bottom:20px;height:640px"></div>
         <div style="display:grid;grid-template-rows:1fr 1fr;position:relative;z-index:1">
         <div class="fade" style="background:var(--red);color:#fff;padding:48px 52px;display:flex;flex-direction:column;justify-content:flex-end"><p style="font-size:240px;line-height:.78;font-weight:700;letter-spacing:-.03em">15</p><p style="margin-top:26px;font-size:var(--h3);font-weight:700">squares per canister</p></div>
         <div class="fade" style="animation-delay:.15s;background:var(--bg);padding:48px 52px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden"><svg aria-hidden="true" style="position:absolute;left:0;top:0;width:440px;height:484px" viewBox="0 0 440 484"><path d="M-2,104 C110,190 250,300 300,360 C350,420 250,440 180,410 C110,380 40,300 -2,268" fill="none" stroke="#101820" stroke-width="16" stroke-linecap="round" opacity=".09"/></svg><p style="position:relative;font-size:240px;line-height:.78;font-weight:700;letter-spacing:-.03em;color:#CBC9C7">10</p><p style="position:relative;margin-top:26px;font-size:var(--h3);font-weight:700;color:var(--gray)">the current canister</p></div></div></div>` },
@@ -445,7 +453,7 @@ const DL = '<svg class="dlic" viewBox="0 0 24 24" aria-hidden="true"><path d="M1
 function rTopic(t) {
   const v = t.views.find(x => x.id === S.view[t.id]) || t.views[0];
   return header(t.id) + `<div class="topic"><div class="lcol fade${t.lcolBig ? ' big' : ''}${t.bigLabel ? ' bigl' : ''}">
-    <h1 class="state" style="margin-top:0">${t.head}</h1>${t.hideIntro ? '' : `<p class="label" style="margin-top:40px">${t.bigLabel ? t.label.replace(/(\w+-\w+)/g, '<span style="white-space:nowrap">$1</span>') : t.label}</p>${t.detail && !t.bigLabel && !(t.copyRight && v.copyR) ? `<p class="detail" style="margin-top:10px">${t.detail}</p>` : ''}`}
+    <h1 class="state" style="margin-top:0">${t.head}</h1>${t.hideIntro ? '' : `<p class="label" style="margin-top:40px">${t.label.replace(/(\w+-\w+)/g, '<span style="white-space:nowrap">$1</span>')}</p>${t.detail && !t.bigLabel && !(t.copyRight && v.copyR) ? `<p class="detail" style="margin-top:10px">${t.detail}</p>` : ''}`}
     ${t.views.length > 1 ? `<div class="sub ${t.subStyle || ''}">${t.views.map(x => `<button data-view="${x.id}" class="${x === v ? 'cur' : ''}"><i></i><span>${x.n}</span>${x.k ? `<span class="k">${x.k}</span>` : ''}<svg class="chev" viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3"/></svg></button>`).join('')}</div>` : ''}
     ${src(...t.srcs.map(s => s === 'fb' ? 'Headline: ' + SRC.fb : s === 'n' ? SRC.n : 'Body: ' + SRC[s]))}
     <div class="ctas">${t.brochure ? `<button class="tk qc" data-act="brochure" data-t="${t.id}">${t.brochure.qr ? `<img src="${t.brochure.qr}" alt="QR code for the ${t.brochure.title}">` : `<i class="qph">QR</i>`}<span>${t.brochure.label}<small>${t.brochure.qr ? 'Tap to scan with your phone' : 'Tap for details'}</small></span></button>` : `<button class="tk qc" data-act="take" data-t="${t.id}"><img src="${QR}" alt="QR code for GAF commercial roofing"><span>Take it with you<small>Tap to choose documents</small></span></button>`}</div></div>
