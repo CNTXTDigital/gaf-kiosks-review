@@ -1,6 +1,6 @@
 {
   "kiosk": "tpo",
-  "updated": "2026-12-02T03:52:25.236Z",
+  "updated": "2026-12-02T03:54:39.764Z",
   "comments": [
     {
       "id": "mx3nl0suml4j",
@@ -495,6 +495,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-02T03:52:24.870Z"
+    },
+    {
+      "id": "mx5ldx0t9ylo",
+      "screen": "tape:tape",
+      "label": "Cover Tape › Primerless TPO Cover Tape",
+      "x": 1566,
+      "y": 330,
+      "text": "Only keep here: Peel → Stick → Roll and remove all the copy before that",
+      "author": "Kate",
+      "t": "2026-12-02T03:54:39.341Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-02T03:54:39.396Z"
     }
   ]
 }
