@@ -372,6 +372,24 @@ body.cmopen #review{left:calc((100% - 380px) / 2)}
 .accd .zoom{right:28px;bottom:28px}
 .mcb{width:150px;display:block;margin-bottom:28px;mix-blend-mode:multiply}
 .list.blue div:before{background:#1E4DA1}
+
+/* ---------- Series update, Dec 1: product name as a red eyebrow above the headline; video tabs and videos ---------- */
+.lcol .label,.lcol.bigl .label{font-size:28px!important;line-height:1.25;letter-spacing:0;margin:0 0 18px!important;font-weight:700;color:var(--red)}
+.lcol .label+h1{margin-top:0}
+.lcol h1.state+.detail{margin-top:24px!important}
+.lcol .sub button .play{width:40px;height:40px;flex:none;margin-left:auto;color:var(--red)}
+.lcol .sub button:not(.cur) .play{color:var(--gray)}
+.vid{justify-content:center}
+.vid .cap{display:none}
+.vid video,.vid iframe{border-top:1px solid var(--line)}
+.vid iframe{width:100%;aspect-ratio:16/9;border:0;background:#000;flex-shrink:0}
+.vid .badge{position:absolute;right:56px;bottom:20px}
+.vph{width:100%;aspect-ratio:16/9;background:var(--bg);border:2px dashed var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:var(--gray)}
+.vph svg{width:96px;height:96px}.vph b{font-size:var(--h3);color:var(--ink)}.vph span{font-size:var(--m)}
+.dl3{display:flex;flex-direction:column;gap:14px;margin-top:24px}
+.dl3>span{position:relative;padding-left:30px;display:block}
+.dl3>span:before{content:'';position:absolute;left:0;top:.5em;width:12px;height:12px;background:var(--red)}
+.dl3 b{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -430,7 +448,7 @@ const TOPICS = [
       { id: 'why', n: 'Why PVC KEE', orig: 'img/orig/pvcWhyKee-2.jpg', railW: 680,
         r: () => `<img src="img/kee-photo.jpg" alt="Rolls of EverGuard PVC on a roof with a crane behind">`,
         rail: () => `<div><p class="subhead">PVC benefits, plus</p>${lead('A solid plasticizer, not a liquid.')}${para('KEE (Ketone Ethylene Ester, aka Dow ELVALOY™ KEE) is a highly flexible polymer used as a plasticizer. Unlike the liquid plasticizers used in traditional PVC, KEE is a solid.')}${blist(['<b>Cold-weather flexibility.</b> Improved flexibility when temperatures drop.', '<b>Long-term weathering.</b> Performance that lasts over the life of the roof.', '<b>Chemical resistance.</b> Increased resistance to chemicals, grease, and jet fuel.*', '<b>Longer guarantees.</b> Eligible for GAF guarantee coverage up to 5 years longer than similar systems using standard PVC.'])}${foot('*GAF warranties and guarantees do not provide coverage against chemical exposure or exposure to grease, animal fats, and jet fuel.')}</div>` },
-      { id: 'film', n: 'Roofing It Right: Standard PVC vs PVC KEE', k: 'Video', orig: 'img/poster-roofing-right.jpg', r: () => vid('vid/pvc-roofing-right.mp4', 'img/poster-roofing-right.jpg', 'Roofing It Right: Standard PVC vs PVC KEE', '2:41') }
+      { id: 'film', n: 'Standard PVC vs PVC KEE Video', vid: true, orig: 'img/poster-roofing-right.jpg', r: () => vid('vid/pvc-roofing-right.mp4', 'img/poster-roofing-right.jpg', 'Roofing It Right: Standard PVC vs PVC KEE', '2:41') }
     ] },
   { id: 'about', cta: 'See the benefits', nav: 'EverGuard PVC', label: 'EverGuard® PVC', card: 'img/about-photo.jpg',
     head: 'What do you get with EverGuard PVC?', detail: '', docs: [0],
@@ -497,12 +515,13 @@ const header = active => `<header class="hdr"><button class="home" data-go="home
   <div class="util"><button data-go="map" class="${active === 'map' ? 'cur' : ''}"><span data-t="Plant map">Plant map</span></button></div></header>`;
 
 const DL = '<svg class="dlic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M6.5 9.5 12 15l5.5-5.5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>';
+const PLAY = '<svg class="play" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M16 12.5v15l12-7.5z" fill="currentColor"/></svg>';
 function rTopic(t) {
   const v = t.views.find(x => x.id === S.view[t.id]) || t.views[0];
   return header(t.id) + `<div class="topic"><div class="lcol fade">
-    <h1 class="state" style="margin-top:0">${t.head}</h1><p class="label" style="margin-top:40px">${t.label.replace(/(\w+-\w+)/g, '<span style="white-space:nowrap">$1</span>')}</p>${t.detail ? `<p class="detail" style="margin-top:10px">${t.detail}</p>` : ''}
-    ${t.views.length > 1 ? `<div class="sub">${t.views.map(x => `<button data-view="${x.id}" class="${x === v ? 'cur' : ''}"><i></i><span>${x.n}</span>${x.k ? `<span class="k">${x.k}</span>` : ''}<svg class="chev" viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3"/></svg></button>`).join('')}</div>` : ''}
-    <div class="ctas">${v.brochure ? `<button class="tk qc" data-act="brochure" data-t="${t.id}">${v.brochure.qr ? `<img src="${v.brochure.qr}" alt="QR code for the ${v.brochure.title}">` : `<i class="qph">QR</i>`}<span>${v.brochure.label}<small>${v.brochure.qr ? 'Tap to scan with your phone' : 'Tap for details'}</small></span></button>` : `<button class="tk qc" data-act="take" data-t="${t.id}"><img src="${QR}" alt="QR code"><span>Take it with you<small>Tap to choose documents</small></span></button>`}</div></div>
+    <p class="label">${t.label.replace(/(\w+-\w+)/g, '<span style="white-space:nowrap">$1</span>')}</p><h1 class="state" style="margin-top:0">${t.head}</h1>${t.detail ? `<p class="detail" style="margin-top:10px">${t.detail}</p>` : ''}
+    ${t.views.length > 1 ? `<div class="sub">${t.views.map(x => `<button data-view="${x.id}" class="${x === v ? 'cur' : ''}"><i></i><span>${x.n}</span>${x.vid ? PLAY : `${x.k ? `<span class="k">${x.k}</span>` : ''}<svg class="chev" viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3"/></svg>`}</button>`).join('')}</div>` : ''}
+    ${t.noTake ? '' : `<div class="ctas">${v.brochure ? `<button class="tk qc" data-act="brochure" data-t="${t.id}">${v.brochure.qr ? `<img src="${v.brochure.qr}" alt="QR code for the ${v.brochure.title}">` : `<i class="qph">QR</i>`}<span>${v.brochure.label}<small>${v.brochure.qr ? 'Tap to scan with your phone' : 'Tap for details'}</small></span></button>` : `<button class="tk qc" data-act="take" data-t="${t.id}"><img src="${QR}" alt="QR code"><span>Take it with you<small>Tap to choose documents</small></span></button>`}</div>`}</div>
     <div class="rcol fade" style="animation-delay:.08s${v.bleed ? ';overflow:visible;background:#fff' : ''}">${v.rail ? `<div class="railwrap"${v.railW ? ` style="grid-template-columns:1fr ${v.railW}px"` : ''}><div class="rm">${v.r()}</div><aside class="rail">${v.rail()}</aside></div>` : v.r()}</div></div>`;
 }
 function rHome() {

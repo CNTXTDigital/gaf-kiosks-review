@@ -362,6 +362,28 @@ body.cmopen #cmPanel{display:flex}
 .ag h4{font-size:var(--l);line-height:1.18;font-weight:700;min-height:3.6em}
 .ag p{font-size:var(--s);line-height:1.42;color:var(--gray);margin-top:14px}
 .ag p b{color:var(--ink)}
+
+/* ---------- Series update, Dec 1: product name as a red eyebrow above the headline; video tabs and videos ---------- */
+.lcol .label,.lcol.bigl .label{font-size:28px!important;line-height:1.25;letter-spacing:0;margin:0 0 18px!important;font-weight:700;color:var(--red)}
+.lcol .label+h1{margin-top:0}
+.lcol h1.state+.detail{margin-top:24px!important}
+.lcol .sub button .play{width:40px;height:40px;flex:none;margin-left:auto;color:var(--red)}
+.lcol .sub button:not(.cur) .play{color:var(--gray)}
+.vid{justify-content:center}
+.vid .cap{display:none}
+.vid video,.vid iframe{border-top:1px solid var(--line)}
+.vid iframe{width:100%;aspect-ratio:16/9;border:0;background:#000;flex-shrink:0}
+.vid .badge{position:absolute;right:56px;bottom:20px}
+.vph{width:100%;aspect-ratio:16/9;background:var(--bg);border:2px dashed var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:var(--gray)}
+.vph svg{width:96px;height:96px}.vph b{font-size:var(--h3);color:var(--ink)}.vph span{font-size:var(--m)}
+.dl3{display:flex;flex-direction:column;gap:14px;margin-top:24px}
+.dl3>span{position:relative;padding-left:30px;display:block}
+.dl3>span:before{content:'';position:absolute;left:0;top:.5em;width:12px;height:12px;background:var(--red)}
+.dl3 b{color:var(--ink)}
+.lcol.tight .detail{font-size:26px!important;line-height:1.36!important}
+.lcol.tight .dl3{gap:8px;margin-top:16px}
+.lcol.tight .sub{margin-top:24px;gap:10px}
+.lcol.tight .sub button{min-height:64px;padding-top:10px;padding-bottom:10px}
 </style>
 </head>
 <body>
@@ -424,7 +446,7 @@ const TOPICS = [
           </div></div>`,
         rail: () => `<div><span class="tag">Industry Exclusive</span><p class="subhead" style="margin-top:22px">TPO Smooth over TPO</p><p style="margin-top:14px;font-size:var(--l);font-weight:700;color:var(--red)">Labor-saving. Cost-effective.</p><p style="margin-top:16px;font-size:var(--m);line-height:1.45;color:var(--gray)">Rather than replace a structurally sound low-slope roof, recover it. This industry-first membrane is made for direct TPO-over-TPO recover, a durable GAF system that extends roof life and helps you win more jobs.</p><div class="list" style="margin-top:26px;font-size:var(--l)"><div>Extend the life of your roof and guarantee</div><div>Minimize disruption</div><div>Alternative to tear-off</div><div>Confidence</div></div></div>${src('g')}` }
     ] },
-  { id: 'qs15', cta: 'See specs', nav: 'QuickSpray 15', label: 'GAF TPO Quick Spray Elite15™ Adhesive', card: 'img/qs-canister-clean.jpg', isNew: true,
+  { id: 'qs15', cta: 'See specs', nav: 'Quick Spray Elite15™', noTake: true, label: 'GAF TPO Quick Spray Elite15™ Adhesive', card: 'img/qs-canister-clean.jpg', isNew: true,
     head: 'Get more coverage than industry-standard adhesives', copyRight: true,
     detail: '<span class="nw">15 squares of coverage in the same size canister. 50% longer between changeovers, fewer canisters up and down the roof, and nothing new to learn.</span>',
     srcs: ['fb', 'n'], docs: [4], brochure: { label: 'Get the QS15 brochure', title: 'QS15 brochure' },   // trial layout, Nov 30
@@ -434,7 +456,7 @@ const TOPICS = [
         <div style="display:grid;grid-template-rows:1fr 1fr;position:relative;z-index:1">
         <div class="fade" style="background:var(--red);color:#fff;padding:48px 52px;display:flex;flex-direction:column;justify-content:flex-end"><p style="font-size:240px;line-height:.78;font-weight:700;letter-spacing:-.03em">15</p><p style="margin-top:26px;font-size:var(--h3);font-weight:700">squares per canister</p></div>
         <div class="fade" style="animation-delay:.15s;background:var(--bg);padding:48px 52px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden"><svg aria-hidden="true" style="position:absolute;left:0;top:0;width:440px;height:484px" viewBox="0 0 440 484"><path d="M-2,174 C100,240 220,330 270,385 C320,440 230,465 165,440 C100,415 40,360 -2,328" fill="none" stroke="#101820" stroke-width="15" stroke-linecap="round" opacity=".09"/></svg><p style="position:relative;font-size:240px;line-height:.78;font-weight:700;letter-spacing:-.03em;color:#CBC9C7">10</p><p style="position:relative;margin-top:26px;font-size:var(--h3);font-weight:700;color:var(--gray)">the current canister</p></div></div></div>` },
-      { id: 'film', n: 'QS15 on the Roof Video', k: 'New', r: () => `<div class="vid"><video src="vid/qs15-spray-pattern.mp4" poster="img/poster-qs15-spray.jpg" controls autoplay playsinline></video><div class="cap"><b>Quick Spray Elite 15: Spray Pattern</b><span>0:15</span></div></div>` }
+      { id: 'film', n: 'Spray Pattern Video', vid: true, r: () => `<div class="vid"><video src="vid/qs15-spray-pattern.mp4" poster="img/poster-qs15-spray.jpg" controls autoplay playsinline></video><div class="cap"><b>Quick Spray Elite 15: Spray Pattern</b><span>0:15</span></div></div>` }
     ] },
   { id: 'aerosols', cta: 'View aerosols', nav: 'Aerosols', label: 'Aerosol Accessories', badge: 'Industry First', card: 'img/card-aerosol.jpg', narrow: true,
     head: 'Less equipment, less cleanup and faster job completion!',
@@ -444,14 +466,16 @@ const TOPICS = [
       { id: 'line', n: 'The aerosol line', orig: 'img/orig/ts_tpo9.jpg',
         r: () => `<div class="ag">${AERO.map(([cans, name, txt]) => `<div class="c${cans.length > 1 ? ' two' : ''}"><div class="cans">${cans.map(k => `<img src="img/can-${k}.jpg" alt="">`).join('')}</div><h4>${name}</h4><p>${txt}</p></div>`).join('')}</div>` }
     ] },
-  { id: 'tape', cta: 'Explore Cover Tape', nav: 'Cover Tape', label: 'Primerless Cover Tape', badge: 'Industry First', card: 'img/tape-photo.jpg',
-    head: 'Eliminate primer and flash-off wait times on seams',
-    detail: 'Save time and labor costs with industry’s first primerless, self-adhered TPO cover tape. Used for stripping-in TPO end laps and edge metal, the factory-built, easy-to-install GAF EverGuard® TPO Primerless Cover Tape reduces risk of leaks and callbacks, and helps create a uniform aesthetic.',
+  { id: 'tape', cta: 'Explore Cover Tape', nav: 'Cover Tape', label: 'Primerless Cover Tape', tight: true, badge: 'Industry First', card: 'img/tape-photo.jpg',
+    head: 'Cures like traditional cover tape — without the primer!',
+    detail: 'Save time and labor with the industry’s first primerless, self-adhered TPO cover tape.<span class="dl3"><span><b>Strips in fast:</b> Built for TPO end laps and edge metal.</span><span><b>Fewer callbacks:</b> Factory-built adhesion reduces leak risk.</span><span><b>Clean finish:</b> Delivers a uniform aesthetic on every seam.</span></span>',   // client copy, Dec 1
     srcs: ['fb', 'k'], docs: [6],
     views: [
       { id: 'tape', n: 'Primerless TPO Cover Tape', orig: 'img/orig/ts_tpo7.jpg',
-        r: () => `<img src="img/tape-photo.jpg" alt="Rolling Primerless TPO Cover Tape onto a seam" style="object-position:center 40%"><div class="frame" style="left:250px;top:250px;width:420px;height:420px;border-width:12px"></div>`,
-        rail: () => `<p class="pull">No primer to apply, no waiting for flash-off. Just peel, stick, roll.</p><img class="fade" src="img/tape-roll.jpg" alt="Roll of EverGuard Primerless TPO Cover Tape" style="width:100%;flex:1 1 0;min-height:0;object-fit:contain;animation-delay:.1s"><div><p style="font-size:80px;line-height:.9;font-weight:700;color:var(--red)">6″x100′</p><p style="margin-top:12px;font-size:var(--l);font-weight:700">rolls</p></div>` }
+        r: () => `<img src="img/tape-photo.jpg" alt="Rolling Primerless TPO Cover Tape onto a seam" style="object-position:center 40%">`,
+        rail: () => `<p class="pull" style="white-space:nowrap;font-size:var(--h3)">Peel → Stick → Roll</p><img class="fade" src="img/tape-roll.jpg" alt="Roll of EverGuard Primerless TPO Cover Tape" style="width:100%;flex:1 1 0;min-height:0;object-fit:contain;animation-delay:.1s"><div><p style="font-size:80px;line-height:.9;font-weight:700;color:var(--red)">6″x100′</p><p style="margin-top:12px;font-size:var(--l);font-weight:700">rolls</p></div>` },
+      { id: 'how', n: 'How-to-Install Video', vid: true, r: () => `<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/0FqR6CfYr68?rel=0&amp;modestbranding=1" title="How to install EverGuard Primerless TPO Cover Tape" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><span class="badge src">Streaming from YouTube for review; the show build needs the video file</span></div>` },
+      { id: 'pull', n: 'Pull Test Video', vid: true, r: () => `<div class="vid"><div class="vph"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 12.5v15l12-7.5z" fill="currentColor"/></svg><b>Pull test video</b><span>Video to come from GAF</span></div></div>` }
     ] },
   { id: 'shield', cta: 'See how it works', nav: 'MembraneShield', label: 'EverGuard® TPO with MembraneShield Temporary Dirt-Blocking Film', bigLabel: true, card: 'img/ms-photo.jpg',
     head: 'Peel back the film and walk away from a spotless roof',
@@ -461,17 +485,17 @@ const TOPICS = [
       { id: 'fb', n: 'Product Features and Benefits', orig: 'img/orig/tpo_ms_3.jpg',
         r: () => `<img src="img/ms-photo.jpg" alt="Peeling MembraneShield film off white TPO">`,
         rail: () => `<div><p class="subhead">Product Features and Benefits</p><p style="margin-top:14px;font-size:var(--l);font-weight:700;color:var(--red)">Install it. Peel it. Walk away.</p><p style="margin-top:16px;font-size:var(--m);line-height:1.45;color:var(--gray)">A monolayer protective sheet, factory-applied to keep the TPO clean during installation.</p><div class="list" style="margin-top:26px;font-size:var(--l)">${['<b>Clean through the build.</b> Great for tear-offs and recovers, where foot traffic can easily dirty a white roof before installation is complete.', '<b>Stays on until you’re done.</b> Left on while the roof goes down, then peeled off once installation is complete.', '<b>Made for visible roofs.</b> Ideal for highly visible roofs, where a clean finish matters most.', '<b>Faster than cleaning.</b> No water source to find, no cleanup labor and no runoff to manage.', '<b>Wide availability.</b> On EverGuard® TPO Smooth 60 and 80 mil, and EverGuard TPO Fleece-Back 60 mil.'].map(x => `<div>${x}</div>`).join('')}</div></div>`, railW: 680 },
-      { id: 'ov', n: 'Overview Video', r: () => `<div class="vid"><video src="vid/ms-15s.mp4" poster="img/poster-ms-15s.jpg" controls autoplay playsinline></video><div class="cap"><b>Overview Video</b><span>0:21</span></div></div>` },
+      { id: 'ov', n: 'Overview Video', vid: true, r: () => `<div class="vid"><video src="vid/ms-15s.mp4" poster="img/poster-ms-15s.jpg" controls autoplay playsinline></video><div class="cap"><b>Overview Video</b><span>0:21</span></div></div>` },
       { id: 'ds', n: 'Data Sheet', r: () => docScroll(['img/ms-sellsheet.jpg'], 'MembraneShield data sheet') },
-      { id: 'rir', n: 'Roofing it Right: Installation Video', r: () => `<div class="vid"><video src="vid/ms-roofing-it-right.mp4" poster="img/poster-ms-roofing-it-right.jpg" controls playsinline></video><div class="cap"><b>Roofing it Right: Installation of EverGuard® TPO Membrane Shield</b><span>Video</span></div></div>` }
+      { id: 'rir', n: 'Installation Video', vid: true, r: () => `<div class="vid"><video src="vid/ms-roofing-it-right.mp4" poster="img/poster-ms-roofing-it-right.jpg" controls playsinline></video><div class="cap"><b>Roofing it Right: Installation of EverGuard® TPO Membrane Shield</b><span>Video</span></div></div>` }
     ] },
   { id: 'sa', cta: 'Explore SA TPO', nav: 'SA TPO', label: 'EverGuard® Self-Adhered TPO', card: 'img/sa-poster-promo.jpg',
     head: 'Peel, stick, and roll—no buckets, odors, or wait times',
     detail: '', srcs: ['fb', 'k'], docs: [9],
     views: [
-      { id: 'intro', n: 'Self-Adhered TPO Intro Video', r: () => `<div class="vid"><video src="vid/sa-promo.mp4" poster="img/sa-poster-promo.jpg" controls autoplay playsinline></video><div class="cap"><b>Self-Adhered TPO Intro</b><span>Video</span></div></div>` },
-      { id: 'tl', n: 'Adhesive Installation Timelapse Comparison Video', r: () => `<div class="vid"><video src="vid/sa-comparison.mp4" poster="img/sa-poster-comparison.jpg" controls playsinline></video><div class="cap"><b>Adhesive Installation Timelapse Comparison</b><span>Video</span></div></div>` },
-      { id: 'rir', n: 'Roofing it Right: Product Overview Video', r: () => `<div class="vid"><video src="vid/sa-overview.mp4" poster="img/sa-poster-overview.jpg" controls playsinline></video><div class="cap"><b>Roofing it Right: Self-Adhered Product Overview</b><span>Video</span></div></div>` }
+      { id: 'intro', n: 'Self-Adhered TPO Intro Video', vid: true, r: () => `<div class="vid"><video src="vid/sa-promo.mp4" poster="img/sa-poster-promo.jpg" controls autoplay playsinline></video><div class="cap"><b>Self-Adhered TPO Intro</b><span>Video</span></div></div>` },
+      { id: 'tl', n: 'See How Fast It Installs', vid: true, r: () => `<div class="vid"><video src="vid/sa-comparison.mp4" poster="img/sa-poster-comparison.jpg" controls playsinline></video><div class="cap"><b>Adhesive Installation Timelapse Comparison</b><span>Video</span></div></div>` },
+      { id: 'rir', n: 'Product Overview Video', vid: true, r: () => `<div class="vid"><video src="vid/sa-overview.mp4" poster="img/sa-poster-overview.jpg" controls playsinline></video><div class="cap"><b>Roofing it Right: Self-Adhered Product Overview</b><span>Video</span></div></div>` }
     ] }
 ];
 const HAIL = ['Adhered EverGuard® TPO 60 mil Fleece-back Membrane over adhered 5/8” DEXcell FA VSH™ Glass Mat Roof Board', 'Adhered EverGuard® TPO 60 mil Fleece-back Membrane over adhered 5/8” DensDeck® StormX™ Prime Roof Board', 'Adhered EverGuard® TPO 60 mil Smooth Membrane over adhered 5/8” DEXcell FA VSH™ Glass Mat Roof Board', 'Adhered EverGuard® TPO 80 mil Fleece-back Membrane over simultaneously fastened 5/8” DEXcell FA VSH™ Glass Mat Roof Board', 'Adhered EverGuard® TPO 60 mil Fleece-back Membrane over simultaneously fastened 7/16” OSB', null];
@@ -501,13 +525,14 @@ const header = active => `<header class="hdr"><button class="home" data-go="home
   <div class="util"><button data-go="map" class="${active === 'map' ? 'cur' : ''}"><span data-t="Plant map">Plant map</span></button></div></header>`;
 
 const DL = '<svg class="dlic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M6.5 9.5 12 15l5.5-5.5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>';
+const PLAY = '<svg class="play" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M16 12.5v15l12-7.5z" fill="currentColor"/></svg>';
 function rTopic(t) {
   const v = t.views.find(x => x.id === S.view[t.id]) || t.views[0];
-  return header(t.id) + `<div class="topic${t.narrow ? ' narrow' : ''}"><div class="lcol fade${t.lcolBig ? ' big' : ''}${t.bigLabel ? ' bigl' : ''}">
-    <h1 class="state" style="margin-top:0">${t.head}</h1>${t.hideIntro ? '' : `<p class="label" style="margin-top:40px">${t.label.replace(/(\w+-\w+)/g, '<span style="white-space:nowrap">$1</span>')}</p>${t.detail && !t.bigLabel && !(t.copyRight && v.copyR) ? `<p class="detail" style="margin-top:10px">${t.detail}</p>` : ''}`}
-    ${t.views.length > 1 ? `<div class="sub ${t.subStyle || ''}">${t.views.map(x => `<button data-view="${x.id}" class="${x === v ? 'cur' : ''}"><i></i><span>${x.n}</span>${x.k ? `<span class="k">${x.k}</span>` : ''}<svg class="chev" viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3"/></svg></button>`).join('')}</div>` : ''}
+  return header(t.id) + `<div class="topic${t.narrow ? ' narrow' : ''}"><div class="lcol fade${t.tight ? ' tight' : ''}${t.lcolBig ? ' big' : ''}${t.bigLabel ? ' bigl' : ''}">
+    ${t.hideIntro ? '' : `<p class="label">${t.label.replace(/(\w+-\w+)/g, '<span style="white-space:nowrap">$1</span>')}</p>`}<h1 class="state" style="margin-top:0">${t.head}</h1>${t.hideIntro ? '' : `${t.detail && !t.bigLabel && !(t.copyRight && v.copyR) ? `<p class="detail" style="margin-top:10px">${t.detail}</p>` : ''}`}
+    ${t.views.length > 1 ? `<div class="sub ${t.subStyle || ''}">${t.views.map(x => `<button data-view="${x.id}" class="${x === v ? 'cur' : ''}"><i></i><span>${x.n}</span>${x.vid ? PLAY : `${x.k ? `<span class="k">${x.k}</span>` : ''}<svg class="chev" viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3"/></svg>`}</button>`).join('')}</div>` : ''}
     ${src(...t.srcs.map(s => s === 'fb' ? 'Headline: ' + SRC.fb : s === 'n' ? SRC.n : 'Body: ' + SRC[s]))}
-    <div class="ctas">${t.brochure ? `<button class="tk qc" data-act="brochure" data-t="${t.id}">${t.brochure.qr ? `<img src="${t.brochure.qr}" alt="QR code for the ${t.brochure.title}">` : `<i class="qph">QR</i>`}<span>${t.brochure.label}<small>${t.brochure.qr ? 'Tap to scan with your phone' : 'Tap for details'}</small></span></button>` : `<button class="tk qc" data-act="take" data-t="${t.id}"><img src="${QR}" alt="QR code for GAF commercial roofing"><span>Take it with you<small>Tap to choose documents</small></span></button>`}</div></div>
+    ${t.noTake ? '' : `<div class="ctas">${t.brochure ? `<button class="tk qc" data-act="brochure" data-t="${t.id}">${t.brochure.qr ? `<img src="${t.brochure.qr}" alt="QR code for the ${t.brochure.title}">` : `<i class="qph">QR</i>`}<span>${t.brochure.label}<small>${t.brochure.qr ? 'Tap to scan with your phone' : 'Tap for details'}</small></span></button>` : `<button class="tk qc" data-act="take" data-t="${t.id}"><img src="${QR}" alt="QR code for GAF commercial roofing"><span>Take it with you<small>Tap to choose documents</small></span></button>`}</div>`}</div>
     <div class="rcol fade" style="animation-delay:.08s${v.bleed ? ';overflow:visible;background:#fff' : ''}">${v.rail ? `<div class="railwrap"${v.railW ? ` style="grid-template-columns:1fr ${v.railW}px"` : ''}><div class="rm">${v.r()}</div><aside class="rail">${v.rail()}</aside></div>` : v.r()}</div></div>`;
 }
 function rHome() {
