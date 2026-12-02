@@ -1,6 +1,6 @@
 {
   "kiosk": "tpo",
-  "updated": "2026-12-02T03:50:46.394Z",
+  "updated": "2026-12-02T03:50:56.972Z",
   "comments": [
     {
       "id": "mx3nl0suml4j",
@@ -469,6 +469,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-02T03:50:45.995Z"
+    },
+    {
+      "id": "mx5l953o8p0n",
+      "screen": "shield:rir",
+      "label": "MembraneShield › Roofing it Right: Installation Video",
+      "x": 1233,
+      "y": 285,
+      "text": "Reamove header here on the video",
+      "author": "Kate",
+      "t": "2026-12-02T03:50:56.532Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-02T03:50:56.575Z"
     }
   ]
 }
