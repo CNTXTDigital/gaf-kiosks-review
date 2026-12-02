@@ -1,6 +1,6 @@
 {
   "kiosk": "tpo",
-  "updated": "2026-12-02T03:57:07.016Z",
+  "updated": "2026-12-02T03:57:18.611Z",
   "comments": [
     {
       "id": "mx3nl0suml4j",
@@ -521,6 +521,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-02T03:57:06.885Z"
+    },
+    {
+      "id": "mx5lhbldvzzo",
+      "screen": "sa:tl",
+      "label": "SA TPO › Adhesive Installation Timelapse Comparison Video",
+      "x": 1259,
+      "y": 266,
+      "text": "Remove this hedline",
+      "author": "Kate",
+      "t": "2026-12-02T03:57:18.193Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-02T03:57:18.244Z"
     }
   ]
 }
