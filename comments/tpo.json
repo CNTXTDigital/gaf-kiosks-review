@@ -1,6 +1,6 @@
 {
   "kiosk": "tpo",
-  "updated": "2026-12-02T20:31:54.927Z",
+  "updated": "2026-12-02T20:33:07.971Z",
   "comments": [
     {
       "id": "mx3nl0suml4j",
@@ -547,6 +547,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-02T20:31:54.608Z"
+    },
+    {
+      "id": "mx6l1ydmtd91",
+      "screen": "aerosols:line",
+      "label": "Aerosols › The aerosol line",
+      "x": 1489,
+      "y": 756,
+      "text": "Let's remove the names and put there banners or little icons, whether it is cleaner, primer or adhesive, and for what technology, like PVC vs TPO, and indicate there is LV50 with the adhesive.",
+      "author": "Kate",
+      "t": "2026-12-02T20:33:07.402Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-02T20:33:07.456Z"
     }
   ]
 }
