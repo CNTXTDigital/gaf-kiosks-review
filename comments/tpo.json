@@ -1,6 +1,6 @@
 {
   "kiosk": "tpo",
-  "updated": "2026-12-02T03:38:46.960Z",
+  "updated": "2026-12-02T03:41:19.324Z",
   "comments": [
     {
       "id": "mx3nl0suml4j",
@@ -365,6 +365,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-02T03:38:46.669Z"
+    },
+    {
+      "id": "mx5kwrfk35ai",
+      "screen": "tape:tape",
+      "label": "Cover Tape › Primerless TPO Cover Tape",
+      "x": 1365,
+      "y": 466,
+      "text": "Remove the white square",
+      "author": "Kate",
+      "t": "2026-12-02T03:41:18.944Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-02T03:41:19.021Z"
     }
   ]
 }
