@@ -1,6 +1,6 @@
 {
   "kiosk": "tpo",
-  "updated": "2026-12-02T03:50:56.972Z",
+  "updated": "2026-12-02T03:52:25.236Z",
   "comments": [
     {
       "id": "mx3nl0suml4j",
@@ -482,6 +482,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-02T03:50:56.575Z"
+    },
+    {
+      "id": "mx5lb18bhkfu",
+      "screen": "sa:tl",
+      "label": "SA TPO › Adhesive Installation Timelapse Comparison Video",
+      "x": 435,
+      "y": 767,
+      "text": "Shorten this to: \"Product Overview Video\"",
+      "author": "Kate",
+      "t": "2026-12-02T03:52:24.827Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-02T03:52:24.870Z"
     }
   ]
 }
