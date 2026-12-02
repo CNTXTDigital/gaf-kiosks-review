@@ -312,8 +312,8 @@ body.cmopen #cmPanel{display:flex}
 .lcol.bigl .sub{margin-top:48px}
 
 /* ---------- Dec 1: QS15 copy sits lower and wraps around the spray gun and wand ---------- */
-.rcopy{top:40px;left:56px;right:40px}
-.rcopy .rwrap{float:right;width:684px;height:560px;shape-outside:polygon(684px 0,684px 560px,0 560px,0 420px,440px 150px,440px 66px,684px 66px)}
+.rcopy{top:60px;left:56px;right:auto;width:450px}
+.rcopy .rwrap{display:none;float:right;width:684px;height:560px;shape-outside:polygon(684px 0,684px 560px,0 560px,0 420px,440px 150px,440px 66px,684px 66px)}
 .qscan{clip-path:inset(0 0 0 0)}
 .rcopy .nw{white-space:normal}
 /* red product line on the left matches the headline size, all sections */
@@ -381,10 +381,10 @@ const TOPICS = [
     srcs: ['fb', 'n'], docs: [4], brochure: { label: 'Get the QS15 brochure', title: 'QS15 brochure' },   // trial layout, Nov 30
     views: [
       { id: 'more', n: 'More squares per canister', k: 'New', bleed: true, copyR: true, r: () => `<div style="position:absolute;inset:0;display:grid;grid-template-columns:1fr 440px">
-        <div class="fade" style="position:relative;background:#fff;overflow:hidden"><p class="rcopy"><i class="rwrap" aria-hidden="true"></i><b class="rlead">15 squares of coverage in the same size canister.</b> 50% longer between changeovers, fewer canisters up and down the roof, and nothing new to learn.</p><img src="img/qs-canister-clean.jpg" alt="EverGuard TPO Quick Spray Adhesive canister with hose and spray gun" class="qscan" style="position:absolute;right:-20px;top:86px;height:833px"></div>
+        <div class="fade" style="position:relative;background:#fff;overflow:hidden"><p class="rcopy"><i class="rwrap" aria-hidden="true"></i><b class="rlead">15 squares of coverage in the same size canister.</b> 50% longer between changeovers, fewer canisters up and down the roof, and nothing new to learn.</p><img src="img/qs-canister-clean.jpg" alt="EverGuard TPO Quick Spray Adhesive canister with hose and spray gun" class="qscan" style="position:absolute;right:-20px;top:171px;height:800px"></div>
         <div style="display:grid;grid-template-rows:1fr 1fr;position:relative;z-index:1">
         <div class="fade" style="background:var(--red);color:#fff;padding:48px 52px;display:flex;flex-direction:column;justify-content:flex-end"><p style="font-size:240px;line-height:.78;font-weight:700;letter-spacing:-.03em">15</p><p style="margin-top:26px;font-size:var(--h3);font-weight:700">squares per canister</p></div>
-        <div class="fade" style="animation-delay:.15s;background:var(--bg);padding:48px 52px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden"><svg aria-hidden="true" style="position:absolute;left:0;top:0;width:440px;height:484px" viewBox="0 0 440 484"><path d="M-2,104 C110,190 250,300 300,360 C350,420 250,440 180,410 C110,380 40,300 -2,268" fill="none" stroke="#101820" stroke-width="16" stroke-linecap="round" opacity=".09"/></svg><p style="position:relative;font-size:240px;line-height:.78;font-weight:700;letter-spacing:-.03em;color:#CBC9C7">10</p><p style="position:relative;margin-top:26px;font-size:var(--h3);font-weight:700;color:var(--gray)">the current canister</p></div></div></div>` },
+        <div class="fade" style="animation-delay:.15s;background:var(--bg);padding:48px 52px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden"><svg aria-hidden="true" style="position:absolute;left:0;top:0;width:440px;height:484px" viewBox="0 0 440 484"><path d="M-2,174 C100,240 220,330 270,385 C320,440 230,465 165,440 C100,415 40,360 -2,328" fill="none" stroke="#101820" stroke-width="15" stroke-linecap="round" opacity=".09"/></svg><p style="position:relative;font-size:240px;line-height:.78;font-weight:700;letter-spacing:-.03em;color:#CBC9C7">10</p><p style="position:relative;margin-top:26px;font-size:var(--h3);font-weight:700;color:var(--gray)">the current canister</p></div></div></div>` },
       { id: 'film', n: 'QS15 on the Roof Video', k: 'New', r: () => `<div class="vid"><video src="vid/qs15-spray-pattern.mp4" poster="img/poster-qs15-spray.jpg" controls autoplay playsinline></video><div class="cap"><b>Quick Spray Elite 15: Spray Pattern</b><span>0:15</span></div></div>` }
     ] },
   { id: 'aerosols', cta: 'View aerosols', nav: 'Aerosols', label: 'Aerosol Accessories', badge: 'Industry First', card: 'img/card-aerosol.jpg',
