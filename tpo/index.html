@@ -302,12 +302,12 @@ body.cmopen #cmPanel{display:flex}
 
 /* ---------- Dec 1: take-away card anchored at the bottom of the left column, distinct from the menu tabs ---------- */
 .lcol .ctas{margin-top:auto!important;padding-top:28px}
-.lcol .ctas .tk.qc{background:none;border:0;box-shadow:none;padding:0;min-height:0;height:auto;gap:24px;align-items:center;font-size:30px;font-weight:700}
-.lcol .ctas .tk.qc img,.lcol .ctas .tk.qc .qph{width:120px;height:120px;flex:none;border:2px solid var(--line);padding:8px;background:#fff;box-sizing:border-box}
-.lcol .ctas .tk.qc .qph{display:flex;align-items:center;justify-content:center;border-style:dashed;font-style:normal;font-size:var(--s);color:var(--gray);font-weight:700}
+.lcol .ctas .tk.qc{background:none;border:0;box-shadow:none;padding:0;min-height:0;height:auto;gap:20px;align-items:center;font-size:30px;font-weight:700}
+.lcol .ctas .tk.qc img,.lcol .ctas .tk.qc .qph{width:68px;height:68px;flex:none;border:2px solid var(--line);padding:5px;background:#fff;box-sizing:border-box}
+.lcol .ctas .tk.qc .qph{display:flex;align-items:center;justify-content:center;border-style:dashed;font-style:normal;font-size:16px;color:var(--gray);font-weight:700}
 .lcol .ctas .tk.qc span small{display:block;font-size:var(--m);font-weight:400;color:var(--gray);margin-top:8px}
 .lcol:has(.sub button:nth-child(4)) .ctas{padding-top:12px}
-.lcol:has(.sub button:nth-child(4)) .ctas .tk.qc img,.lcol:has(.sub button:nth-child(4)) .ctas .tk.qc .qph{width:76px;height:76px;padding:5px}
+.lcol:has(.sub button:nth-child(4)) .ctas .tk.qc img,.lcol:has(.sub button:nth-child(4)) .ctas .tk.qc .qph{width:68px;height:68px;padding:5px}
 .lcol.bigl .label{font-size:var(--h1)!important;line-height:1.08;letter-spacing:-.01em;margin-top:6px!important}
 .lcol.bigl .sub{margin-top:48px}
 </style>
@@ -448,7 +448,7 @@ function rTopic(t) {
     <h1 class="state" style="margin-top:0">${t.head}</h1>${t.hideIntro ? '' : `<p class="label" style="margin-top:40px">${t.label}</p>${t.detail && !t.bigLabel && !(t.copyRight && v.copyR) ? `<p class="detail" style="margin-top:10px">${t.detail}</p>` : ''}`}
     ${t.views.length > 1 ? `<div class="sub ${t.subStyle || ''}">${t.views.map(x => `<button data-view="${x.id}" class="${x === v ? 'cur' : ''}"><i></i><span>${x.n}</span>${x.k ? `<span class="k">${x.k}</span>` : ''}<svg class="chev" viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3"/></svg></button>`).join('')}</div>` : ''}
     ${src(...t.srcs.map(s => s === 'fb' ? 'Headline: ' + SRC.fb : s === 'n' ? SRC.n : 'Body: ' + SRC[s]))}
-    <div class="ctas">${t.brochure ? `<button class="tk qc" data-act="brochure" data-t="${t.id}">${t.brochure.qr ? `<img src="${t.brochure.qr}" alt="QR code for the ${t.brochure.title}">` : `<i class="qph">QR</i>`}<span>${t.brochure.label}<small>${t.brochure.qr ? 'Tap or scan with your phone' : 'Tap for details'}</small></span></button>` : `<button class="tk qc" data-act="take" data-t="${t.id}"><img src="${QR}" alt="QR code for GAF commercial roofing"><span>Take it with you<small>Tap to choose documents</small></span></button>`}</div></div>
+    <div class="ctas">${t.brochure ? `<button class="tk qc" data-act="brochure" data-t="${t.id}">${t.brochure.qr ? `<img src="${t.brochure.qr}" alt="QR code for the ${t.brochure.title}">` : `<i class="qph">QR</i>`}<span>${t.brochure.label}<small>${t.brochure.qr ? 'Tap to scan with your phone' : 'Tap for details'}</small></span></button>` : `<button class="tk qc" data-act="take" data-t="${t.id}"><img src="${QR}" alt="QR code for GAF commercial roofing"><span>Take it with you<small>Tap to choose documents</small></span></button>`}</div></div>
     <div class="rcol fade" style="animation-delay:.08s${v.bleed ? ';overflow:visible;background:#fff' : ''}">${v.rail ? `<div class="railwrap"${v.railW ? ` style="grid-template-columns:1fr ${v.railW}px"` : ''}><div class="rm">${v.r()}</div><aside class="rail">${v.rail()}</aside></div>` : v.r()}</div></div>`;
 }
 function rHome() {
