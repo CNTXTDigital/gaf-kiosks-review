@@ -1,6 +1,6 @@
 {
   "kiosk": "tpo",
-  "updated": "2026-12-02T03:41:19.324Z",
+  "updated": "2026-12-02T03:46:26.448Z",
   "comments": [
     {
       "id": "mx3nl0suml4j",
@@ -378,6 +378,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-02T03:41:19.021Z"
+    },
+    {
+      "id": "mx5l3ceuzw8l",
+      "screen": "tape:tape",
+      "label": "Cover Tape › Primerless TPO Cover Tape",
+      "x": 316,
+      "y": 244,
+      "text": "Change this to \"Cures like traditional cover tape — without the primer!\"\nMake the \"Primerless Cover Tape\" a red eyebrow label",
+      "author": "Kate",
+      "t": "2026-12-02T03:46:26.070Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-02T03:46:26.118Z"
     }
   ]
 }
