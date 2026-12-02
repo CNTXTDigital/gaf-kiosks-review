@@ -337,10 +337,10 @@ body.cmopen #review{left:calc((100% - 380px) / 2)}
 
 /* documents in the lightbox: fit to width, tap to zoom to 2x and drag around */
 #lb:not(.set) .f{width:1600px;max-width:1600px;max-height:940px;touch-action:pan-x pan-y}
-#lb:not(.set) .f img{width:100%;max-width:none;cursor:zoom-in}
+#lb:not(.set) .f img{width:100%;max-width:none}
 #lb.zoom .f img{width:200%;cursor:zoom-out}
 #lb .zhint{display:none;color:#fff;font-size:var(--m)}
-#lb.on:not(.set) .zhint{display:block}
+#lb.on:not(.set) .zhint{display:none}
 #lb:not(.set) .lbbar{gap:40px}
 </style>
 </head>
@@ -650,7 +650,6 @@ document.addEventListener('click', e => {
   if (cur === 'attract' && e.target.closest('#attract')) { const c = LOOP[li]; go(c.go); return; }
   const g = e.target.closest('[data-go]'); if (g) { go(g.dataset.go); return; }
   const v = e.target.closest('[data-view]'); if (v) { S.view[curTopic.id] = v.dataset.view; rerender(); return; }
-  if (e.target.id === 'lb-img') { lbZoom(e); return; }
   const lbi = e.target.closest('[data-lbi]'); if (lbi) { LBI = +lbi.dataset.lbi; lbShow(); return; }
   const l = e.target.closest('[data-lb]'); if (l) { lightbox(l.dataset.lb, lbSet(l)); return; }
   const pk = e.target.closest('[data-pick]'); if (pk) { const [k, n] = pk.dataset.pick.split('='); S_PICK[k] = +n; rerender(); return; }
