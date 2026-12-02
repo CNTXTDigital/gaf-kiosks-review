@@ -343,6 +343,14 @@ body.cmopen #cmPanel{display:flex}
 .dpage .zoom{position:absolute;right:16px;bottom:16px;width:64px;height:64px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(16,24,32,.25)}
 .dpage .zoom svg{width:30px;height:30px}
 #lb:not(.set) .f{max-height:960px}
+
+/* documents in the lightbox: fit to width, tap to zoom to 2x and drag around */
+#lb:not(.set) .f{width:1600px;max-width:1600px;max-height:940px;touch-action:pan-x pan-y}
+#lb:not(.set) .f img{width:100%;max-width:none;cursor:zoom-in}
+#lb.zoom .f img{width:200%;cursor:zoom-out}
+#lb .zhint{display:none;color:#fff;font-size:var(--m)}
+#lb.on:not(.set) .zhint{display:block}
+#lb:not(.set) .lbbar{gap:40px}
 </style>
 </head>
 <body>
@@ -355,7 +363,7 @@ body.cmopen #cmPanel{display:flex}
 <div id="modal" role="dialog" aria-modal="true"><div class="box" id="m-box"></div></div>
 <div id="admin" role="dialog" aria-modal="true" aria-label="Kiosk admin"></div>
 <div id="cm" aria-hidden="true"></div>
-<div id="lb" role="dialog" aria-modal="true"><div class="f"><img id="lb-img" alt=""></div><video id="lb-vid" controls playsinline></video><button class="nav prev" data-act="lb-prev" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></button><button class="nav next" data-act="lb-next" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></button><div class="lbbar"><span class="cnt"></span><div class="strip"></div><button data-act="lb-close">Close</button></div></div>
+<div id="lb" role="dialog" aria-modal="true"><div class="f"><img id="lb-img" alt=""></div><video id="lb-vid" controls playsinline></video><button class="nav prev" data-act="lb-prev" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></button><button class="nav next" data-act="lb-next" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></button><div class="lbbar"><span class="cnt"></span><span class="zhint">Tap the page to zoom in</span><div class="strip"></div><button data-act="lb-close">Close</button></div></div>
 </div>
 <aside id="cmPanel" aria-label="Review comments"></aside>
 <div id="review"><span>Preview</span><button data-go="attract">Loop</button><button data-go="home">Menu</button>
@@ -649,6 +657,12 @@ function lightbox(src, set) {
   L.querySelector('.strip').innerHTML = LBS.map((f, k) => `<button data-lbi="${k}" aria-label="Photo ${k + 1}"><img src="${f}" alt=""></button>`).join('');
   lbShow(); L.classList.add('on');
 }
+function lbZoom(e) {   // documents: tap to zoom in to the spot you tapped, tap again to fit
+  const L = $('#lb'), f = $('#lb .f'), img = $('#lb-img'); if (L.classList.contains('set') || !L.classList.contains('on')) return;
+  const r = img.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height, z = !L.classList.contains('zoom');
+  L.classList.toggle('zoom', z); L.querySelector('.zhint').textContent = z ? 'Drag to move around · tap to zoom out' : 'Tap the page to zoom in';
+  if (z) requestAnimationFrame(() => { f.scrollLeft = fx * img.offsetWidth - f.clientWidth / 2; f.scrollTop = fy * img.offsetHeight - f.clientHeight / 2; });
+}
 function lbShow() {
   if (!LBS.length) return; const L = $('#lb'); $('#lb-img').src = LBS[LBI];
   L.querySelector('.cnt').textContent = `${LBI + 1} / ${LBS.length}`;
@@ -667,7 +681,7 @@ function x0(f, box) { const b = box.querySelector(`[data-lb="${f}"]`); return b 
   document.addEventListener('pointerup', e => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 60) lbGo(dx < 0 ? 1 : -1); });
   document.addEventListener('keydown', e => { if (!$('#lb').classList.contains('on')) return; if (e.key === 'ArrowRight') lbGo(1); if (e.key === 'ArrowLeft') lbGo(-1); if (e.key === 'Escape') closeLb(); });
 })();
-function closeLb() { $('#lb-vid').pause(); $('#lb').classList.remove('on'); }
+function closeLb() { $('#lb').classList.remove('zoom');  $('#lb-vid').pause(); $('#lb').classList.remove('on'); }
 
 document.addEventListener('click', e => {
   bump();
@@ -675,6 +689,7 @@ document.addEventListener('click', e => {
   if (cur === 'attract' && e.target.closest('#attract')) { const c = LOOP[li]; go(c.go); return; }
   const g = e.target.closest('[data-go]'); if (g) { go(g.dataset.go); return; }
   const v = e.target.closest('[data-view]'); if (v) { S.view[curTopic.id] = v.dataset.view; rerender(); return; }
+  if (e.target.id === 'lb-img') { lbZoom(e); return; }
   const lbi = e.target.closest('[data-lbi]'); if (lbi) { LBI = +lbi.dataset.lbi; lbShow(); return; }
   const l = e.target.closest('[data-lb]'); if (l) { lightbox(l.dataset.lb, lbSet(l)); return; }
   const d = e.target.closest('[data-doc]'); if (d) { const i = +d.dataset.doc; S.docs = S.docs.includes(i) ? S.docs.filter(x => x !== i) : S.docs.concat(i); rerender(); return; }
