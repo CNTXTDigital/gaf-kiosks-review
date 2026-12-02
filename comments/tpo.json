@@ -1,6 +1,6 @@
 {
   "kiosk": "tpo",
-  "updated": "2026-12-02T03:57:18.611Z",
+  "updated": "2026-12-02T20:31:54.927Z",
   "comments": [
     {
       "id": "mx3nl0suml4j",
@@ -534,6 +534,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-02T03:57:18.244Z"
+    },
+    {
+      "id": "mx6l0e6bkngr",
+      "screen": "aerosols:line",
+      "label": "Aerosols › The aerosol line",
+      "x": 1649,
+      "y": 654,
+      "text": "Let's reorganize these to start with cleaner, primer, and then put the adhesive at the end based on how popular these are.",
+      "author": "Kate",
+      "t": "2026-12-02T20:31:54.563Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-02T20:31:54.608Z"
     }
   ]
 }
