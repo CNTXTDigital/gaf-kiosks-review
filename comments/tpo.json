@@ -1,6 +1,6 @@
 {
   "kiosk": "tpo",
-  "updated": "2026-12-02T03:33:22.524Z",
+  "updated": "2026-12-02T03:35:25.538Z",
   "comments": [
     {
       "id": "mx3nl0suml4j",
@@ -326,6 +326,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-02T03:25:42.274Z"
+    },
+    {
+      "id": "mx5kp6ifncsq",
+      "screen": "aerosols:line",
+      "label": "Aerosols › The aerosol line",
+      "x": 1647,
+      "y": 283,
+      "text": "Can we put this in place of the \"Stop hauling....\"",
+      "author": "Kate",
+      "t": "2026-12-02T03:35:25.239Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-02T03:35:25.271Z"
     }
   ]
 }
