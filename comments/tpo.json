@@ -1,6 +1,6 @@
 {
   "kiosk": "tpo",
-  "updated": "2026-12-02T03:48:46.254Z",
+  "updated": "2026-12-02T03:49:41.853Z",
   "comments": [
     {
       "id": "mx3nl0suml4j",
@@ -430,6 +430,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-02T03:48:45.713Z"
+    },
+    {
+      "id": "mx5l7j8qnfuv",
+      "screen": "shield:fb",
+      "label": "MembraneShield › Product Features and Benefits",
+      "x": 188,
+      "y": 462,
+      "text": "Let's make the name/solution a smaller eyebrow label above the challange",
+      "author": "Kate",
+      "t": "2026-12-02T03:49:41.546Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-02T03:49:41.594Z"
     }
   ]
 }
