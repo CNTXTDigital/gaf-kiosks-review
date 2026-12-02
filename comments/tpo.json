@@ -1,6 +1,6 @@
 {
   "kiosk": "tpo",
-  "updated": "2026-12-02T03:22:57.239Z",
+  "updated": "2026-12-02T03:25:42.607Z",
   "comments": [
     {
       "id": "mx3nl0suml4j",
@@ -300,6 +300,32 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-02T03:22:56.831Z"
+    },
+    {
+      "id": "mx5kb6vg446s",
+      "screen": "qs15:film",
+      "label": "QuickSpray 15 › QS15 on the Roof Video",
+      "x": 192,
+      "y": 1008,
+      "text": "Remove the QR code section in QS Elite 15",
+      "author": "Kate",
+      "t": "2026-12-02T03:24:32.524Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-02T03:24:32.514Z"
+    },
+    {
+      "id": "mx5kcoocu4ku",
+      "screen": "qs15:film",
+      "label": "QuickSpray 15 › QS15 on the Roof Video",
+      "x": 181,
+      "y": 871,
+      "text": "Let's change this to \"Spray Pattern Video\" and remove that from the banner on the video",
+      "author": "Kate",
+      "t": "2026-12-02T03:25:42.252Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-02T03:25:42.274Z"
     }
   ]
 }
