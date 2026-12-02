@@ -1,6 +1,6 @@
 {
   "kiosk": "tpo",
-  "updated": "2026-12-02T03:46:49.070Z",
+  "updated": "2026-12-02T03:47:08.529Z",
   "comments": [
     {
       "id": "mx3nl0suml4j",
@@ -404,6 +404,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-02T03:46:48.704Z"
+    },
+    {
+      "id": "mx5l490zk2hz",
+      "screen": "tape:tape",
+      "label": "Cover Tape › Primerless TPO Cover Tape",
+      "x": 1685,
+      "y": 351,
+      "text": "Keep here \"Peel, stick, roll\" only.",
+      "author": "Kate",
+      "t": "2026-12-02T03:47:08.339Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-02T03:47:08.392Z"
     }
   ]
 }
