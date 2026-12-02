@@ -1,6 +1,6 @@
 {
   "kiosk": "tpo",
-  "updated": "2026-12-02T20:33:30.681Z",
+  "updated": "2026-12-02T20:33:55.690Z",
   "comments": [
     {
       "id": "mx3nl0suml4j",
@@ -573,6 +573,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-02T20:33:30.238Z"
+    },
+    {
+      "id": "mx6l2zd7xep8",
+      "screen": "aerosols:line",
+      "label": "Aerosols › The aerosol line",
+      "x": 868,
+      "y": 910,
+      "text": "We can remove all these write-ups at the bottom",
+      "author": "Kate",
+      "t": "2026-12-02T20:33:55.340Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-02T20:33:55.387Z"
     }
   ]
 }
