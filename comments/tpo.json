@@ -1,6 +1,6 @@
 {
   "kiosk": "tpo",
-  "updated": "2026-12-02T03:21:40.466Z",
+  "updated": "2026-12-02T03:22:57.239Z",
   "comments": [
     {
       "id": "mx3nl0suml4j",
@@ -287,6 +287,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-02T03:21:40.206Z"
+    },
+    {
+      "id": "mx5k953918qi",
+      "screen": "qs15:film",
+      "label": "QuickSpray 15 › QS15 on the Roof Video",
+      "x": 783,
+      "y": 56,
+      "text": "Can you change name to \"Quick Spray Elite15™ \"",
+      "author": "Kate",
+      "t": "2026-12-02T03:22:56.901Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-02T03:22:56.831Z"
     }
   ]
 }
