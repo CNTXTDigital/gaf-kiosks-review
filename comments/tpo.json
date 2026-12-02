@@ -1,6 +1,6 @@
 {
   "kiosk": "tpo",
-  "updated": "2026-12-02T03:49:41.853Z",
+  "updated": "2026-12-02T03:50:12.933Z",
   "comments": [
     {
       "id": "mx3nl0suml4j",
@@ -443,6 +443,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-02T03:49:41.594Z"
+    },
+    {
+      "id": "mx5l877z8ahb",
+      "screen": "shield:ov",
+      "label": "MembraneShield › Overview Video",
+      "x": 1043,
+      "y": 227,
+      "text": "Let's remove this header on the video",
+      "author": "Kate",
+      "t": "2026-12-02T03:50:12.623Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-02T03:50:12.676Z"
     }
   ]
 }
