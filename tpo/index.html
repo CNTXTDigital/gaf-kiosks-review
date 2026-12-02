@@ -397,6 +397,30 @@ body.cmopen #cmPanel{display:flex}
 .steps .n{font-size:var(--s);font-weight:700;color:var(--red);letter-spacing:.06em;text-transform:uppercase}
 .steps h4{font-size:44px;font-weight:700;line-height:1;margin:8px 0 0}
 .steps .tx p:last-child{font-size:var(--s);line-height:1.4;color:var(--gray);margin-top:10px}
+
+/* ---------- Dec 2: aerosol cards are type + membrane banners over larger cans; no write-ups ---------- */
+.ag{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.35fr) minmax(0,1.35fr)}
+.ag .c{padding:0;justify-content:flex-start}
+.ag .bn{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#101820;color:#fff;padding:18px 22px}
+.ag .bn b{font-size:var(--l);font-weight:700}
+.ag .bn span{font-size:20px;font-weight:700;letter-spacing:.06em;padding:6px 12px;background:var(--red);color:#fff}
+.ag .bn span.pvc{background:#1E4DA1}
+.ag .cans{flex:1;height:auto;min-height:0;margin:0;padding:40px 18px 36px;align-items:flex-end}
+.ag .cans figure{margin:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:0}
+.ag .cans figure img{height:auto;max-height:100%;width:auto;max-width:100%;min-height:0;object-fit:contain;flex:1 1 auto}
+.ag .c:not(.two) .cans figure img{max-width:88%}
+.ag .cans figcaption{font-size:var(--s);font-weight:700;margin-top:14px;text-align:center;white-space:nowrap}
+.ag{grid-template-columns:minmax(0,200px) minmax(0,200px) minmax(0,1fr) minmax(0,1fr);gap:12px;padding:40px 24px}
+.ag .bn{padding:16px 14px;flex-wrap:wrap}
+.ag .bn b{font-size:30px}
+.ag .bn span{font-size:18px;padding:5px 9px}
+.ag .cans{padding:40px 12px 36px;gap:12px}
+.ag .cans figure{height:auto}
+.ag .cans figure img,.ag .c:not(.two) .cans figure img{height:600px;max-height:none;width:auto;max-width:none;flex:none}
+.ag .cans figure{flex:none}
+.ag .bn{flex-direction:column;align-items:flex-start;gap:10px}
+.ag .cans{padding-top:28px}
+.ag .cans figure img{max-width:none!important}
 </style>
 </head>
 <body>
@@ -431,11 +455,11 @@ const QR = 'img/qr.png';
 /* Topics, in the order GAF gave. head = GAF's new menu headline. Everything else is lifted from the source named. */
 const BROCHURE_RECOVER = 'https://www.gaf.com/en-us/document-library/documents/brochures-&-literature/single-ply-recover-brochure-comeg528.pdf';
 // Dec 1: the aerosol line in four groups; copy shortened from gaf.com product pages
-const AERO = [
-  [[1, 2], 'EverGuard® TPO Quick Spray Adhesive', 'A sprayable, solvent-based contact adhesive for bonding smooth TPO membranes to various substrates. <b>Low VOC LV50 also available.</b>'],
-  [[3, 4], 'EverGuard® TPO Primer and TPO Red Primer', 'Primer for metal edges and cover tape helps ensure good adhesion to EverGuard® TPO. Red Primer goes on new or aged TPO membranes.'],
-  [[5], 'EverGuard® TPO Seam Cleaner', 'Prepares exposed or contaminated seams prior to heat welding.'],
-  [[6], 'EverGuard® PVC Membrane Cleaner', 'Cleans exposed or contaminated seams before heat welding, removes residual soap and revitalizes aged membranes.']
+const AERO = [   // Kate, Dec 2: cleaner, primer, then adhesive; type and membrane tags instead of names
+  ['Cleaner', 'TPO', [5]],
+  ['Cleaner', 'PVC', [6]],
+  ['Primer', 'TPO', [3, 4]],
+  ['Adhesive', 'TPO', [1, 2], ['Standard', 'LV50 Low VOC']]
 ];
 const TOPICS = [
   { id: 'recover', cta: 'Explore Recover', nav: 'TPO Recover', label: 'Recover with GAF TPO', bigLabel: true, card: 'img/recover-photo.jpg',
@@ -459,7 +483,7 @@ const TOPICS = [
           </div></div>`,
         rail: () => `<div><span class="tag">Industry Exclusive</span><p class="subhead" style="margin-top:22px">TPO Smooth over TPO</p><p style="margin-top:14px;font-size:var(--l);font-weight:700;color:var(--red)">Labor-saving. Cost-effective.</p><p style="margin-top:16px;font-size:var(--m);line-height:1.45;color:var(--gray)">Rather than replace a structurally sound low-slope roof, recover it. This industry-first membrane is made for direct TPO-over-TPO recover, a durable GAF system that extends roof life and helps you win more jobs.</p><div class="list" style="margin-top:26px;font-size:var(--l)"><div>Extend the life of your roof and guarantee</div><div>Minimize disruption</div><div>Alternative to tear-off</div><div>Confidence</div></div></div>${src('g')}` }
     ] },
-  { id: 'qs15', cta: 'See specs', nav: 'Quick Spray Elite15™', noTake: true, label: 'GAF TPO Quick Spray Elite15™ Adhesive', card: 'img/qs-canister-clean.jpg', isNew: true,
+  { id: 'qs15', cta: 'See specs', nav: 'Quick Spray Elite15™', noTake: true, label: 'GAF TPO Quick Spray Elite15™ Adhesive', card: 'img/card-qs15.jpg', isNew: true,
     head: 'Get more coverage than industry-standard adhesives', copyRight: true,
     detail: '<span class="nw">15 squares of coverage in the same size canister. 50% longer between changeovers, fewer canisters up and down the roof, and nothing new to learn.</span>',
     srcs: ['fb', 'n'], docs: [4], brochure: { label: 'Get the QS15 brochure', title: 'QS15 brochure' },   // trial layout, Nov 30
@@ -477,7 +501,7 @@ const TOPICS = [
     srcs: ['fb', 'rm'], docs: [5],
     views: [
       { id: 'line', n: 'The aerosol line', orig: 'img/orig/ts_tpo9.jpg',
-        r: () => `<div class="ag">${AERO.map(([cans, name, txt]) => `<div class="c${cans.length > 1 ? ' two' : ''}"><div class="cans">${cans.map(k => `<img src="img/can-${k}.jpg" alt="">`).join('')}</div><h4>${name}</h4><p>${txt}</p></div>`).join('')}</div>` }
+        r: () => `<div class="ag">${AERO.map(([type, mem, cans, caps]) => `<div class="c${cans.length > 1 ? ' two' : ''}"><div class="bn"><b>${type}</b><span class="${mem.toLowerCase()}">${mem}</span></div><div class="cans">${cans.map((k, n) => `<figure><img src="img/can-${k}.jpg" alt="GAF ${mem} ${type.toLowerCase()} aerosol">${caps ? `<figcaption>${caps[n]}</figcaption>` : ''}</figure>`).join('')}</div></div>`).join('')}</div>` }
     ] },
   { id: 'tape', cta: 'Explore Cover Tape', nav: 'Cover Tape', label: 'Primerless Cover Tape', tight: true, badge: 'Industry First', card: 'img/tape-photo.jpg',
     head: 'Cures like traditional cover tape — without the primer!',
@@ -501,7 +525,7 @@ const TOPICS = [
       { id: 'ds', n: 'Data Sheet', r: () => docScroll(['img/ms-sellsheet.jpg'], 'MembraneShield data sheet') },
       { id: 'rir', n: 'Installation Video', vid: true, r: () => `<div class="vid"><video src="vid/ms-roofing-it-right.mp4" poster="img/poster-ms-roofing-it-right.jpg" controls playsinline></video><div class="cap"><b>Roofing it Right: Installation of EverGuard® TPO Membrane Shield</b><span>Video</span></div></div>` }
     ] },
-  { id: 'sa', cta: 'Explore SA TPO', nav: 'SA TPO', label: 'EverGuard® Self-Adhered TPO', card: 'img/sa-poster-promo.jpg',
+  { id: 'sa', cta: 'Explore SA TPO', nav: 'SA TPO', label: 'EverGuard® Self-Adhered TPO', card: 'img/card-sa.jpg',
     head: 'Peel, stick, and roll—no buckets, odors, or wait times',
     detail: '', srcs: ['fb', 'k'], docs: [9],
     views: [
