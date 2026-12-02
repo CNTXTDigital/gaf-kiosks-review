@@ -291,6 +291,15 @@ body.cmopen #review{left:calc((100% - 380px) / 2)}
 #home .card:after{content:'';position:absolute;left:0;right:0;top:0;height:6px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .18s ease;z-index:2}
 #home .card:active{transform:translateY(2px);box-shadow:0 1px 2px rgba(16,24,32,.08),0 3px 10px rgba(16,24,32,.12)}
 #home .card:active:after{transform:scaleX(1)}
+
+/* ---------- Dec 1: take-away card anchored at the bottom of the left column, distinct from the menu tabs ---------- */
+.lcol .ctas{margin-top:auto!important;padding-top:28px}
+.lcol .ctas .tk.qc{background:none;border:0;box-shadow:none;padding:0;min-height:0;height:auto;gap:24px;align-items:center;font-size:30px;font-weight:700}
+.lcol .ctas .tk.qc img,.lcol .ctas .tk.qc .qph{width:120px;height:120px;flex:none;border:2px solid var(--line);padding:8px;background:#fff;box-sizing:border-box}
+.lcol .ctas .tk.qc .qph{display:flex;align-items:center;justify-content:center;border-style:dashed;font-style:normal;font-size:var(--s);color:var(--gray);font-weight:700}
+.lcol .ctas .tk.qc span small{display:block;font-size:var(--m);font-weight:400;color:var(--gray);margin-top:8px}
+.lcol:has(.sub button:nth-child(4)) .ctas{padding-top:12px}
+.lcol:has(.sub button:nth-child(4)) .ctas .tk.qc img,.lcol:has(.sub button:nth-child(4)) .ctas .tk.qc .qph{width:76px;height:76px;padding:5px}
 </style>
 </head>
 <body>
@@ -407,7 +416,7 @@ function rTopic(t) {
   return header(t.id) + `<div class="topic"><div class="lcol fade">
     <h1 class="state" style="margin-top:0">${t.head}</h1><p class="label" style="margin-top:40px">${t.label}</p>${t.detail ? `<p class="detail" style="margin-top:10px">${t.detail}</p>` : ''}
     ${t.views.length > 1 ? `<div class="sub">${t.views.map(x => `<button data-view="${x.id}" class="${x === v ? 'cur' : ''}"><i></i><span>${x.n}</span>${x.k ? `<span class="k">${x.k}</span>` : ''}<svg class="chev" viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3"/></svg></button>`).join('')}</div>` : ''}
-    <div class="ctas"><button class="tk" data-act="take" data-t="${t.id}"><img src="${QR}" alt=""><span>Take it with you</span>${DL}</button></div></div>
+    <div class="ctas"><button class="tk qc" data-act="take" data-t="${t.id}"><img src="${QR}" alt="QR code"><span>Take it with you<small>Tap to choose documents</small></span></button></div></div>
     <div class="rcol fade" style="animation-delay:.08s${v.bleed ? ';overflow:visible;background:#fff' : ''}">${v.rail ? `<div class="railwrap"${v.railW ? ` style="grid-template-columns:1fr ${v.railW}px"` : ''}><div class="rm">${v.r()}</div><aside class="rail">${v.rail()}</aside></div>` : v.r()}</div></div>`;
 }
 function rHome() {

@@ -299,6 +299,17 @@ body.cmopen #cmPanel{display:flex}
 #attract .pl.on{opacity:1;transform:none}
 #attract .pl.out{opacity:0;transform:translateX(-70px);transition:opacity .3s ease,transform .45s cubic-bezier(.6,0,.8,.3)}
 #attract.intro .pl{opacity:0}
+
+/* ---------- Dec 1: take-away card anchored at the bottom of the left column, distinct from the menu tabs ---------- */
+.lcol .ctas{margin-top:auto!important;padding-top:28px}
+.lcol .ctas .tk.qc{background:none;border:0;box-shadow:none;padding:0;min-height:0;height:auto;gap:24px;align-items:center;font-size:30px;font-weight:700}
+.lcol .ctas .tk.qc img,.lcol .ctas .tk.qc .qph{width:120px;height:120px;flex:none;border:2px solid var(--line);padding:8px;background:#fff;box-sizing:border-box}
+.lcol .ctas .tk.qc .qph{display:flex;align-items:center;justify-content:center;border-style:dashed;font-style:normal;font-size:var(--s);color:var(--gray);font-weight:700}
+.lcol .ctas .tk.qc span small{display:block;font-size:var(--m);font-weight:400;color:var(--gray);margin-top:8px}
+.lcol:has(.sub button:nth-child(4)) .ctas{padding-top:12px}
+.lcol:has(.sub button:nth-child(4)) .ctas .tk.qc img,.lcol:has(.sub button:nth-child(4)) .ctas .tk.qc .qph{width:76px;height:76px;padding:5px}
+.lcol.bigl .label{font-size:var(--h1)!important;line-height:1.08;letter-spacing:-.01em;margin-top:6px!important}
+.lcol.bigl .sub{margin-top:48px}
 </style>
 </head>
 <body>
@@ -333,7 +344,7 @@ const QR = 'img/qr.png';
 /* Topics, in the order GAF gave. head = GAF's new menu headline. Everything else is lifted from the source named. */
 const BROCHURE_RECOVER = 'https://www.gaf.com/en-us/document-library/documents/brochures-&-literature/single-ply-recover-brochure-comeg528.pdf';
 const TOPICS = [
-  { id: 'recover', cta: 'Explore Recover', nav: 'TPO Recover', label: 'Recover with GAF TPO', card: 'img/recover-photo.jpg',
+  { id: 'recover', cta: 'Explore Recover', nav: 'TPO Recover', label: 'Recover with GAF TPO', bigLabel: true, card: 'img/recover-photo.jpg',
     head: 'Skip the tear-off and recover straight over the old roof',
     detail: 'Instead of replacing your structurally sound low-slope roof, consider one of these cost-effective recovery strategies.',   // client copy, Nov 30
     srcs: ['fb', 'k'], docs: [0, 1, 2, 3], brochure: { label: 'Get the recover brochure', title: 'Single-Ply Recover brochure', url: BROCHURE_RECOVER, qr: 'img/qr-recover-brochure.png' },   // client edits Nov 30
@@ -352,8 +363,7 @@ const TOPICS = [
             <img src="img/tpo-over-tpo-assembly.jpg" alt="Roof assembly: new smooth EverGuard TPO adhered over the existing TPO roof" style="position:relative;inset:auto;width:640px;height:auto;display:block">
             <div class="callout2 up" style="margin-left:34%"><i style="height:312px;margin-top:-252px"></i><span>Existing TPO stays in place</span></div>
           </div></div>`,
-        rail: () => `<div><span class="tag">Industry Exclusive</span><p class="subhead" style="margin-top:22px">TPO Smooth over TPO</p><p style="margin-top:18px;font-size:var(--m);line-height:1.45;color:var(--gray)">A new, industry-first membrane solution specifically developed for direct TPO-over-TPO recover applications.</p><p style="margin-top:14px;font-size:var(--m);font-weight:700;color:var(--red)">Labor-saving. Cost-effective</p></div>
-          <div style="margin-top:auto"><p class="kicker" style="font-size:var(--l)">Why recover with smooth TPO membrane?</p><p style="margin-top:10px;font-size:var(--s);line-height:1.45;color:var(--gray)">Compete successfully for more jobs by offering a cost-effective, durable GAF roof recovery system that extends roof life and saves on labor.</p><div class="list" style="margin-top:14px"><div>Extend the life of your roof and guarantee</div><div>Minimize disruption</div><div>Alternative to tear-off</div><div>Confidence</div></div></div>${src('g')}` }
+        rail: () => `<div><span class="tag">Industry Exclusive</span><p class="subhead" style="margin-top:22px">TPO Smooth over TPO</p><p style="margin-top:14px;font-size:var(--l);font-weight:700;color:var(--red)">Labor-saving. Cost-effective.</p><p style="margin-top:16px;font-size:var(--m);line-height:1.45;color:var(--gray)">Rather than replace a structurally sound low-slope roof, recover it. This industry-first membrane is made for direct TPO-over-TPO recover, a durable GAF system that extends roof life and helps you win more jobs.</p><div class="list" style="margin-top:26px;font-size:var(--l)"><div>Extend the life of your roof and guarantee</div><div>Minimize disruption</div><div>Alternative to tear-off</div><div>Confidence</div></div></div>${src('g')}` }
     ] },
   { id: 'qs15', cta: 'See specs', nav: 'QuickSpray 15', label: 'GAF TPO Quick Spray Elite15™ Adhesive', card: 'img/qs-canister-clean.jpg', isNew: true,
     head: 'Get more coverage than industry-standard adhesives', copyRight: true,
@@ -434,11 +444,11 @@ const header = active => `<header class="hdr"><button class="home" data-go="home
 const DL = '<svg class="dlic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M6.5 9.5 12 15l5.5-5.5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>';
 function rTopic(t) {
   const v = t.views.find(x => x.id === S.view[t.id]) || t.views[0];
-  return header(t.id) + `<div class="topic"><div class="lcol fade${t.lcolBig ? ' big' : ''}">
-    <h1 class="state" style="margin-top:0">${t.head}</h1>${t.hideIntro ? '' : `<p class="label" style="margin-top:40px">${t.label}</p>${t.detail && !(t.copyRight && v.copyR) ? `<p class="detail" style="margin-top:10px">${t.detail}</p>` : ''}`}
+  return header(t.id) + `<div class="topic"><div class="lcol fade${t.lcolBig ? ' big' : ''}${t.bigLabel ? ' bigl' : ''}">
+    <h1 class="state" style="margin-top:0">${t.head}</h1>${t.hideIntro ? '' : `<p class="label" style="margin-top:40px">${t.label}</p>${t.detail && !t.bigLabel && !(t.copyRight && v.copyR) ? `<p class="detail" style="margin-top:10px">${t.detail}</p>` : ''}`}
     ${t.views.length > 1 ? `<div class="sub ${t.subStyle || ''}">${t.views.map(x => `<button data-view="${x.id}" class="${x === v ? 'cur' : ''}"><i></i><span>${x.n}</span>${x.k ? `<span class="k">${x.k}</span>` : ''}<svg class="chev" viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3"/></svg></button>`).join('')}</div>` : ''}
     ${src(...t.srcs.map(s => s === 'fb' ? 'Headline: ' + SRC.fb : s === 'n' ? SRC.n : 'Body: ' + SRC[s]))}
-    <div class="ctas">${t.brochure ? `<button class="tk" data-act="brochure" data-t="${t.id}">${t.brochure.qr ? `<img src="${t.brochure.qr}" alt="">` : `<img src="${QR}" alt="">`}<span>${t.brochure.label}</span>${DL}</button>` : `<button class="tk" data-act="take" data-t="${t.id}"><img src="${QR}" alt=""><span>Take it with you</span>${DL}</button>`}</div></div>
+    <div class="ctas">${t.brochure ? `<button class="tk qc" data-act="brochure" data-t="${t.id}">${t.brochure.qr ? `<img src="${t.brochure.qr}" alt="QR code for the ${t.brochure.title}">` : `<i class="qph">QR</i>`}<span>${t.brochure.label}<small>${t.brochure.qr ? 'Tap or scan with your phone' : 'Tap for details'}</small></span></button>` : `<button class="tk qc" data-act="take" data-t="${t.id}"><img src="${QR}" alt="QR code for GAF commercial roofing"><span>Take it with you<small>Tap to choose documents</small></span></button>`}</div></div>
     <div class="rcol fade" style="animation-delay:.08s${v.bleed ? ';overflow:visible;background:#fff' : ''}">${v.rail ? `<div class="railwrap"${v.railW ? ` style="grid-template-columns:1fr ${v.railW}px"` : ''}><div class="rm">${v.r()}</div><aside class="rail">${v.rail()}</aside></div>` : v.r()}</div></div>`;
 }
 function rHome() {
