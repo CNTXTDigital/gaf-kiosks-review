@@ -1,6 +1,6 @@
 {
   "kiosk": "tpo",
-  "updated": "2026-12-02T03:25:42.607Z",
+  "updated": "2026-12-02T03:32:34.713Z",
   "comments": [
     {
       "id": "mx3nl0suml4j",
@@ -326,6 +326,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-02T03:25:42.274Z"
+    },
+    {
+      "id": "mx5klip5flhb",
+      "screen": "aerosols:line",
+      "label": "Aerosols › The aerosol line",
+      "x": 1609,
+      "y": 274,
+      "text": "Let's put this on the left side of the slide, replacing the \"Stop hauling...\"",
+      "author": "Kate",
+      "t": "2026-12-02T03:32:34.409Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-02T03:32:34.430Z"
     }
   ]
 }
