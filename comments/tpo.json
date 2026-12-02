@@ -1,6 +1,6 @@
 {
   "kiosk": "tpo",
-  "updated": "2026-12-02T03:35:25.538Z",
+  "updated": "2026-12-02T03:36:32.871Z",
   "comments": [
     {
       "id": "mx3nl0suml4j",
@@ -339,6 +339,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-02T03:35:25.271Z"
+    },
+    {
+      "id": "mx5kqmhx7e2l",
+      "screen": "aerosols:line",
+      "label": "Aerosols › The aerosol line",
+      "x": 1796,
+      "y": 562,
+      "text": "Possible to break these into 4 cans, showcasing that some of them are Primer, cleaner, and adhesive? And what technology are they for: TPO vs. PC?",
+      "author": "Kate",
+      "t": "2026-12-02T03:36:32.613Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-02T03:36:32.652Z"
     }
   ]
 }
