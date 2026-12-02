@@ -363,6 +363,8 @@ body.cmopen #cmPanel{display:flex}
 .ag p{font-size:var(--s);line-height:1.42;color:var(--gray);margin-top:14px}
 .ag p b{color:var(--ink)}
 
+/* Dec 1: generic Take it with you card removed; document-specific cards stay */
+.lcol .ctas:empty{display:none}
 /* ---------- Series update, Dec 1: product name as a red eyebrow above the headline; video tabs and videos ---------- */
 .lcol .label,.lcol.bigl .label{font-size:28px!important;line-height:1.25;letter-spacing:0;margin:0 0 18px!important;font-weight:700;color:var(--red)}
 .lcol .label+h1{margin-top:0}
@@ -532,7 +534,7 @@ function rTopic(t) {
     ${t.hideIntro ? '' : `<p class="label">${t.label.replace(/(\w+-\w+)/g, '<span style="white-space:nowrap">$1</span>')}</p>`}<h1 class="state" style="margin-top:0">${t.head}</h1>${t.hideIntro ? '' : `${t.detail && !t.bigLabel && !(t.copyRight && v.copyR) ? `<p class="detail" style="margin-top:10px">${t.detail}</p>` : ''}`}
     ${t.views.length > 1 ? `<div class="sub ${t.subStyle || ''}">${t.views.map(x => `<button data-view="${x.id}" class="${x === v ? 'cur' : ''}"><i></i><span>${x.n}</span>${x.vid ? PLAY : `${x.k ? `<span class="k">${x.k}</span>` : ''}<svg class="chev" viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3"/></svg>`}</button>`).join('')}</div>` : ''}
     ${src(...t.srcs.map(s => s === 'fb' ? 'Headline: ' + SRC.fb : s === 'n' ? SRC.n : 'Body: ' + SRC[s]))}
-    ${t.noTake ? '' : `<div class="ctas">${t.brochure ? `<button class="tk qc" data-act="brochure" data-t="${t.id}">${t.brochure.qr ? `<img src="${t.brochure.qr}" alt="QR code for the ${t.brochure.title}">` : `<i class="qph">QR</i>`}<span>${t.brochure.label}<small>${t.brochure.qr ? 'Tap to scan with your phone' : 'Tap for details'}</small></span></button>` : `<button class="tk qc" data-act="take" data-t="${t.id}"><img src="${QR}" alt="QR code for GAF commercial roofing"><span>Take it with you<small>Tap to choose documents</small></span></button>`}</div>`}</div>
+    ${t.noTake ? '' : `<div class="ctas">${t.brochure ? `<button class="tk qc" data-act="brochure" data-t="${t.id}">${t.brochure.qr ? `<img src="${t.brochure.qr}" alt="QR code for the ${t.brochure.title}">` : `<i class="qph">QR</i>`}<span>${t.brochure.label}<small>${t.brochure.qr ? 'Tap to scan with your phone' : 'Tap for details'}</small></span></button>` : ''}</div>`}</div>
     <div class="rcol fade" style="animation-delay:.08s${v.bleed ? ';overflow:visible;background:#fff' : ''}">${v.rail ? `<div class="railwrap"${v.railW ? ` style="grid-template-columns:1fr ${v.railW}px"` : ''}><div class="rm">${v.r()}</div><aside class="rail">${v.rail()}</aside></div>` : v.r()}</div></div>`;
 }
 function rHome() {
