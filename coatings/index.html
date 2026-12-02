@@ -304,6 +304,29 @@ body.cmopen #review{left:calc((100% - 380px) / 2)}
 /* red product line on the left matches the headline size, all sections */
 .lcol .label{font-size:var(--h1)!important;line-height:1.08;letter-spacing:-.01em;margin-top:6px!important}
 .lcol .label+.detail{margin-top:20px!important}
+
+/* ---------- Dec 1: galleries page through, with a thumbnail strip to jump ---------- */
+#lb.set{justify-content:flex-start;padding:40px 0 0;gap:0}
+#lb.set .f{flex:1;min-height:0;max-height:none;width:1600px;max-width:1600px;overflow:hidden;background:none;display:flex!important;align-items:center;justify-content:center;touch-action:pan-y}
+#lb.set .f img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;user-select:none;-webkit-user-drag:none}
+#lb .nav,#lb .lbbar .cnt,#lb .lbbar .strip{display:none}
+#lb.set .nav{display:flex;position:absolute;top:calc(50% - 110px);width:88px;height:88px;padding:0;border-radius:50%;background:rgba(255,255,255,.92);color:var(--ink);align-items:center;justify-content:center}
+#lb.set .nav svg{width:36px;height:36px}#lb.set .prev{left:56px}#lb.set .next{right:56px}
+#lb .lbbar{display:flex;align-items:center;gap:24px}
+#lb.set .lbbar{width:100%;padding:24px 56px 32px;justify-content:space-between}
+#lb.set .lbbar .cnt{display:block;color:#fff;font-size:var(--l);font-weight:700;min-width:120px}
+#lb.set .lbbar .strip{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;max-width:1440px;padding:4px}
+#lb .strip button{flex:none;width:132px;height:88px;padding:0;border:0;background:#000;opacity:.45;outline:4px solid transparent;transition:opacity .2s}
+#lb .strip button img{width:100%;height:100%;object-fit:cover;display:block}
+#lb .strip button.cur{opacity:1;outline-color:#fff}
+#lb.set .lbbar>button{flex:none}
+
+/* project profiles: the photo stays clear; thumbnails sit in their own band below it */
+.rm .phero{position:absolute;left:0;right:0;top:0;bottom:110px;border:0;padding:0;background:#000}
+.rm .phero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rm .thumbs{height:110px;align-items:center;padding:0 16px;background:var(--bg)}
+.thumbs button{position:relative}.thumbs .plus{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(16,24,32,.55);color:#fff;font-size:var(--l);font-weight:700}
+.rm .thumbs .more{height:78px}
 </style>
 </head>
 <body>
@@ -317,7 +340,7 @@ body.cmopen #review{left:calc((100% - 380px) / 2)}
 <div id="admin" role="dialog" aria-modal="true" aria-label="Kiosk admin"></div>
 <div id="gal" role="dialog" aria-modal="true"></div>
 <div id="cm" aria-hidden="true"></div>
-<div id="lb" role="dialog" aria-modal="true"><div class="f"><img id="lb-img" alt=""></div><video id="lb-vid" controls playsinline></video><button data-act="lb-close">Close</button></div>
+<div id="lb" role="dialog" aria-modal="true"><div class="f"><img id="lb-img" alt=""></div><video id="lb-vid" controls playsinline></video><button class="nav prev" data-act="lb-prev" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></button><button class="nav next" data-act="lb-next" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></button><div class="lbbar"><span class="cnt"></span><div class="strip"></div><button data-act="lb-close">Close</button></div></div>
 </div>
 <aside id="cmPanel" aria-label="Review comments"></aside>
 <div id="review"><span>Preview</span><button data-go="attract">Loop</button><button data-go="home">Menu</button>
@@ -358,7 +381,7 @@ const ASM = [['GAF High Solids Silicone Over Metal', 'high-solids-silicone-over-
 const S_PICK = {};
 /* picker on the left of the media, document or drawing on the right */
 const picker = (key, list, body) => { const i = S_PICK[key] || 0; return `<div style="position:absolute;inset:0;display:grid;grid-template-columns:460px 1fr;background:#fff"><div class="pick">${list.map(([t], k) => `<button data-pick="${key}=${k}" class="${k === i ? 'cur' : ''}"><i></i><span>${t}</span></button>`).join('')}</div><div style="position:relative;background:var(--bg);overflow:hidden">${body(list[i], i)}</div></div>`; };
-const projectMedia = p => `<img src="${p.hero}" alt="${p.name}"><div class="thumbs">${Array.from({ length: p.n }, (_, k) => `img/gal/${p.g}${k + 1}.jpg`).slice(0, 5).map((f, k) => `<button data-lb="${f}" aria-label="${p.name} photo ${k + 1}"><img src="${f}" alt=""></button>`).join('')}<button data-gal="${Object.keys(PROJ).find(k => PROJ[k] === p)}" class="more">All ${p.n} photos</button><button data-lb="${p.assembly}" class="more">Roof assembly</button>${p.video ? `<button data-lb="${p.video[0]}" class="more play">Video</button>` : ''}</div>`;
+const projectMedia = p => `<button class="phero" data-lb="img/gal/${p.g}1.jpg" data-set="${p.g}|${p.n}" aria-label="${p.name} photos"><img src="${p.hero}" alt="${p.name}"></button><div class="thumbs">${Array.from({ length: p.n }, (_, k) => `img/gal/${p.g}${k + 1}.jpg`).slice(0, p.video ? 2 : 3).map((f, k, arr) => `<button data-lb="${f}" data-set="${p.g}|${p.n}" aria-label="${p.name} photo ${k + 1}"><img src="${f}" alt="">${k === arr.length - 1 && p.n > arr.length ? `<span class="plus">+${p.n - arr.length}</span>` : ''}</button>`).join('')}<button data-lb="${p.assembly}" class="more">Roof assembly</button>${p.video ? `<button data-lb="${p.video[0]}" class="more play">Video</button>` : ''}</div>`;
 const projectRail = p => `<p class="subhead">${p.name}</p><div style="display:flex;flex-direction:column;gap:14px">${p.copy.map(x => `<p style="font-size:var(--m);line-height:1.42;color:var(--gray)">${x}</p>`).join('')}</div>
   <div style="margin-top:auto"><p class="kicker" style="font-size:var(--m)">Materials used</p><div class="list" style="margin-top:12px;gap:10px">${p.mats.map(m => `<div style="font-size:var(--s)">${m}</div>`).join('')}</div>${p.extra ? `<img src="${p.extra}" alt="Orland Park accolades: thermal emittance, solar reflectivity and SRI" style="width:100%;margin-top:18px;display:block">` : ''}</div>`;
 
@@ -556,7 +579,33 @@ document.addEventListener('click', e => {
   else if (sd && okEmail(T.email)) $('#m-box').innerHTML = `<p class="label">Talk to GAF</p><h2 style="font-size:var(--h2);line-height:1.1">Thanks. GAF will be in touch.</h2><p style="font-size:var(--l);line-height:1.45;color:var(--gray)">We’ll email <b style="color:var(--ink)">${T.email}</b>${T.why.length ? ' about ' + T.why.map(n => REASONS[n].toLowerCase()).join(', ') : ''}${curTopic ? ' and ' + curTopic.nav : ''}.</p><p class="src" style="display:block">Preview: nothing was sent</p><button data-act="close" style="height:84px;border:0;background:var(--ink);color:#fff;font-size:var(--l);font-weight:700">Done</button>`;
 });
 document.addEventListener('keydown', e => { if (!$('#modal').classList.contains('on') || !$('#m-box .kb')) return; if (e.key === 'Backspace') T.email = T.email.slice(0, -1); else if (e.key.length === 1 && /[\w@.\-+]/.test(e.key)) T.email = (T.email + e.key.toLowerCase()).slice(0, 60); else return; e.preventDefault(); drawTalk(); });
-function lightbox(src) { const v = /\.mp4$/.test(src); $('#lb .f').style.display = v ? 'none' : 'block'; const lv = $('#lb-vid'); lv.style.display = v ? 'block' : 'none'; if (v) { lv.src = src; lv.play().catch(() => {}); } else $('#lb-img').src = src; $('#lb').classList.add('on'); }
+let LBS = [], LBI = 0;   // the photo set the lightbox pages through
+function lightbox(src, set) {
+  const v = /\.mp4$/.test(src); LBS = !v && set && set.length > 1 && set.includes(src) ? set : []; LBI = Math.max(0, LBS.indexOf(src));
+  const L = $('#lb'); L.classList.toggle('set', LBS.length > 1);
+  $('#lb .f').style.display = v ? 'none' : 'block'; const lv = $('#lb-vid'); lv.style.display = v ? 'block' : 'none';
+  if (v) { lv.src = src; lv.play().catch(() => {}); } else $('#lb-img').src = src;
+  L.querySelector('.strip').innerHTML = LBS.map((f, k) => `<button data-lbi="${k}" aria-label="Photo ${k + 1}"><img src="${f}" alt=""></button>`).join('');
+  lbShow(); L.classList.add('on');
+}
+function lbShow() {
+  if (!LBS.length) return; const L = $('#lb'); $('#lb-img').src = LBS[LBI];
+  L.querySelector('.cnt').textContent = `${LBI + 1} / ${LBS.length}`;
+  L.querySelectorAll('.strip button').forEach((b, k) => b.classList.toggle('cur', k === LBI));
+  const c = L.querySelector('.strip .cur'); if (c) c.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+}
+function lbGo(d) { if (LBS.length) { LBI = (LBI + d + LBS.length) % LBS.length; lbShow(); } }
+function lbSet(el) {   // every photo in the same gallery, or the full project set when the button names one
+  if (el.dataset.set) { const [g, n] = el.dataset.set.split('|'); return Array.from({ length: +n }, (_, k) => `img/gal/${g}${k + 1}.jpg`); }
+  const box = el.closest('.thumbs, .gg, [data-lbset]'); return box ? [...box.querySelectorAll('[data-lb]')].map(x => x.dataset.lb).filter(f => /\.(jpe?g|png|webp)$/i.test(f) && x0(f, box)) : [];
+}
+function x0(f, box) { const b = box.querySelector(`[data-lb="${f}"]`); return b && !b.classList.contains('more'); }
+(() => {   // swipe to page
+  let sx = null; const F = () => $('#lb .f');
+  document.addEventListener('pointerdown', e => { if (LBS.length && e.target.closest('#lb .f')) sx = e.clientX; });
+  document.addEventListener('pointerup', e => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 60) lbGo(dx < 0 ? 1 : -1); });
+  document.addEventListener('keydown', e => { if (!$('#lb').classList.contains('on')) return; if (e.key === 'ArrowRight') lbGo(1); if (e.key === 'ArrowLeft') lbGo(-1); if (e.key === 'Escape') closeLb(); });
+})();
 function gallery(p) { const G = $('#gal'); G.innerHTML = `<div class="gh"><b>${p.name}</b><button data-act="gal-close">Close</button></div><div class="gg">${Array.from({ length: p.n }, (_, k) => `img/gal/${p.g}${k + 1}.jpg`).map((f, k) => `<button data-lb="${f}"><img src="${f}" alt="${p.name} photo ${k + 1}"></button>`).join('')}</div>`; G.classList.add('on'); }
 function closeLb() { $('#lb-vid').pause(); $('#lb').classList.remove('on'); }
 
@@ -566,7 +615,8 @@ document.addEventListener('click', e => {
   if (cur === 'attract' && e.target.closest('#attract')) { const c = LOOP[li]; go(c.go); return; }
   const g = e.target.closest('[data-go]'); if (g) { go(g.dataset.go); return; }
   const v = e.target.closest('[data-view]'); if (v) { S.view[curTopic.id] = v.dataset.view; rerender(); return; }
-  const l = e.target.closest('[data-lb]'); if (l) { lightbox(l.dataset.lb); return; }
+  const lbi = e.target.closest('[data-lbi]'); if (lbi) { LBI = +lbi.dataset.lbi; lbShow(); return; }
+  const l = e.target.closest('[data-lb]'); if (l) { lightbox(l.dataset.lb, lbSet(l)); return; }
   const pk = e.target.closest('[data-pick]'); if (pk) { const [k, n] = pk.dataset.pick.split('='); S_PICK[k] = +n; rerender(); return; }
   const gl = e.target.closest('[data-gal]'); if (gl) { gallery(PROJ[gl.dataset.gal]); return; }
   const d = e.target.closest('[data-doc]'); if (d) { const i = +d.dataset.doc; S.docs = S.docs.includes(i) ? S.docs.filter(x => x !== i) : S.docs.concat(i); rerender(); return; }
@@ -574,6 +624,8 @@ document.addEventListener('click', e => {
   if (a.dataset.act === 'talk') openTalk();
   if (a.dataset.act === 'close') $('#modal').classList.remove('on');
   if (a.dataset.act === 'lb-close') closeLb();
+  if (a.dataset.act === 'lb-prev') { lbGo(-1); return; }
+  if (a.dataset.act === 'lb-next') { lbGo(1); return; }
   if (a.dataset.act === 'gal-close') $('#gal').classList.remove('on');
   if (a.dataset.act === 'take') { S.docs = [...new Set(S.docs.concat(BYID[a.dataset.t].docs))]; go('docs'); }
 });
