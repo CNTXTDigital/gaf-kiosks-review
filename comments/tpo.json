@@ -1,6 +1,6 @@
 {
   "kiosk": "tpo",
-  "updated": "2026-12-02T03:47:08.529Z",
+  "updated": "2026-12-02T03:48:46.254Z",
   "comments": [
     {
       "id": "mx3nl0suml4j",
@@ -417,6 +417,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-02T03:47:08.392Z"
+    },
+    {
+      "id": "mx5l6c2p04ky",
+      "screen": "tape:tape",
+      "label": "Cover Tape › Primerless TPO Cover Tape",
+      "x": 158,
+      "y": 807,
+      "text": "Add a menu with:\nHow-to-install video  https://www.youtube.com/watch?v=0FqR6CfYr68\nPull test video: TBD I will supply",
+      "author": "Kate",
+      "t": "2026-12-02T03:48:45.601Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-02T03:48:45.713Z"
     }
   ]
 }
