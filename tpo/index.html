@@ -351,6 +351,17 @@ body.cmopen #cmPanel{display:flex}
 #lb .zhint{display:none;color:#fff;font-size:var(--m)}
 #lb.on:not(.set) .zhint{display:none}
 #lb:not(.set) .lbbar{gap:40px}
+
+/* ---------- Dec 1: aerosol line in four cards; narrower left column on this screen ---------- */
+.topic.narrow{grid-template-columns:600px 1fr}
+.ag{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:20px;padding:40px;background:var(--bg)}
+.ag .c{background:#fff;display:flex;flex-direction:column;padding:30px 24px 28px;box-shadow:0 1px 2px rgba(16,24,32,.06),0 6px 20px rgba(16,24,32,.08);min-height:0}
+.ag .cans{flex:none;height:470px;display:flex;justify-content:center;align-items:flex-end;gap:14px;margin-bottom:32px}
+.ag .cans img{height:100%;width:auto;max-width:48%;object-fit:contain}
+.ag .cans img:only-child{max-width:80%}
+.ag h4{font-size:var(--l);line-height:1.18;font-weight:700;min-height:3.6em}
+.ag p{font-size:var(--s);line-height:1.42;color:var(--gray);margin-top:14px}
+.ag p b{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -384,6 +395,13 @@ const QR = 'img/qr.png';
 
 /* Topics, in the order GAF gave. head = GAF's new menu headline. Everything else is lifted from the source named. */
 const BROCHURE_RECOVER = 'https://www.gaf.com/en-us/document-library/documents/brochures-&-literature/single-ply-recover-brochure-comeg528.pdf';
+// Dec 1: the aerosol line in four groups; copy shortened from gaf.com product pages
+const AERO = [
+  [[1, 2], 'EverGuard® TPO Quick Spray Adhesive', 'A sprayable, solvent-based contact adhesive for bonding smooth TPO membranes to various substrates. <b>Low VOC LV50 also available.</b>'],
+  [[3, 4], 'EverGuard® TPO Primer and TPO Red Primer', 'Primer for metal edges and cover tape helps ensure good adhesion to EverGuard® TPO. Red Primer goes on new or aged TPO membranes.'],
+  [[5], 'EverGuard® TPO Seam Cleaner', 'Prepares exposed or contaminated seams prior to heat welding.'],
+  [[6], 'EverGuard® PVC Membrane Cleaner', 'Cleans exposed or contaminated seams before heat welding, removes residual soap and revitalizes aged membranes.']
+];
 const TOPICS = [
   { id: 'recover', cta: 'Explore Recover', nav: 'TPO Recover', label: 'Recover with GAF TPO', bigLabel: true, card: 'img/recover-photo.jpg',
     head: 'Skip the tear-off and recover straight over the old roof',
@@ -418,14 +436,13 @@ const TOPICS = [
         <div class="fade" style="animation-delay:.15s;background:var(--bg);padding:48px 52px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden"><svg aria-hidden="true" style="position:absolute;left:0;top:0;width:440px;height:484px" viewBox="0 0 440 484"><path d="M-2,174 C100,240 220,330 270,385 C320,440 230,465 165,440 C100,415 40,360 -2,328" fill="none" stroke="#101820" stroke-width="15" stroke-linecap="round" opacity=".09"/></svg><p style="position:relative;font-size:240px;line-height:.78;font-weight:700;letter-spacing:-.03em;color:#CBC9C7">10</p><p style="position:relative;margin-top:26px;font-size:var(--h3);font-weight:700;color:var(--gray)">the current canister</p></div></div></div>` },
       { id: 'film', n: 'QS15 on the Roof Video', k: 'New', r: () => `<div class="vid"><video src="vid/qs15-spray-pattern.mp4" poster="img/poster-qs15-spray.jpg" controls autoplay playsinline></video><div class="cap"><b>Quick Spray Elite 15: Spray Pattern</b><span>0:15</span></div></div>` }
     ] },
-  { id: 'aerosols', cta: 'View aerosols', nav: 'Aerosols', label: 'Aerosol Accessories', badge: 'Industry First', card: 'img/card-aerosol.jpg',
-    head: 'Stop hauling heavy canisters up the ladder',
+  { id: 'aerosols', cta: 'View aerosols', nav: 'Aerosols', label: 'Aerosol Accessories', badge: 'Industry First', card: 'img/card-aerosol.jpg', narrow: true,
+    head: 'Less equipment, less cleanup and faster job completion!',
     detail: 'Lightweight aerosol primer, cleaner, and adhesives do the job of heavy canisters and buckets, at a fraction of the weight, with no time-consuming hose or brush cleaning.',
     srcs: ['fb', 'rm'], docs: [5],
     views: [
       { id: 'line', n: 'The aerosol line', orig: 'img/orig/ts_tpo9.jpg',
-        r: () => `<img src="img/hero-aerosol.jpg" alt="Spraying EverGuard TPO Quick Spray Adhesive LV50 from an aerosol can" style="object-position:center 40%">`,
-        rail: () => `<p class="pull">Less equipment, less cleanup and faster job completion!</p><div style="margin-top:auto;flex:1 1 0;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:12px">${['EverGuard® TPO Quick Spray Adhesive', 'EverGuard® TPO Quick Spray Adhesive LV50', 'EverGuard® TPO Primer', 'TPO Red Primer', 'EverGuard® TPO Seam Cleaner', 'SeamGuard™ PVC Membrane Cleaner'].map((n, k) => `<img class="fade" src="img/can-${k + 1}.jpg" alt="${n}" style="width:100%;height:100%;min-height:0;object-fit:contain;display:block;animation-delay:${k * .05}s">`).join('')}</div>` }
+        r: () => `<div class="ag">${AERO.map(([cans, name, txt]) => `<div class="c${cans.length > 1 ? ' two' : ''}"><div class="cans">${cans.map(k => `<img src="img/can-${k}.jpg" alt="">`).join('')}</div><h4>${name}</h4><p>${txt}</p></div>`).join('')}</div>` }
     ] },
   { id: 'tape', cta: 'Explore Cover Tape', nav: 'Cover Tape', label: 'Primerless Cover Tape', badge: 'Industry First', card: 'img/tape-photo.jpg',
     head: 'Eliminate primer and flash-off wait times on seams',
@@ -486,7 +503,7 @@ const header = active => `<header class="hdr"><button class="home" data-go="home
 const DL = '<svg class="dlic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M6.5 9.5 12 15l5.5-5.5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>';
 function rTopic(t) {
   const v = t.views.find(x => x.id === S.view[t.id]) || t.views[0];
-  return header(t.id) + `<div class="topic"><div class="lcol fade${t.lcolBig ? ' big' : ''}${t.bigLabel ? ' bigl' : ''}">
+  return header(t.id) + `<div class="topic${t.narrow ? ' narrow' : ''}"><div class="lcol fade${t.lcolBig ? ' big' : ''}${t.bigLabel ? ' bigl' : ''}">
     <h1 class="state" style="margin-top:0">${t.head}</h1>${t.hideIntro ? '' : `<p class="label" style="margin-top:40px">${t.label.replace(/(\w+-\w+)/g, '<span style="white-space:nowrap">$1</span>')}</p>${t.detail && !t.bigLabel && !(t.copyRight && v.copyR) ? `<p class="detail" style="margin-top:10px">${t.detail}</p>` : ''}`}
     ${t.views.length > 1 ? `<div class="sub ${t.subStyle || ''}">${t.views.map(x => `<button data-view="${x.id}" class="${x === v ? 'cur' : ''}"><i></i><span>${x.n}</span>${x.k ? `<span class="k">${x.k}</span>` : ''}<svg class="chev" viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3"/></svg></button>`).join('')}</div>` : ''}
     ${src(...t.srcs.map(s => s === 'fb' ? 'Headline: ' + SRC.fb : s === 'n' ? SRC.n : 'Body: ' + SRC[s]))}
