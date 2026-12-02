@@ -292,6 +292,13 @@ body.cmopen #cmPanel{display:flex}
 #home .card:after{content:'';position:absolute;left:0;right:0;top:0;height:6px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .18s ease;z-index:2}
 #home .card:active{transform:translateY(2px);box-shadow:0 1px 2px rgba(16,24,32,.08),0 3px 10px rgba(16,24,32,.12)}
 #home .card:active:after{transform:scaleX(1)}
+
+/* ---------- Loop, Dec 1: product logo per segment; the TPO title logo fades in place instead of shrinking to the corner ---------- */
+#attract:not(.intro) .logo{left:330px;top:470px;height:200px;opacity:0;transition:opacity .6s ease}
+#attract .pl{position:absolute;left:88px;opacity:0;transform:translateX(70px);transition:opacity .45s ease,transform .6s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+#attract .pl.on{opacity:1;transform:none}
+#attract .pl.out{opacity:0;transform:translateX(-70px);transition:opacity .3s ease,transform .45s cubic-bezier(.6,0,.8,.3)}
+#attract.intro .pl{opacity:0}
 </style>
 </head>
 <body>
@@ -452,8 +459,15 @@ function rMap() {
     <div class="list" style="margin-top:40px;font-size:var(--l)">${['Cedar City, UT', 'Mount Vernon, IN', 'Gainesville, TX', 'New Columbia, PA', 'Valdosta, GA'].map(x => `<div style="font-size:var(--h3)">${x}</div>`).join('')}</div>${src('k')}</div>
     <div class="rcol" style="background:transparent;overflow:visible;z-index:2;pointer-events:none"><img class="fade" src="img/plant-map-us.png" alt="Map of EverGuard TPO plants" style="position:absolute;left:-150px;top:50%;width:1306px;height:auto;margin-top:-404px;mix-blend-mode:multiply"></div></div>`;
 }
+// product logos for the loop, Dec 1: each GAF square drawn at 84px, square tops aligned at 104px
+const PLOGO = {
+  shield:  { src: 'img/loop-logo-shield.png',  w: 716, h: 123, t: 72,  alt: 'GAF EverGuard MembraneShield' },
+  extreme: { src: 'img/loop-logo-extreme.png', w: 524, h: 117, t: 71,  alt: 'GAF EverGuard Extreme TPO' },
+  recover: { src: 'img/loop-logo-fb.png',      w: 628, h: 86,  t: 103, alt: 'GAF EverGuard TPO Fleece-Back Membrane' },
+  qs15:    { src: 'img/loop-logo-qs.png',      w: 721, h: 99,  t: 101, alt: 'GAF EverGuard TPO Quick Spray Adhesive' },
+};
 function rAttract() {
-  return `<div class="l"><div class="mq" aria-label="What’s new at GAF Commercial"><span>What’s new at</span><img src="img/gaf-commercial-reverse-framed.png" alt="GAF Commercial"></div><p class="lead">What’s new?</p><img class="logo" src="img/everguard-tpo-reverse.png" alt="GAF EverGuard TPO Single-Ply Roofing Systems"><h1 class="q"></h1><p class="a"></p>
+  return `<div class="l"><div class="mq" aria-label="What’s new at GAF Commercial"><span>What’s new at</span><img src="img/gaf-commercial-reverse-framed.png" alt="GAF Commercial"></div><p class="lead">What’s new?</p><img class="logo" src="img/everguard-tpo-reverse.png" alt="GAF EverGuard TPO Single-Ply Roofing Systems">${LOOP.map(c => PLOGO[c.id] ? `<img class="pl" data-id="${c.id}" src="${PLOGO[c.id].src}" alt="${PLOGO[c.id].alt}" style="width:${PLOGO[c.id].w}px;height:${PLOGO[c.id].h}px;top:${PLOGO[c.id].t}px">` : '').join('')}<h1 class="q"></h1><p class="a"></p>
     <div class="foot"><span class="touch"><i></i>Touch to start</span><span class="ticks">${LOOP.map(() => '<span><b></b></span>').join('')}</span></div></div>
     <div class="r">${LOOP.map((c, i) => `<div class="m" data-i="${i}">${c.m}${c.badge ? `<span class="badge src">${c.badge}</span>` : ''}</div>`).join('')}</div>`;
 }
@@ -490,17 +504,20 @@ function loopStep(i) {
   supReg(q); supReg(a);
   // start the question as large as the rail allows, then shrink it to 60px to make room for the answer
   q.style.transition = 'none'; q.style.fontSize = bigSize(q) + 'px'; void A.offsetWidth; q.style.transition = '';
-  lt.push(setTimeout(() => q.classList.add('in'), 150));
-  lt.push(setTimeout(() => dropQ(q), 3800));   // client, Nov 30: answer screens show the answer only
+  const pls = [...A.querySelectorAll('.pl')], nx = pls.find(x => x.dataset.id === c.id), was = pls.find(x => x.classList.contains('on'));
+  if (was && was !== nx) { was.classList.remove('on'); was.classList.add('out'); lt.push(setTimeout(() => was.classList.remove('out'), 700)); }
+  if (nx) lt.push(setTimeout(() => nx.classList.add('on'), was ? 350 : 0));
+  lt.push(setTimeout(() => q.classList.add('in'), nx ? 750 : 150));
+  lt.push(setTimeout(() => dropQ(q), 4100));   // client, Nov 30: answer screens show the answer only
   A.querySelectorAll('.r .m').forEach((m, k) => { m.classList.toggle('on', k === i); const v = m.querySelector('video'); if (v) k === i ? (v.currentTime = 0, v.play().catch(() => {})) : v.pause(); const im = m.querySelector('img.kb'); if (im && k === i) { im.style.animation = 'none'; void im.offsetWidth; im.style.animation = ''; } });
   [...A.querySelectorAll('.ticks span')].forEach((s, k) => { s.classList.remove('cur'); s.classList.toggle('done', k < i); }); void A.offsetWidth; A.querySelectorAll('.ticks span')[i].classList.add('cur');
-  lt.push(setTimeout(() => a.classList.add('in'), 4900));
+  lt.push(setTimeout(() => a.classList.add('in'), 5200));
   lt.push(setTimeout(() => { li = (i + 1) % LOOP.length; li === 0 ? endLoop() : loopStep(li); }, CFG.secs * 1000));
 }
 function endLoop() {
   lt.forEach(clearTimeout); lt = [];
   const A = $('#attract'), lg = A.querySelector('.logo');
-  A.classList.add('outro');
+  A.classList.add('outro'); A.querySelectorAll('.pl').forEach(x => x.classList.remove('on', 'out'));
   lt.push(setTimeout(() => { lg.classList.add('nt'); A.classList.remove('outro'); A.classList.add('intro'); void lg.offsetWidth; lg.classList.remove('nt'); startLoop(true); }, 1250));
 }
 function startLoop(fromEnd) {
@@ -516,8 +533,8 @@ function startLoop(fromEnd) {
   const t0 = d * 1000 * .94;   // TPO logo starts only after the line has fully faded
   lt.push(setTimeout(() => A.classList.remove('mqon'), t0));
   lt.push(setTimeout(() => A.classList.remove('mqrun'), d * 1000));
-  lt.push(setTimeout(() => A.classList.remove('intro'), t0 + 2400));
-  lt.push(setTimeout(() => loopStep(0), t0 + 3300));
+  lt.push(setTimeout(() => A.classList.remove('intro'), t0 + 2400));   // the TPO logo fades where it is; no zoom to the corner
+  lt.push(setTimeout(() => loopStep(0), t0 + 3200));
 }
 function supReg(root) {
   const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => n.nodeValue.includes('®') && !n.parentNode.closest('sup.reg') ? 1 : 2 }), list = [];
