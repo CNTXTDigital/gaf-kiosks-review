@@ -1,6 +1,6 @@
 {
   "kiosk": "tpo",
-  "updated": "2026-12-02T03:46:26.448Z",
+  "updated": "2026-12-02T03:46:49.070Z",
   "comments": [
     {
       "id": "mx3nl0suml4j",
@@ -391,6 +391,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-02T03:46:26.118Z"
+    },
+    {
+      "id": "mx5l3tu04oj7",
+      "screen": "tape:tape",
+      "label": "Cover Tape › Primerless TPO Cover Tape",
+      "x": 476,
+      "y": 581,
+      "text": "Change this long text to: \nSave time and labor with the industry’s first primerless, self-adhered TPO cover tape.\n\nStrips in fast: Built for TPO end laps and edge metal.\nFewer callbacks: Factory-built adhesion reduces leak risk.\nClean finish: Delivers a uniform aesthetic on every seam.",
+      "author": "Kate",
+      "t": "2026-12-02T03:46:48.648Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-02T03:46:48.704Z"
     }
   ]
 }
