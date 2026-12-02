@@ -1,6 +1,6 @@
 {
   "kiosk": "tpo",
-  "updated": "2026-12-02T20:33:07.971Z",
+  "updated": "2026-12-02T20:33:30.681Z",
   "comments": [
     {
       "id": "mx3nl0suml4j",
@@ -560,6 +560,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-02T20:33:07.456Z"
+    },
+    {
+      "id": "mx6l2fylwznk",
+      "screen": "aerosols:line",
+      "label": "Aerosols › The aerosol line",
+      "x": 979,
+      "y": 543,
+      "text": "Please keep the LV50 can only with the adhesive",
+      "author": "Kate",
+      "t": "2026-12-02T20:33:30.189Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-02T20:33:30.238Z"
     }
   ]
 }
