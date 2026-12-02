@@ -1,6 +1,6 @@
 {
   "kiosk": "tpo",
-  "updated": "2026-12-02T03:36:32.871Z",
+  "updated": "2026-12-02T03:38:46.960Z",
   "comments": [
     {
       "id": "mx3nl0suml4j",
@@ -352,6 +352,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-02T03:36:32.652Z"
+    },
+    {
+      "id": "mx5kthvgzjse",
+      "screen": "recover:why",
+      "label": "TPO Recover › Signs of a Roof Recover Opportunity",
+      "x": 239,
+      "y": 394,
+      "text": "I like the Headline in black and then the solution in red, but I think they compete. Should we lead with the solution in a smaller way, either above the headline or after?",
+      "author": "Kate",
+      "t": "2026-12-02T03:38:46.588Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-02T03:38:46.669Z"
     }
   ]
 }
