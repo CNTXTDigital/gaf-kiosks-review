@@ -327,6 +327,13 @@ body.cmopen #review{left:calc((100% - 380px) / 2)}
 .rm .thumbs{height:110px;align-items:center;padding:0 16px;background:var(--bg)}
 .thumbs button{position:relative}.thumbs .plus{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(16,24,32,.55);color:#fff;font-size:var(--l);font-weight:700}
 .rm .thumbs .more{height:78px}
+
+/* documents: tap a page to read it full size (the old "Scroll to read" chip is gone) */
+.dscroll .dpage{position:relative;display:block;width:100%;border:0;padding:0;background:none;flex:none}
+.dscroll .dpage img{width:100%;display:block;background:#fff;box-shadow:0 10px 40px rgba(16,24,32,.14)}
+.dpage .zoom{position:absolute;right:16px;bottom:16px;width:64px;height:64px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(16,24,32,.25)}
+.dpage .zoom svg{width:30px;height:30px}
+#lb:not(.set) .f{max-height:960px}
 </style>
 </head>
 <body>
@@ -414,7 +421,8 @@ const TOPICS = [
     head: 'GAF Roof Coatings Product Lineup', detail: '', docs: [10],
     views: [{ id: 'l', n: 'GAF Roof Coatings Product Lineup', orig: 'img/lineup.jpg', r: () => docScroll(['img/lineup.jpg'], 'GAF Roof Coatings product lineup') }] }
 ];
-const docScroll = (pages, alt) => `<div class="dscroll">${pages.map((f, i) => `<img src="${f}" alt="${alt}${pages.length > 1 ? ', page ' + (i + 1) : ''}">`).join('')}</div><span class="dhint">Scroll to read</span>`;
+const ZOOM = '<i class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></i>';
+const docScroll = (pages, alt) => `<div class="dscroll">${pages.map((f, i) => `<button class="dpage" data-lb="${f}" aria-label="Enlarge ${alt}${pages.length > 1 ? ', page ' + (i + 1) : ''}"><img src="${f}" alt="${alt}${pages.length > 1 ? ', page ' + (i + 1) : ''}">${ZOOM}</button>`).join('')}</div>`;
 const BYID = Object.fromEntries(TOPICS.map(t => [t.id, t]));
 const DOCS = [['Data sheet', 'GAF Ultra Clear SEBS Roof Sealant'], ['Data sheet', 'GAF Kymax® Coating'], ['Data sheet', 'GAF Silicone Mastic'], ['Project profile', 'KIA Center'], ['Project profile', 'Paradise Point'], ['Project profile', 'Circus Circus'], ['Project profile', 'Orland Park Sportsplex'], ['Guides', '5-Step Roof Restoration Guides'], ['Guías', 'Restauración Del Techo En Cinco Pasos'], ['Assemblies', 'Common Roof Coatings Assemblies'], ['Catalog', 'GAF Roof Coatings Product Lineup']];
 /* ---------- kiosk settings (admin), saved on this kiosk ---------- */
