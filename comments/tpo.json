@@ -1,6 +1,6 @@
 {
   "kiosk": "tpo",
-  "updated": "2026-12-09T19:16:15.358Z",
+  "updated": "2026-12-09T19:17:46.294Z",
   "comments": [
     {
       "id": "mx3nl0suml4j",
@@ -612,6 +612,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-09T19:15:38.789Z"
+    },
+    {
+      "id": "mxgig06kl7j5",
+      "screen": "tape:tape",
+      "label": "Cover Tape › Primerless TPO Cover Tape",
+      "x": 274,
+      "y": 574,
+      "text": "Replace with 'Use for stripping in edge metal'",
+      "author": "Mike C",
+      "t": "2026-12-09T19:17:45.837Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-09T19:17:45.892Z"
     }
   ]
 }
