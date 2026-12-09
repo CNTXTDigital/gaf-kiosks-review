@@ -1,6 +1,6 @@
 {
   "kiosk": "tpo",
-  "updated": "2026-12-09T19:17:46.294Z",
+  "updated": "2026-12-09T19:18:42.213Z",
   "comments": [
     {
       "id": "mx3nl0suml4j",
@@ -625,6 +625,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-09T19:17:45.892Z"
+    },
+    {
+      "id": "mxgih7bd6jpg",
+      "screen": "shield:fb",
+      "label": "MembraneShield › Product Features and Benefits",
+      "x": 1834,
+      "y": 857,
+      "text": "Ask about colors!",
+      "author": "Mike C",
+      "t": "2026-12-09T19:18:41.737Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-09T19:18:41.799Z"
     }
   ]
 }
