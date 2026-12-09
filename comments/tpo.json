@@ -1,6 +1,6 @@
 {
   "kiosk": "tpo",
-  "updated": "2026-12-09T19:18:42.213Z",
+  "updated": "2026-12-09T19:20:05.100Z",
   "comments": [
     {
       "id": "mx3nl0suml4j",
@@ -638,6 +638,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-09T19:18:41.799Z"
+    },
+    {
+      "id": "mxgiizaewnb9",
+      "screen": "shield:fb",
+      "label": "MembraneShield › Product Features and Benefits",
+      "x": 1330,
+      "y": 888,
+      "text": "Seam Film and Applicator available!",
+      "author": "Mike C",
+      "t": "2026-12-09T19:20:04.646Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-09T19:20:04.706Z"
     }
   ]
 }
