@@ -1,6 +1,6 @@
 {
   "kiosk": "tpo",
-  "updated": "2026-12-09T19:15:39.166Z",
+  "updated": "2026-12-09T19:16:15.358Z",
   "comments": [
     {
       "id": "mx3nl0suml4j",
@@ -402,8 +402,8 @@
       "author": "Kate",
       "t": "2026-12-02T03:46:48.648Z",
       "resolved": false,
-      "reopen": false,
-      "updated": "2026-12-02T03:46:48.704Z"
+      "reopen": true,
+      "updated": "2026-12-09T19:16:14.921Z"
     },
     {
       "id": "mx5l490zk2hz",
