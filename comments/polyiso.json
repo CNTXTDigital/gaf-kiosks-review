@@ -1,6 +1,6 @@
 {
   "kiosk": "polyiso",
-  "updated": "2026-12-10T23:32:21.371Z",
+  "updated": "2026-12-10T23:33:46.991Z",
   "comments": [
     {
       "id": "mxi6xximqyxo",
@@ -27,6 +27,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-10T23:32:21.195Z"
+    },
+    {
+      "id": "mxi7134cv9qg",
+      "screen": "home",
+      "label": "Menu",
+      "x": 608,
+      "y": 295,
+      "text": "Please change all the headlines in black to this: \nNH Polyiso: Get TCPP-free, Red List Free insulation at standard pricing\n\nSustainability: Hit your sustainability targets with verified labels and EPDs\n\nTapered Design: Rely on our experts for tapered layouts, take-offs, and training\n\nSave Time: Cut labor and install faster with pre-cut, labeled panels\n\nCover Boards: Match the right high-density cover board to any spec or budget\n\nStanley Center: See how EnergyGuard® powered a Living Building roof in Iowa",
+      "author": "Kate",
+      "t": "2026-12-10T23:33:46.380Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-10T23:33:46.829Z"
     }
   ]
 }
