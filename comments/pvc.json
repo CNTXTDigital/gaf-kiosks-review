@@ -1,6 +1,6 @@
 {
   "kiosk": "pvc",
-  "updated": "2026-12-10T23:16:03.178Z",
+  "updated": "2026-12-10T23:16:56.500Z",
   "comments": [
     {
       "id": "mxhpthp02dcw",
@@ -248,6 +248,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-10T23:16:02.915Z"
+    },
+    {
+      "id": "mxi6ffey24a0",
+      "screen": "datacenter:g",
+      "label": "Data Centers › Mission Critical Guarantee",
+      "x": 363,
+      "y": 1008,
+      "text": "Link the QR code here: https://www.gaf.com/en-us/document-library/documents/brochures-&-literature/data-center-brochure-comeg456.pdf",
+      "author": "Kate",
+      "t": "2026-12-10T23:16:55.883Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-10T23:16:56.231Z"
     }
   ]
 }
