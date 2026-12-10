@@ -1,6 +1,6 @@
 {
   "kiosk": "pvc",
-  "updated": "2026-12-10T16:09:35.978Z",
+  "updated": "2026-12-10T16:12:03.966Z",
   "comments": [
     {
       "id": "mxhpthp02dcw",
@@ -183,6 +183,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-10T16:09:35.747Z"
+    },
+    {
+      "id": "mxhr91kxvtac",
+      "screen": "home",
+      "label": "Menu",
+      "x": 188,
+      "y": 816,
+      "text": "Use a different image since this is cropped",
+      "author": "Kate",
+      "t": "2026-12-10T16:12:03.777Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-10T16:12:03.798Z"
     }
   ]
 }
