@@ -1,6 +1,6 @@
 {
   "kiosk": "pvc",
-  "updated": "2026-12-10T15:37:18.445Z",
+  "updated": "2026-12-10T15:45:01.706Z",
   "comments": [
     {
       "id": "mxhpthp02dcw",
@@ -66,6 +66,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-10T15:37:18.268Z"
+    },
+    {
+      "id": "mxhqa9uorcwp",
+      "screen": "testing:w",
+      "label": "Testing › Xenon Arc Accelerated Weathering",
+      "x": 288,
+      "y": 423,
+      "text": "Change to\"Accelerated Weathering\" only.",
+      "author": "Kate",
+      "t": "2026-12-10T15:45:01.536Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-10T15:45:01.561Z"
     }
   ]
 }
