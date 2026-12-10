@@ -1,6 +1,6 @@
 {
   "kiosk": "pvc",
-  "updated": "2026-12-10T15:47:53.225Z",
+  "updated": "2026-12-10T15:49:31.448Z",
   "comments": [
     {
       "id": "mxhpthp02dcw",
@@ -92,6 +92,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-10T15:47:53.016Z"
+    },
+    {
+      "id": "mxhqg1zqekob",
+      "screen": "about:b",
+      "label": "EverGuard PVC › Product Features and Benefits",
+      "x": 141,
+      "y": 643,
+      "text": "Please add video to the menu here: Learn more + the play button. I will provide link later",
+      "author": "Kate",
+      "t": "2026-12-10T15:49:31.286Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-10T15:49:31.312Z"
     }
   ]
 }
