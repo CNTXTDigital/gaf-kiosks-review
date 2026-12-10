@@ -1,6 +1,6 @@
 {
   "kiosk": "pvc",
-  "updated": "2026-12-10T16:12:03.966Z",
+  "updated": "2026-12-10T16:12:53.504Z",
   "comments": [
     {
       "id": "mxhpthp02dcw",
@@ -196,6 +196,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-10T16:12:03.798Z"
+    },
+    {
+      "id": "mxhra3qzbg2n",
+      "screen": "home",
+      "label": "Menu",
+      "x": 423,
+      "y": 667,
+      "text": "Change this to: Weathering, chemical & third-party testing",
+      "author": "Kate",
+      "t": "2026-12-10T16:12:53.243Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-10T16:12:53.264Z"
     }
   ]
 }
