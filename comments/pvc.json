@@ -1,6 +1,6 @@
 {
   "kiosk": "pvc",
-  "updated": "2026-12-10T23:10:35.681Z",
+  "updated": "2026-12-10T23:10:47.741Z",
   "comments": [
     {
       "id": "mxhpthp02dcw",
@@ -209,6 +209,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-10T16:14:02.622Z"
+    },
+    {
+      "id": "mxi67j6mnbdd",
+      "screen": "home",
+      "label": "Menu",
+      "x": 435,
+      "y": 677,
+      "text": "Change to: Performance & Weathering Testing",
+      "author": "Kate",
+      "t": "2026-12-10T23:10:47.518Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-10T23:10:47.490Z"
     }
   ]
 }
