@@ -1,6 +1,6 @@
 {
   "kiosk": "pvc",
-  "updated": "2026-12-10T15:35:56.795Z",
+  "updated": "2026-12-10T15:37:18.445Z",
   "comments": [
     {
       "id": "mxhpthp02dcw",
@@ -53,6 +53,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-10T15:35:56.655Z"
+    },
+    {
+      "id": "mxhq0cdg4us0",
+      "screen": "kee:film",
+      "label": "PVC KEE › Standard PVC vs PVC KEE Video",
+      "x": 192,
+      "y": 933,
+      "text": "Add QR code to download the PVC Brochure, same as we have done on the TPO Kiosk: https://www.gaf.com/en-us/document-library/documents/brochures-&-literature/everguard-pvc-brochure-comeg416.pdf",
+      "author": "Kate",
+      "t": "2026-12-10T15:37:18.244Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-10T15:37:18.268Z"
     }
   ]
 }
