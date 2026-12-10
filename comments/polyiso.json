@@ -1,6 +1,6 @@
 {
   "kiosk": "polyiso",
-  "updated": "2026-12-10T23:33:46.991Z",
+  "updated": "2026-12-10T23:35:30.557Z",
   "comments": [
     {
       "id": "mxi6xximqyxo",
@@ -40,6 +40,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-10T23:33:46.829Z"
+    },
+    {
+      "id": "mxi73b0d6ok7",
+      "screen": "home",
+      "label": "Menu",
+      "x": 474,
+      "y": 184,
+      "text": "Change all the eyebrow healines to: \nEnergyGuard® NH Polyiso\n\nSustainability & Certifications\n\nTapered Design Services\n\nPre-Cut Tapered Panels\n\nHigh-Density Cover Boards\n\nProject Profile: Muscatine, Iowa",
+      "author": "Kate",
+      "t": "2026-12-10T23:35:29.917Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-10T23:35:30.405Z"
     }
   ]
 }
