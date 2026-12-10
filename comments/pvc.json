@@ -1,6 +1,6 @@
 {
   "kiosk": "pvc",
-  "updated": "2026-12-10T16:06:23.291Z",
+  "updated": "2026-12-10T16:06:41.977Z",
   "comments": [
     {
       "id": "mxhpthp02dcw",
@@ -131,6 +131,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-10T16:06:23.049Z"
+    },
+    {
+      "id": "mxhr2550blv6",
+      "screen": "savannah:p",
+      "label": "Savannah › Savannah Convention Center",
+      "x": 267,
+      "y": 284,
+      "text": "Replace with \"Savannah Convention Center\"",
+      "author": "Kate",
+      "t": "2026-12-10T16:06:41.796Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-10T16:06:41.811Z"
     }
   ]
 }
