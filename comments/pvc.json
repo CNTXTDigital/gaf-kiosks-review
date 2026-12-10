@@ -1,6 +1,6 @@
 {
   "kiosk": "pvc",
-  "updated": "2026-12-10T23:14:54.812Z",
+  "updated": "2026-12-10T23:16:03.178Z",
   "comments": [
     {
       "id": "mxhpthp02dcw",
@@ -235,6 +235,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-10T23:14:54.568Z"
+    },
+    {
+      "id": "mxi6eack4mkp",
+      "screen": "datacenter:g",
+      "label": "Data Centers › Mission Critical Guarantee",
+      "x": 1344,
+      "y": 251,
+      "text": "Put the logo on the left side of the screen",
+      "author": "Kate",
+      "t": "2026-12-10T23:16:02.660Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-10T23:16:02.915Z"
     }
   ]
 }
