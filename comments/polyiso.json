@@ -1,6 +1,6 @@
 {
   "kiosk": "polyiso",
-  "updated": "2026-12-10T23:37:21.401Z",
+  "updated": "2026-12-10T23:37:44.403Z",
   "comments": [
     {
       "id": "mxi6xximqyxo",
@@ -66,6 +66,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-10T23:37:21.251Z"
+    },
+    {
+      "id": "mxi766aou2c1",
+      "screen": "home",
+      "label": "Menu",
+      "x": 1598,
+      "y": 56,
+      "text": "Change to: Project Profile",
+      "author": "Kate",
+      "t": "2026-12-10T23:37:43.776Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-10T23:37:44.229Z"
     }
   ]
 }
