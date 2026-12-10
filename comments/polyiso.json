@@ -1,0 +1,19 @@
+{
+  "kiosk": "polyiso",
+  "updated": "2026-12-10T23:31:19.782Z",
+  "comments": [
+    {
+      "id": "mxi6xximqyxo",
+      "screen": "home",
+      "label": "Menu",
+      "x": 847,
+      "y": 752,
+      "text": "Can we change the image here since it is not clear what it is",
+      "author": "Kate",
+      "t": "2026-12-10T23:31:19.150Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-10T23:31:19.639Z"
+    }
+  ]
+}
