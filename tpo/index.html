@@ -422,21 +422,18 @@ body.cmopen #cmPanel{display:flex}
 .ag .cans{padding-top:28px}
 .ag .cans figure img{max-width:none!important}
 
-/* ---------- Loop opening, Dec 10: the TPO logo drops in from huge and lands with a thud (squash, shake, shock ring) ---------- */
+/* ---------- Loop opening, Dec 10: the TPO logo drops in from huge and lands with a thud (even-scale bounce and screen shake; no ring) ---------- */
 #attract .logo{left:229px;top:430px;height:220px;width:1462px;transform-origin:50% 50%}
 #attract.intro .logo,#attract:not(.intro) .logo{left:229px;top:430px;height:220px}
 #attract.land .logo{animation:land 1.25s both}
 @keyframes land{
  0%{opacity:0;transform:scale(14);filter:blur(4px);animation-timing-function:cubic-bezier(.5,0,.95,.5)}
  12%{opacity:1}
- 58%{transform:scale(1.04,.9);filter:blur(0);animation-timing-function:cubic-bezier(.2,.8,.3,1)}
- 70%{transform:scale(.98,1.04)}
- 82%{transform:scale(1.008,.99)}
+ 58%{transform:scale(.96);filter:blur(0);animation-timing-function:cubic-bezier(.2,.8,.3,1)}
+ 72%{transform:scale(1.015)}
+ 86%{transform:scale(.997)}
  100%{opacity:1;transform:scale(1);filter:blur(0)}}
 #attract.intro:not(.land) .logo{animation:none}
-#attract .shock{position:absolute;left:209px;top:410px;width:1502px;height:260px;border:4px solid #fff;opacity:0;pointer-events:none;z-index:1}
-#attract.land .shock{animation:shock .8s .72s cubic-bezier(.1,.7,.3,1) forwards}
-@keyframes shock{0%{opacity:.6;transform:scale(.96)}100%{opacity:0;transform:scale(1.22,1.6)}}
 #attract.land .l{animation:thud .5s .72s both}
 @keyframes thud{0%{transform:translateY(0)}15%{transform:translateY(18px)}32%{transform:translateY(-10px)}50%{transform:translate(4px,6px)}68%{transform:translate(-2px,-3px)}84%{transform:translateY(1px)}100%{transform:none}}
 </style>
@@ -615,7 +612,7 @@ const PLOGO = {
   qs15:    { src: 'img/loop-logo-qs.png',      w: 721, h: 99,  t: 101, alt: 'GAF EverGuard TPO Quick Spray Adhesive' },
 };
 function rAttract() {
-  return `<div class="l"><i class="shock"></i><img class="logo" src="img/everguard-tpo-reverse.svg" alt="GAF EverGuard TPO Single-Ply Roofing Systems">${LOOP.map(c => PLOGO[c.id] ? `<img class="pl" data-id="${c.id}" src="${PLOGO[c.id].src}" alt="${PLOGO[c.id].alt}" style="width:${PLOGO[c.id].w}px;height:${PLOGO[c.id].h}px;top:${PLOGO[c.id].t}px">` : '').join('')}<h1 class="q"></h1><p class="a"></p>
+  return `<div class="l"><img class="logo" src="img/everguard-tpo-reverse.svg" alt="GAF EverGuard TPO Single-Ply Roofing Systems">${LOOP.map(c => PLOGO[c.id] ? `<img class="pl" data-id="${c.id}" src="${PLOGO[c.id].src}" alt="${PLOGO[c.id].alt}" style="width:${PLOGO[c.id].w}px;height:${PLOGO[c.id].h}px;top:${PLOGO[c.id].t}px">` : '').join('')}<h1 class="q"></h1><p class="a"></p>
     <div class="foot"><span class="touch"><i></i>Touch to start</span><span class="ticks">${LOOP.map(() => '<span><b></b></span>').join('')}</span></div></div>
     <div class="r">${LOOP.map((c, i) => `<div class="m" data-i="${i}">${c.m}${c.badge ? `<span class="badge src">${c.badge}</span>` : ''}</div>`).join('')}</div>`;
 }
