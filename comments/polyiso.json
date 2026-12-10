@@ -1,6 +1,6 @@
 {
   "kiosk": "polyiso",
-  "updated": "2026-12-10T23:39:19.431Z",
+  "updated": "2026-12-10T23:44:13.880Z",
   "comments": [
     {
       "id": "mxi6xximqyxo",
@@ -92,6 +92,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-10T23:39:19.272Z"
+    },
+    {
+      "id": "mxi7eiv0g3gz",
+      "screen": "tapered:svc",
+      "label": "Tapered Design › Services",
+      "x": 109,
+      "y": 413,
+      "text": "Tapered Services",
+      "author": "Kate",
+      "t": "2026-12-10T23:44:13.308Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-10T23:44:13.749Z"
     }
   ]
 }
