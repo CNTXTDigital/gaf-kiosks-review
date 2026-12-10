@@ -1,6 +1,6 @@
 {
   "kiosk": "polyiso",
-  "updated": "2026-12-10T23:35:30.557Z",
+  "updated": "2026-12-10T23:37:21.401Z",
   "comments": [
     {
       "id": "mxi6xximqyxo",
@@ -53,6 +53,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-10T23:35:30.405Z"
+    },
+    {
+      "id": "mxi75ojvr3nv",
+      "screen": "home",
+      "label": "Menu",
+      "x": 1173,
+      "y": 82,
+      "text": "Change to: Pre-Cut Panels",
+      "author": "Kate",
+      "t": "2026-12-10T23:37:20.779Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-10T23:37:21.251Z"
     }
   ]
 }
