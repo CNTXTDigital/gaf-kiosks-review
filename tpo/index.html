@@ -421,6 +421,13 @@ body.cmopen #cmPanel{display:flex}
 .ag .bn{flex-direction:column;align-items:flex-start;gap:10px}
 .ag .cans{padding-top:28px}
 .ag .cans figure img{max-width:none!important}
+
+/* ---------- Loop opening, Dec 10: the TPO logo lands (starts huge, zooms out to the center) ---------- */
+#attract .logo{left:261px;top:430px;height:220px;width:1398px;transform-origin:50% 50%}
+#attract.intro .logo,#attract:not(.intro) .logo{left:261px;top:430px;height:220px}
+#attract.land .logo{animation:land 2s both}
+@keyframes land{0%{opacity:0;transform:scale(14);filter:blur(3px);animation-timing-function:cubic-bezier(.12,.72,.2,1)}9%{opacity:1}82%{transform:scale(.985);filter:blur(0);animation-timing-function:ease-in-out}100%{opacity:1;transform:scale(1);filter:blur(0)}}
+#attract.intro:not(.land) .logo{animation:none}
 </style>
 </head>
 <body>
@@ -597,7 +604,7 @@ const PLOGO = {
   qs15:    { src: 'img/loop-logo-qs.png',      w: 721, h: 99,  t: 101, alt: 'GAF EverGuard TPO Quick Spray Adhesive' },
 };
 function rAttract() {
-  return `<div class="l"><div class="mq" aria-label="What’s new at GAF Commercial"><span>What’s new at</span><img src="img/gaf-commercial-reverse-framed.png" alt="GAF Commercial"></div><p class="lead">What’s new?</p><img class="logo" src="img/everguard-tpo-reverse.png" alt="GAF EverGuard TPO Single-Ply Roofing Systems">${LOOP.map(c => PLOGO[c.id] ? `<img class="pl" data-id="${c.id}" src="${PLOGO[c.id].src}" alt="${PLOGO[c.id].alt}" style="width:${PLOGO[c.id].w}px;height:${PLOGO[c.id].h}px;top:${PLOGO[c.id].t}px">` : '').join('')}<h1 class="q"></h1><p class="a"></p>
+  return `<div class="l"><img class="logo" src="img/everguard-tpo-reverse.svg" alt="GAF EverGuard TPO Single-Ply Roofing Systems">${LOOP.map(c => PLOGO[c.id] ? `<img class="pl" data-id="${c.id}" src="${PLOGO[c.id].src}" alt="${PLOGO[c.id].alt}" style="width:${PLOGO[c.id].w}px;height:${PLOGO[c.id].h}px;top:${PLOGO[c.id].t}px">` : '').join('')}<h1 class="q"></h1><p class="a"></p>
     <div class="foot"><span class="touch"><i></i>Touch to start</span><span class="ticks">${LOOP.map(() => '<span><b></b></span>').join('')}</span></div></div>
     <div class="r">${LOOP.map((c, i) => `<div class="m" data-i="${i}">${c.m}${c.badge ? `<span class="badge src">${c.badge}</span>` : ''}</div>`).join('')}</div>`;
 }
@@ -655,16 +662,10 @@ function startLoop(fromEnd) {
   const A = $('#attract'); A.classList.add('intro'); A.querySelector('.q').innerHTML = ''; A.querySelector('.a').innerHTML = '';
   A.querySelectorAll('.ticks span').forEach(t => t.classList.remove('cur', 'done'));
   A.querySelectorAll('.r .m').forEach((m, k) => { m.classList.toggle('on', k === 0); const v = m.querySelector('video'); if (v) { v.pause(); v.currentTime = 0; } });
-  // "What's new at GAF Commercial" fades up, travels until the whole logo is in view, then speeds off and fades as the TPO logo comes up
-  const mq = A.querySelector('.mq'); A.classList.add('mqrun');
-  const w = mq.scrollWidth || 2300, d = 3, full = 1920 - w - 80;   // left edge when the GAF Commercial logo is fully on screen
-  A.style.setProperty('--mqa', full + 'px'); A.style.setProperty('--mqx', (full - 1250) + 'px'); A.style.setProperty('--mqd', d + 's');
-  A.classList.remove('mqrun'); void mq.offsetWidth; A.classList.add('mqon', 'mqrun');
-  const t0 = d * 1000 * .94;   // TPO logo starts only after the line has fully faded
-  lt.push(setTimeout(() => A.classList.remove('mqon'), t0));
-  lt.push(setTimeout(() => A.classList.remove('mqrun'), d * 1000));
-  lt.push(setTimeout(() => A.classList.remove('intro'), t0 + 2400));   // the TPO logo fades where it is; no zoom to the corner
-  lt.push(setTimeout(() => loopStep(0), t0 + 3200));
+  // Dec 10: the EverGuard TPO logo lands: it starts huge, zooms out to the center, holds, then fades as the first question comes up
+  A.classList.remove('land'); void A.offsetWidth; A.classList.add('land');
+  lt.push(setTimeout(() => A.classList.remove('intro', 'land'), 4200));
+  lt.push(setTimeout(() => loopStep(0), 5000));
 }
 function supReg(root) {
   const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => n.nodeValue.includes('®') && !n.parentNode.closest('sup.reg') ? 1 : 2 }), list = [];
