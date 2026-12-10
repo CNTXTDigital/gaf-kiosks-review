@@ -1,6 +1,6 @@
 {
   "kiosk": "pvc",
-  "updated": "2026-12-10T16:08:30.656Z",
+  "updated": "2026-12-10T16:09:35.978Z",
   "comments": [
     {
       "id": "mxhpthp02dcw",
@@ -170,6 +170,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-10T16:08:30.526Z"
+    },
+    {
+      "id": "mxhr5vbzdhsn",
+      "screen": "map",
+      "label": "Plant map",
+      "x": 1673,
+      "y": 291,
+      "text": "Can these images be placed somewhere else on this page in a bigger way",
+      "author": "Kate",
+      "t": "2026-12-10T16:09:35.711Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-10T16:09:35.747Z"
     }
   ]
 }
