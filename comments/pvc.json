@@ -1,6 +1,6 @@
 {
   "kiosk": "pvc",
-  "updated": "2026-12-10T16:12:53.504Z",
+  "updated": "2026-12-10T16:14:02.781Z",
   "comments": [
     {
       "id": "mxhpthp02dcw",
@@ -209,6 +209,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-10T16:12:53.264Z"
+    },
+    {
+      "id": "mxhrbl9kgx3u",
+      "screen": "home",
+      "label": "Menu",
+      "x": 1480,
+      "y": 394,
+      "text": "Can we zoom out a bit so numbers are not cut in here",
+      "author": "Kate",
+      "t": "2026-12-10T16:14:02.600Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-10T16:14:02.622Z"
     }
   ]
 }
