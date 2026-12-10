@@ -1,6 +1,6 @@
 {
   "kiosk": "pvc",
-  "updated": "2026-12-10T15:49:31.448Z",
+  "updated": "2026-12-10T16:05:42.070Z",
   "comments": [
     {
       "id": "mxhpthp02dcw",
@@ -105,6 +105,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-10T15:49:31.312Z"
+    },
+    {
+      "id": "mxhr0uv88d5c",
+      "screen": "savannah:p",
+      "label": "Savannah › Savannah Convention Center",
+      "x": 1567,
+      "y": 74,
+      "text": "Change the name to \"Project Profile\"",
+      "author": "Kate",
+      "t": "2026-12-10T16:05:41.828Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-10T16:05:41.850Z"
     }
   ]
 }
