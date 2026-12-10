@@ -1,0 +1,19 @@
+{
+  "kiosk": "pvc",
+  "updated": "2026-12-10T15:31:58.742Z",
+  "comments": [
+    {
+      "id": "mxhpthp02dcw",
+      "screen": "kee:why",
+      "label": "PVC KEE › Why PVC KEE",
+      "x": 325,
+      "y": 407,
+      "text": "Change to \"What is PVC\"",
+      "author": "Kate",
+      "t": "2026-12-10T15:31:58.548Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-10T15:31:58.565Z"
+    }
+  ]
+}
