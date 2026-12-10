@@ -1,6 +1,6 @@
 {
   "kiosk": "pvc",
-  "updated": "2026-12-10T15:31:58.742Z",
+  "updated": "2026-12-10T15:33:52.302Z",
   "comments": [
     {
       "id": "mxhpthp02dcw",
@@ -14,6 +14,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-10T15:31:58.565Z"
+    },
+    {
+      "id": "mxhpvxbsfwas",
+      "screen": "about:b",
+      "label": "EverGuard PVC › Product Features and Benefits",
+      "x": 244,
+      "y": 486,
+      "text": "Add menu: \n- Benefits & Features \n- Attachment methods (please take content from 2026)",
+      "author": "Kate",
+      "t": "2026-12-10T15:33:52.120Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-10T15:33:52.140Z"
     }
   ]
 }
