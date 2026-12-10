@@ -1,6 +1,6 @@
 {
   "kiosk": "pvc",
-  "updated": "2026-12-10T23:16:56.500Z",
+  "updated": "2026-12-10T23:18:55.883Z",
   "comments": [
     {
       "id": "mxhpthp02dcw",
@@ -261,6 +261,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-10T23:16:56.231Z"
+    },
+    {
+      "id": "mxi6hzhbozfu",
+      "screen": "datacenter:g",
+      "label": "Data Centers › Mission Critical Guarantee",
+      "x": 149,
+      "y": 468,
+      "text": "Add menu here: \nFocused Guarantee \nSystem Solutions: pull the chart from hereL https://www.gaf.com/en-us/plan-design/commercial-roofing-solutions/data-center-roofing-solutions?srsltid=AY6E963uDbU-d1pQoZMaav40iiH-2_0tqW3hW-3S80_BqAhygZ7ebvCF",
+      "author": "Kate",
+      "t": "2026-12-10T23:18:55.199Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-10T23:18:55.611Z"
     }
   ]
 }
