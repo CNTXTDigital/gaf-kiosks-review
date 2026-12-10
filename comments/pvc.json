@@ -1,6 +1,6 @@
 {
   "kiosk": "pvc",
-  "updated": "2026-12-10T16:05:42.070Z",
+  "updated": "2026-12-10T16:06:23.291Z",
   "comments": [
     {
       "id": "mxhpthp02dcw",
@@ -118,6 +118,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-10T16:05:41.850Z"
+    },
+    {
+      "id": "mxhr1qnn7cch",
+      "screen": "savannah:p",
+      "label": "Savannah › Savannah Convention Center",
+      "x": 273,
+      "y": 190,
+      "text": "Make this headline.",
+      "author": "Kate",
+      "t": "2026-12-10T16:06:23.027Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-10T16:06:23.049Z"
     }
   ]
 }
