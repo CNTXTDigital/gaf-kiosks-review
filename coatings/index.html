@@ -362,6 +362,21 @@ body.cmopen #review{left:calc((100% - 380px) / 2)}
 .dl3>span{position:relative;padding-left:30px;display:block}
 .dl3>span:before{content:'';position:absolute;left:0;top:.5em;width:12px;height:12px;background:var(--red)}
 .dl3 b{color:var(--ink)}
+
+/* ---------- Loop opening, Dec 10 (series pattern, see TPO): the logo drops in from huge and lands with a thud (even-scale bounce, screen shake) ---------- */
+#attract .logo{transform-origin:50% 50%}
+#attract.intro .logo{left:224px;top:440px;height:200px}
+#attract.land .logo{animation:land 1.25s both}
+@keyframes land{
+ 0%{opacity:0;transform:scale(14);filter:blur(4px);animation-timing-function:cubic-bezier(.5,0,.95,.5)}
+ 12%{opacity:1}
+ 58%{transform:scale(.96);filter:blur(0);animation-timing-function:cubic-bezier(.2,.8,.3,1)}
+ 72%{transform:scale(1.015)}
+ 86%{transform:scale(.997)}
+ 100%{opacity:1;transform:scale(1);filter:blur(0)}}
+#attract.intro:not(.land) .logo{animation:none}
+#attract.land .l{animation:thud .5s .72s both}
+@keyframes thud{0%{transform:translateY(0)}15%{transform:translateY(18px)}32%{transform:translateY(-10px)}50%{transform:translate(4px,6px)}68%{transform:translate(-2px,-3px)}84%{transform:translateY(1px)}100%{transform:none}}
 </style>
 </head>
 <body>
@@ -503,7 +518,7 @@ function rMap() {
     <aside class="rail"><p class="subhead">Silicone Capabilities in Avon Lake, OH</p><img src="img/avon-lake.jpg" alt="Aerial view of the Avon Lake, Ohio plant" style="width:100%;mix-blend-mode:normal;display:block"><p style="font-size:var(--m);line-height:1.42;color:var(--gray)">Located on 4.5 acres just west of Cleveland, this 41,000 sq. ft third party greenfield project is dedicated to manufacturing silicone coatings, primers, mastics and sealants for GAF.</p><p style="font-size:var(--m);line-height:1.42;font-weight:700">This facility also features a CARE Contractor Training Center!</p></aside></div></div></div>`;
 }
 function rAttract() {
-  return `<div class="l"><div class="mq" aria-label="What’s new at GAF Commercial"><span>What’s new at</span><img src="img/gaf-commercial-reverse-framed.png" alt="GAF Commercial"></div><p class="lead">What’s new?</p><img class="logo" src="img/roof-coatings-reverse.png" alt="GAF Roof Coatings"><h1 class="q"></h1><p class="a"></p>
+  return `<div class="l"><img class="logo" src="img/roof-coatings-reverse.svg" alt="GAF Roof Coatings"><h1 class="q"></h1><p class="a"></p>
     <div class="foot"><span class="touch"><i></i>Touch to start</span><span class="ticks">${LOOP.map(() => '<span><b></b></span>').join('')}</span></div></div>
     <div class="r">${LOOP.map((c, i) => `<div class="m" data-i="${i}">${c.m}${c.badge ? `<span class="badge src">${c.badge}</span>` : ''}</div>`).join('')}</div>`;
 }
@@ -558,16 +573,10 @@ function startLoop(fromEnd) {
   const A = $('#attract'); A.classList.add('intro'); A.querySelector('.q').innerHTML = ''; A.querySelector('.a').innerHTML = '';
   A.querySelectorAll('.ticks span').forEach(t => t.classList.remove('cur', 'done'));
   A.querySelectorAll('.r .m').forEach((m, k) => { m.classList.toggle('on', k === 0); const v = m.querySelector('video'); if (v) { v.pause(); v.currentTime = 0; } });
-  // "What's new at GAF Commercial" fades up, travels until the whole logo is in view, then speeds off and fades as the TPO logo comes up
-  const mq = A.querySelector('.mq'); A.classList.add('mqrun');
-  const w = mq.scrollWidth || 2300, d = 3, full = 1920 - w - 80;   // left edge when the GAF Commercial logo is fully on screen
-  A.style.setProperty('--mqa', full + 'px'); A.style.setProperty('--mqx', (full - 1250) + 'px'); A.style.setProperty('--mqd', d + 's');
-  A.classList.remove('mqrun'); void mq.offsetWidth; A.classList.add('mqon', 'mqrun');
-  const t0 = d * 1000 * .94;   // TPO logo starts only after the line has fully faded
-  lt.push(setTimeout(() => A.classList.remove('mqon'), t0));
-  lt.push(setTimeout(() => A.classList.remove('mqrun'), d * 1000));
-  lt.push(setTimeout(() => A.classList.remove('intro'), t0 + 2400));
-  lt.push(setTimeout(() => loopStep(0), t0 + 3300));
+  // Dec 10: the Roof Coatings logo drops in from huge and lands centered with a thud, holds, then moves to the corner as the first question comes up
+  A.classList.remove('land'); void A.offsetWidth; A.classList.add('land');
+  lt.push(setTimeout(() => A.classList.remove('intro', 'land'), 3600));
+  lt.push(setTimeout(() => loopStep(0), 4500));
 }
 function supReg(root) {
   const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => n.nodeValue.includes('®') && !n.parentNode.closest('sup.reg') ? 1 : 2 }), list = [];
