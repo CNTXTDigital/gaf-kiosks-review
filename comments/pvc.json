@@ -1,6 +1,6 @@
 {
   "kiosk": "pvc",
-  "updated": "2026-12-10T15:34:23.407Z",
+  "updated": "2026-12-10T15:35:56.795Z",
   "comments": [
     {
       "id": "mxhpthp02dcw",
@@ -40,6 +40,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-10T15:34:23.250Z"
+    },
+    {
+      "id": "mxhpylcut1ik",
+      "screen": "kee:film",
+      "label": "PVC KEE › Standard PVC vs PVC KEE Video",
+      "x": 484,
+      "y": 275,
+      "text": "Please apply correct trademarks here: EverGuard® PVC KEE",
+      "author": "Kate",
+      "t": "2026-12-10T15:35:56.575Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-10T15:35:56.655Z"
     }
   ]
 }
