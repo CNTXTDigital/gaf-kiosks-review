@@ -470,7 +470,7 @@ const PROJ = {
     lead: 'A 20-year-old roof, restored instead of replaced.',
     copy: ['The Orland Park Sportsplex is a 20 year old centerpiece of community activity and its PVC roof was at the end of its service life. GAF’s Unisil High Solids Silicone liquid applied system provided additional mil thickness above scrim, preserving the integrity of the roof by avoiding fasteners that would puncture the acoustical roof deck, and increase the energy efficiency of the roof system.'],
     lh: 'Results', list: ['Initial thermal emittance: <b>91</b>', 'Initial solar reflectivity: <b>84</b>', 'Solar Reflective Index: <b>106</b>'] },
-  pacoima: { name: 'GAF Cool Communities: Pacoima', hero: 'img/pacoima-hero.jpg', g: 'pacoima', n: 14,
+  pacoima: { name: 'GAF Cool Communities: Pacoima', hero: 'img/pacoima-hero.jpg', g: 'pacoima', n: 29, video: ['vid/pacoima.mp4', 'img/poster-pacoima.jpg'],
     lead: 'Cooler streets, 12 degrees at a time.',
     copy: ['Pacoima is typical of many urban communities: it is surrounded by asphalt, which contributes to a heat island effect and makes it one of the hottest areas in Los Angeles. Through GAF’s Cool Communities project, StreetBond’s solar reflective pavement coatings mitigate urban heat by lowering surface temperatures an average of 12 degrees, while bringing a new colorful life to Pacoima’s playgrounds and streets.'],
     lh: 'StreetBond® coatings', list: ['Increase the Solar Reflectance above 0.334', 'Reduce heat damage to asphalt pavement binders', 'Our water-based products are low in VOCs'] }
@@ -521,7 +521,7 @@ const TOPICS = [
     views: [
       { id: 'bwg', n: 'Bright White Granules', orig: 'img/doc/bwg-overview.jpg', r: () => docs('bwg-overview', 'GAF Bright White Granules product overview') },
       { id: 'bwgd', n: 'Products with Bright White Granules', orig: 'img/doc/bwg-details.jpg', r: () => docs('bwg-details', 'GAF Commercial products surfaced with Bright White Granules') },
-      { id: 'asph', n: 'Asphaltic Cool Roof-Rated Products Video', vid: true, orig: 'img/poster-asphaltic.jpg', r: () => vph('Asphaltic Cool Roof-Rated Products', 'Video file to come from the 2026 kiosk') },
+      { id: 'asph', n: 'Asphaltic Cool Roof-Rated Products Video', vid: true, orig: 'img/poster-asphaltic.jpg', r: () => vid('vid/asphaltic-cool-roof.mp4', 'img/poster-asphaltic.jpg', 'Asphaltic Cool Roof-Rated Products', '') },
       { id: 'coat', n: 'GAF Roof Coatings', orig: 'img/orig/categoryReference2.jpg', railW: 760,
         r: () => `<img src="img/coatings-photo.jpg" alt="Silicone roof coating being applied">`,
         rail: () => `<div><p class="subhead">Liquid Applied Coatings Sustainability</p>${lead('Less landfill waste when coating on top of the old roof.')}${blist(['<b>Energy saving.</b> Highly reflective and emissive white roof can help reduce energy costs and urban heat island effect.*', '<b>Durability.</b> GAF liquid applied roofing solutions can help extend the life of structurally sound roofs through their ability to repair and protect against many of the failure points associated with aging low slope roofs. By applying a GAF liquid coating, you can lengthen the life of your roof and lower the environmental impact from roof replacement.', '<b>Low VOC.</b>'])}${docsBlock(['The GAF Acrylic Top Coat and the GAF Premium Acrylic HydroStop Coating System have published Environmental Product Declarations', 'NSF Protocol P151 Approved for Rainwater Catchment System Components: GAF WOB Acrylic TopCoat®'])}${foot('*' + FT)}</div>` },
@@ -554,7 +554,7 @@ const TOPICS = [
     head: 'Can pavement cool a neighborhood?', detail: '', docs: [18],
     views: [
       { id: 'p', n: 'Pacoima Project Profile', orig: 'img/orig/pacoima-bg.jpg', railW: 640, r: () => projMedia(PROJ.pacoima), rail: () => projRail(PROJ.pacoima) },
-      { id: 'v', n: 'Pacoima Documentary Video', vid: true, orig: 'img/poster-pacoima.jpg', r: () => vph('GAF Cool Communities: Pacoima', 'Video file to come from the 2026 kiosk') }
+      { id: 'v', n: 'Pacoima Documentary Video', vid: true, orig: 'img/poster-pacoima.jpg', r: () => vid('vid/pacoima.mp4', 'img/poster-pacoima.jpg', 'GAF Cool Communities: Pacoima', '') }
     ] }
 ];
 
