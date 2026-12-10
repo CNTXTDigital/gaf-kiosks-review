@@ -1,6 +1,6 @@
 {
   "kiosk": "pvc",
-  "updated": "2026-12-10T23:10:47.741Z",
+  "updated": "2026-12-10T23:14:54.812Z",
   "comments": [
     {
       "id": "mxhpthp02dcw",
@@ -222,6 +222,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-10T23:10:47.490Z"
+    },
+    {
+      "id": "mxi6cto5sp4b",
+      "screen": "home",
+      "label": "Menu",
+      "x": 405,
+      "y": 261,
+      "text": "Change all the bigger headers to: \nEverGuard® PVC KEE: Step up to lasting flexibility and durability with KEE\n\nEverGuard® PVC: Get proven strength, easy welding, and reliable protection\n\nInstallation: Install it your way with time-saving prefab accessories\n\nTesting: Proven against harsh weather, chemicals, and real-world exposure\n\nData Centers: Protect mission-critical facilities with dedicated guarantee coverage\n\nSavannah: Built to handle complex roofs—proven in Savannah, Georgia",
+      "author": "Kate",
+      "t": "2026-12-10T23:14:54.389Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-10T23:14:54.568Z"
     }
   ]
 }
