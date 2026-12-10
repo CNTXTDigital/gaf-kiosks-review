@@ -1,6 +1,6 @@
 {
   "kiosk": "polyiso",
-  "updated": "2026-12-10T23:37:44.403Z",
+  "updated": "2026-12-10T23:39:19.431Z",
   "comments": [
     {
       "id": "mxi6xximqyxo",
@@ -79,6 +79,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-10T23:37:44.229Z"
+    },
+    {
+      "id": "mxi786k0orcr",
+      "screen": "goals:certs",
+      "label": "Sustainability › Certifications",
+      "x": 1353,
+      "y": 664,
+      "text": "Can we sub these with logos please?",
+      "author": "Kate",
+      "t": "2026-12-10T23:39:17.424Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-10T23:39:19.272Z"
     }
   ]
 }
