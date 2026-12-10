@@ -1,6 +1,6 @@
 {
   "kiosk": "pvc",
-  "updated": "2026-12-10T15:33:52.302Z",
+  "updated": "2026-12-10T15:34:23.407Z",
   "comments": [
     {
       "id": "mxhpthp02dcw",
@@ -27,6 +27,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-10T15:33:52.140Z"
+    },
+    {
+      "id": "mxhpwlbvmvso",
+      "screen": "about:b",
+      "label": "EverGuard PVC › Product Features and Benefits",
+      "x": 310,
+      "y": 329,
+      "text": "Apply the correct trademark for PVC: EverGuard® PVC",
+      "author": "Kate",
+      "t": "2026-12-10T15:34:23.227Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-10T15:34:23.250Z"
     }
   ]
 }
