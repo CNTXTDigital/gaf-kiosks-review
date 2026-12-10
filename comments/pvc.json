@@ -1,6 +1,6 @@
 {
   "kiosk": "pvc",
-  "updated": "2026-12-10T16:06:41.977Z",
+  "updated": "2026-12-10T16:06:58.029Z",
   "comments": [
     {
       "id": "mxhpthp02dcw",
@@ -144,6 +144,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-10T16:06:41.811Z"
+    },
+    {
+      "id": "mxhr2hgyzbi7",
+      "screen": "savannah:p",
+      "label": "Savannah › Savannah Convention Center",
+      "x": 1092,
+      "y": 1019,
+      "text": "Make these a menu on the left side of the screen",
+      "author": "Kate",
+      "t": "2026-12-10T16:06:57.778Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-10T16:06:57.798Z"
     }
   ]
 }
