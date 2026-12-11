@@ -486,32 +486,32 @@ const LINEUP = [
 ];
 const lineup = () => `<div class="lnup">${LINEUP.map(col => `<div class="lc">${col.map(([t, c, xs]) => `<section><h5 style="background:${c}">${t}</h5>${xs.map(([k, n, d]) => `<div class="lp"><img src="img/prod/${k}.jpg" alt=""><div><b>${n}</b><span>${d}</span></div></div>`).join('')}</section>`).join('')}</div>`).join('')}</div>`;
 const TOPICS = [
-  { id: 'clear', cta: 'Learn about Ultra Clear', nav: 'Ultra Clear', label: 'GAF Ultra Clear SEBS Roof Sealant', card: 'img/feat-ultraclear.jpg', isNew: true,
+  { id: 'clear', cta: 'Learn about Ultra Clear', nav: 'Ultra Clear', label: 'GAF Ultra Clear SEBS Roof Sealant', card: 'img/card-ultraclear.jpg', isNew: true,
     head: 'What if your roof repairs could perform and look better?', detail: '<b style="color:var(--red)">A repair you can barely see.</b><span class="ulst"><span>Durable and high-performance sealing</span><span>Crystal-clear, non-yellowing finish</span><span>Seals seams, vents, flashings, gutters &amp; hail damage</span><span>Blends seamlessly with any surface</span></span>', docs: [0],
     views: [{ id: 'p', n: 'GAF Ultra Clear SEBS Roof Sealant', orig: 'img/orig/intro-Coatings_Intro_2.jpg',
       r: () => `<img src="img/feat-ultraclear.jpg" alt="GAF Ultra Clear SEBS Roof Sealant cartridge laying a clear bead" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center">` }] },
-  { id: 'kymax', cta: 'Learn about Kymax', nav: 'Kymax', label: 'GAF Kymax® Coating', card: 'img/feat-kymax.jpg', isNew: true,
+  { id: 'kymax', cta: 'Learn about Kymax', nav: 'Kymax', label: 'GAF Kymax® Coating', card: 'img/card-kymax.jpg', isNew: true,
     head: 'Want a roof that’s as bold as your vision?', detail: '<b style="color:var(--red)">Bold color that lasts.</b><span class="ulst"><span>Durable, vibrant color for logos and high-visibility roofs</span><span>High color retention</span><span>Custom colors available</span><span>Compatible over most roofing substrates</span></span>', docs: [1],
     views: [{ id: 'p', n: 'GAF Kymax® Coating', orig: 'img/orig/intro-Coatings_Intro_4.jpg',
       r: () => `<img src="img/feat-kymax.jpg" alt="Kia Forum roof with its logo in GAF Kymax Coating" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top">` }] },
-  { id: 'mastic', cta: 'Learn about Silicone Mastic', nav: 'Silicone Mastic', label: 'GAF Silicone Mastic', card: 'img/feat-mastic.jpg', isNew: true,
+  { id: 'mastic', cta: 'Learn about Silicone Mastic', nav: 'Silicone Mastic', label: 'GAF Silicone Mastic', card: 'img/card-mastic.jpg', isNew: true,
     head: 'What if a high-build sealant was actually easy to work with?', detail: 'GAF Silicone Mastic brushes on smooth, cures fast, and adheres to a variety of substrates all with low odor and no hassle.', docs: [2],
     views: [{ id: 'p', n: 'GAF Silicone Mastic', orig: 'img/orig/intro-Coatings_Intro_6.jpg',
       r: () => `<div class="full"><img src="img/feat-mastic.jpg" alt="Roofer carrying a pail of GAF Silicone Mastic across a roof" style="object-position:center 35%"></div>` }] },
-  { id: 'projects', cta: 'See project profiles', nav: 'Project Profiles', label: 'Liquid Applied Roof Systems', card: 'img/kia-center-hero.jpg', cardP: 'KIA Center, Paradise Point, Circus Circus, Orland Park',
+  { id: 'projects', cta: 'See project profiles', nav: 'Project Profiles', label: 'Liquid Applied Roof Systems', card: 'img/card-circus.jpg', cardP: 'KIA Center, Paradise Point, Circus Circus, Orland Park',
     head: 'Coatings Project Profiles', detail: '', docs: [3, 4, 5, 6],
     views: Object.entries(PROJ).map(([id, p]) => ({ id, n: p.name, orig: p.hero, railW: 640,
       subs: [['ov', 'Overview'], ['gal', 'Image Gallery', String(p.n)], ['asm', 'Roof Assembly']].concat(p.video ? [['vid', 'Project Video', '', 1]] : []),
       r: () => ({ gal: () => pgal(p), asm: () => passembly(p), vid: () => `<div class="pvid"><video src="${p.video[0]}" poster="${p.video[1]}" controls autoplay playsinline></video></div>` }[S_PS[id] || 'ov'] || (() => `<div class="phero solo"><img src="${p.hero}" alt="${p.name}"></div>`))(),
       get rail() { return (S_PS[id] || 'ov') === 'ov' ? () => projectRail(p) : null; } })) },
-  { id: 'restore', cta: 'See restoration guides', nav: 'Restoration', label: 'Liquid Applied Roof Systems', card: 'img/asm-premium-hydrostop-roof-system.jpg', cardP: 'Guides in English and Spanish, and common assemblies',
+  { id: 'restore', cta: 'See restoration guides', nav: 'Restoration', label: 'Liquid Applied Roof Systems', card: 'img/card-roller.jpg', cardP: 'Guides in English and Spanish, and common assemblies',
     head: '5-Step Roof Restoration Guides', detail: '', docs: [7, 8, 9],
     views: [
       { id: 'en', n: '5-Step Roof Restoration Guides', brochure: { label: 'Get all English guides', title: '5-Step Roof Restoration Guides' }, orig: 'img/guide/en-silicone-over-asphaltic.jpg', r: () => picker('en', GUIDES_EN, g => docScroll([`img/guide/${g[1]}.jpg`], g[0] + ' restoration guide')) },
       { id: 'es', n: 'Restauración Del Techo En Cinco Pasos', k: 'Español', brochure: { label: 'Get all Spanish guides', title: 'Restauración del techo en cinco pasos' }, orig: 'img/guide/es-silicona-sobre-metal.jpg', r: () => picker('es', GUIDES_ES, g => docScroll([`img/guide/${g[1]}.jpg`], g[0])) },
       { id: 'asm', n: 'Common Roof Coatings Assemblies', orig: 'img/asm-premium-hydrostop-roof-system.jpg', r: () => picker('asm', ASM, a => `<div class="asmv"><p class="at">${a[0]}</p><img src="img/asm-art-${a[1]}.jpg" alt="${a[0]} assembly"><ol>${a[2].map((x, k) => `<li><i>${k + 1}</i><span>${x}</span></li>`).join('')}</ol></div>`) }
     ] },
-  { id: 'lineup', cta: 'View the product lineup', nav: 'Product Lineup', label: 'Liquid Applied Roof Systems', card: 'img/cat-silicone.jpg', cardP: 'Every GAF coating, sealant and primer',
+  { id: 'lineup', cta: 'View the product lineup', nav: 'Product Lineup', label: 'Liquid Applied Roof Systems', card: 'img/card-lineup.jpg', cardP: 'Every GAF coating, sealant and primer',
     cardHead: 'GAF Roof Coatings Product Lineup',
     head: 'Find the GAF liquid solution for your roof', detail: 'GAF Coatings is building our liquid-applied roofing line around the needs of your business. Whatever your next project, you can find the high-quality roof coating you need right here.', docs: [10],
     views: [{ id: 'l', n: 'GAF Roof Coatings Product Lineup', orig: 'img/lineup.jpg', r: () => lineup() }] }
