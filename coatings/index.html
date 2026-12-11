@@ -365,8 +365,9 @@ body.cmopen #review{left:calc((100% - 380px) / 2)}
 .lnup .lp img{width:50px;height:56px;object-fit:contain;mix-blend-mode:multiply}
 .lnup .lp b{display:block;font-size:15.5px;line-height:1.2}
 .lnup .lp span{display:block;font-size:13.5px;line-height:1.28;color:var(--gray);margin-top:2px}
-.asmv{position:absolute;inset:66px 48px 48px;background:#fff;padding:36px 44px 40px;display:flex;flex-direction:column;align-items:center;gap:30px;box-shadow:0 10px 40px rgba(16,24,32,.1)}
-.asmv img{flex:1;min-height:0;width:100%;object-fit:contain;mix-blend-mode:multiply}
+.asmv{position:absolute;inset:0;background:#fff;padding:52px 56px 44px;display:flex;flex-direction:column;align-items:stretch;gap:26px}
+.asmv .at{font-size:var(--h3);font-weight:700;line-height:1.2;margin:0}
+.asmv img{flex:1;min-height:0;width:100%;object-fit:contain;object-position:left center;mix-blend-mode:multiply}
 .asmv ol{list-style:none;margin:0;padding:0;width:100%;display:flex;flex-direction:column;gap:6px}
 .asmv li{display:flex;align-items:stretch;background:var(--bg);font-size:var(--m);font-weight:700;line-height:1.2}
 .asmv li i{font-style:normal;background:var(--red);color:#fff;width:46px;display:flex;align-items:center;justify-content:center;flex-shrink:0}.asmv li span{padding:11px 18px}
@@ -508,7 +509,7 @@ const TOPICS = [
     views: [
       { id: 'en', n: '5-Step Roof Restoration Guides', brochure: { label: 'Get all English guides', title: '5-Step Roof Restoration Guides' }, orig: 'img/guide/en-silicone-over-asphaltic.jpg', r: () => picker('en', GUIDES_EN, g => docScroll([`img/guide/${g[1]}.jpg`], g[0] + ' restoration guide')) },
       { id: 'es', n: 'Restauración Del Techo En Cinco Pasos', k: 'Español', brochure: { label: 'Get all Spanish guides', title: 'Restauración del techo en cinco pasos' }, orig: 'img/guide/es-silicona-sobre-metal.jpg', r: () => picker('es', GUIDES_ES, g => docScroll([`img/guide/${g[1]}.jpg`], g[0])) },
-      { id: 'asm', n: 'Common Roof Coatings Assemblies', orig: 'img/asm-premium-hydrostop-roof-system.jpg', r: () => picker('asm', ASM, a => `<div class="asmv"><img src="img/asm-art-${a[1]}.jpg" alt="${a[0]} assembly"><ol>${a[2].map((x, k) => `<li><i>${k + 1}</i><span>${x}</span></li>`).join('')}</ol></div>`) }
+      { id: 'asm', n: 'Common Roof Coatings Assemblies', orig: 'img/asm-premium-hydrostop-roof-system.jpg', r: () => picker('asm', ASM, a => `<div class="asmv"><p class="at">${a[0]}</p><img src="img/asm-art-${a[1]}.jpg" alt="${a[0]} assembly"><ol>${a[2].map((x, k) => `<li><i>${k + 1}</i><span>${x}</span></li>`).join('')}</ol></div>`) }
     ] },
   { id: 'lineup', cta: 'View the product lineup', nav: 'Product Lineup', label: 'Liquid Applied Roof Systems', card: 'img/cat-silicone.jpg', cardP: 'Every GAF coating, sealant and primer',
     cardHead: 'GAF Roof Coatings Product Lineup',
