@@ -425,6 +425,10 @@ body.cmopen #review{left:calc((100% - 380px) / 2)}
 .sysv .sg{display:grid;grid-template-columns:1fr 1fr;gap:40px}.sysv .sn{font-size:var(--l);font-weight:700;line-height:1.25;margin-top:6px}.sysv .as{font-size:var(--m);line-height:1.42;color:var(--gray);margin-top:8px}
 .sysv .sl{border-left:6px solid var(--red);background:#fff;padding:12px 16px;margin-top:10px;display:flex;flex-direction:column;gap:4px}.sysv .sl b{font-size:var(--m)}.sysv .sl span{font-size:var(--s);color:var(--gray);line-height:1.35}
 .sysv .fn{margin-top:auto}
+
+/* Dec 10 (global): in a rail, the red line replaces the black heading above it, at the heading's size */
+.rail .subhead:has(+ p[style*="color:var(--red)"]){display:none}
+.rail .subhead + p[style*="color:var(--red)"]{font-size:var(--h2)!important;line-height:1.12;margin-top:0!important;letter-spacing:-.005em}
 </style>
 </head>
 <body>
@@ -468,7 +472,7 @@ const S_PICK = {};
 const picker = (key, list, body) => { const i = S_PICK[key] || 0; return `<div style="position:absolute;inset:0;display:grid;grid-template-columns:460px 1fr;background:#fff"><div class="pick">${list.map(([t], k) => `<button data-pick="${key}=${k}" class="${k === i ? 'cur' : ''}"><i></i><span>${t}</span></button>`).join('')}</div><div style="position:relative;background:var(--bg);overflow:hidden">${body(list[i], i)}</div></div>`; };
 const projectMedia = p => `<button class="phero" data-lb="img/gal/${p.g}1.jpg" data-set="${p.g}|${p.n}" aria-label="${p.name} photos"><img src="${p.hero}" alt="${p.name}"></button><div class="thumbs">${Array.from({ length: p.n }, (_, k) => `img/gal/${p.g}${k + 1}.jpg`).slice(0, p.video ? 2 : 3).map((f, k, arr) => `<button data-lb="${f}" data-set="${p.g}|${p.n}" aria-label="${p.name} photo ${k + 1}"><img src="${f}" alt="">${k === arr.length - 1 && p.n > arr.length ? `<span class="plus">+${p.n - arr.length}</span>` : ''}</button>`).join('')}<button data-lb="${p.assembly}" class="more">Roof assembly</button>${p.video ? `<button data-lb="${p.video[0]}" class="more play">Video</button>` : ''}</div>`;
 // Dec 10: no repeated project name in the rail (the page headline carries it); red lead at h3, copy one step up
-const projectRail = p => `<p style="font-size:var(--h3);line-height:1.2;font-weight:700;color:var(--red)">${p.lead || 'A roof shaped like a wave.'}</p><div style="display:flex;flex-direction:column;gap:14px;margin-top:20px">${p.copy.map(x => `<p style="font-size:${p.small ? 'var(--m)' : 'var(--l)'};line-height:1.42;color:var(--gray)">${x}</p>`).join('')}</div>
+const projectRail = p => `<p style="font-size:var(--h2);line-height:1.12;font-weight:700;color:var(--red)">${p.lead || 'A roof shaped like a wave.'}</p><div style="display:flex;flex-direction:column;gap:14px;margin-top:20px">${p.copy.map(x => `<p style="font-size:${p.small ? 'var(--m)' : 'var(--l)'};line-height:1.42;color:var(--gray)">${x}</p>`).join('')}</div>
   <div style="margin-top:16px"><p class="kicker" style="font-size:var(--l)">Materials used</p><div class="list" style="margin-top:12px;gap:10px">${p.mats.map(m => `<div style="font-size:${p.small ? 'var(--s)' : 'var(--m)'}">${m}</div>`).join('')}</div></div>`;
 const lead = t => `<p style="margin-top:14px;font-size:var(--l);font-weight:700;color:var(--red)">${t}</p>`;
 const para = t => `<p style="margin-top:16px;font-size:var(--m);line-height:1.45;color:var(--gray)">${t}</p>`;

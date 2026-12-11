@@ -437,6 +437,10 @@ body.cmopen #cmPanel{display:flex}
 #attract.land .l{animation:thud .5s .72s both}
 #attract.land .r{visibility:hidden}   /* the shake moves the red panel; keep the video area from peeking out at the top right */
 @keyframes thud{0%{transform:translateY(0)}15%{transform:translateY(18px)}32%{transform:translateY(-10px)}50%{transform:translate(4px,6px)}68%{transform:translate(-2px,-3px)}84%{transform:translateY(1px)}100%{transform:none}}
+
+/* Dec 10 (global): in a rail, the red line replaces the black heading above it, at the heading's size */
+.rail .subhead:has(+ p[style*="color:var(--red)"]){display:none}
+.rail .subhead + p[style*="color:var(--red)"]{font-size:var(--h2)!important;line-height:1.12;margin-top:0!important;letter-spacing:-.005em}
 </style>
 </head>
 <body>
