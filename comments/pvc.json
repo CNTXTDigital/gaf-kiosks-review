@@ -1,6 +1,6 @@
 {
   "kiosk": "pvc",
-  "updated": "2026-12-11T18:46:19.794Z",
+  "updated": "2026-12-11T18:56:55.677Z",
   "comments": [
     {
       "id": "mxhpthp02dcw",
@@ -287,6 +287,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-11T18:46:19.527Z"
+    },
+    {
+      "id": "mxjckwqr99th",
+      "screen": "datacenter:sys",
+      "label": "Data Centers › System Solutions",
+      "x": 1517,
+      "y": 602,
+      "text": "Could this be widened? maybe trim the left side of the screen a little. I just looks awkward with PVC on separate lines from the thicknesses.",
+      "author": "joseph.dougherty@gaf.com",
+      "t": "2026-12-11T18:56:55.491Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-11T18:56:55.508Z"
     }
   ]
 }
