@@ -434,6 +434,8 @@ body.cmopen #review{left:calc((100% - 380px) / 2)}
 .zoom{font-style:normal;position:absolute;right:24px;bottom:24px;width:auto!important;height:64px!important;padding:0 28px 0 22px;border-radius:32px!important;gap:12px;background:var(--red)!important;color:#fff!important;font-size:var(--m);font-weight:700;white-space:nowrap;box-shadow:0 6px 18px rgba(16,24,32,.28)!important;display:flex!important;align-items:center;pointer-events:none}
 .zoom svg{width:30px;height:30px;flex:none}
 .zoom.zfix{position:absolute;left:50%;right:auto!important;bottom:36px;top:auto;transform:translateX(-50%);z-index:4}
+.rail .list.lg div{font-size:var(--l);line-height:1.36}
+.rail .list.lg{gap:20px}
 
 #attract.intro .logo{left:310px;top:425px;height:230px}
 
@@ -588,7 +590,7 @@ const projectRail = p => `<p style="font-size:var(--h2);line-height:1.12;font-we
   <div style="margin-top:16px"><p class="kicker" style="font-size:var(--l)">Materials used</p><div class="list" style="margin-top:12px;gap:10px">${p.mats.map(m => `<div style="font-size:${p.small ? 'var(--s)' : 'var(--m)'}">${m}</div>`).join('')}</div></div>`;
 const lead = t => `<p style="margin-top:14px;font-size:var(--l);font-weight:700;color:var(--red)">${t}</p>`;
 const para = t => `<p style="margin-top:16px;font-size:var(--m);line-height:1.45;color:var(--gray)">${t}</p>`;
-const blist = xs => `<div class="list" style="margin-top:26px;font-size:var(--l)">${xs.map(x => `<div>${x}</div>`).join('')}</div>`;
+const blist = xs => `<div class="list lg" style="margin-top:26px">${xs.map(x => `<div>${x}</div>`).join('')}</div>`;
 const vph = (t, sub) => `<div class="vid"><div class="vph"><svg viewBox="0 0 40 40" aria-hidden="true" style="width:72px"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 12.5v15l12-7.5z" fill="currentColor"/></svg><b style="font-size:var(--l)">${t}</b><span style="font-size:var(--m)">${sub}</span></div></div>`;
 const foot = t => `<p class="fn">${t}</p>`;
 const vid = (s, p, title, len) => `<div class="vid"><video src="${s}" poster="${p}" controls autoplay playsinline></video><div class="cap"><b>${title}</b><span>${len}</span></div></div>`;
