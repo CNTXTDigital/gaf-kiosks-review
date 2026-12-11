@@ -663,6 +663,9 @@ const TOPICS = [
       { id: 'v', n: 'Testimonial Video', vid: true, orig: 'img/poster-GAFStanleyCenter.jpg', r: () => vid('vid/polyiso-stanley.mp4', 'img/poster-GAFStanleyCenter.jpg', 'Stanley Center for Peace and Security', '') }
     ] }
 ];
+const HOMECARDS = [   // extra home card so the menu fills six slots
+  { id: 'map', card: 'img/gal/peru1.jpg', cardP: 'Plant Map', head: 'Made in five U.S. plants, including our newest in Peru, Illinois', cta: 'See the plants' }
+];
 
 const ZOOM = '<i class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span>Tap to enlarge</span></i>';
 
@@ -707,7 +710,7 @@ function rTopic(t) {
 }
 function rHome() {
   return header() + `
-    <div class="grid">${TOPICS.map((t, i) => `<button class="card fade" data-go="${t.id}" style="animation-delay:${i * .05}s;position:relative"><span class="ph">${t.isNew ? '<span class="new">New</span>' : ''}<img src="${t.card}" alt=""${t.cardFit ? ' style="object-fit:contain;background:#fff;padding:14px"' : ''}></span>
+    <div class="grid">${TOPICS.concat(typeof HOMECARDS !== 'undefined' ? HOMECARDS : []).map((t, i) => `<button class="card fade" data-go="${t.id}" style="animation-delay:${i * .05}s;position:relative"><span class="ph">${t.isNew ? '<span class="new">New</span>' : ''}<img src="${t.card}" alt=""${t.cardFit ? ' style="object-fit:contain;background:#fff;padding:14px"' : ''}></span>
     <span class="tx"><span class="p">${t.cardP || t.label}</span><h3>${(t.cardHead || t.head).replace(/(\S+-\S+)/g, '<span style="white-space:nowrap">$1</span>')}</h3><span class="go"><b>${(t.cta || 'See how').replace(/ (\S+)$/, '&nbsp;$1')}&nbsp;→</b></span></span></button>`).join('')}</div>`;
 }
 function rDocs() {

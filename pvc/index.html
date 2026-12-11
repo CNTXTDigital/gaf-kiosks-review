@@ -597,7 +597,7 @@ function rTopic(t) {
 }
 function rHome() {
   return header() + `
-    <div class="grid">${TOPICS.map((t, i) => `<button class="card fade" data-go="${t.id}" style="animation-delay:${i * .05}s;position:relative"><span class="ph">${t.isNew ? '<span class="new">New</span>' : ''}<img src="${t.card}" alt=""${t.cardFit ? ' style="object-fit:contain;background:#fff;padding:14px"' : ''}></span>
+    <div class="grid">${TOPICS.concat(typeof HOMECARDS !== 'undefined' ? HOMECARDS : []).map((t, i) => `<button class="card fade" data-go="${t.id}" style="animation-delay:${i * .05}s;position:relative"><span class="ph">${t.isNew ? '<span class="new">New</span>' : ''}<img src="${t.card}" alt=""${t.cardFit ? ' style="object-fit:contain;background:#fff;padding:14px"' : ''}></span>
     <span class="tx"><span class="p">${t.cardP || t.label}</span><h3>${(t.cardHead || t.head).replace(/(\S+-\S+)/g, '<span style="white-space:nowrap">$1</span>')}</h3><span class="go"><b>${(t.cta || 'See how').replace(/ (\S+)$/, '&nbsp;$1')}&nbsp;→</b></span></span></button>`).join('')}</div>`;
 }
 function rDocs() {
