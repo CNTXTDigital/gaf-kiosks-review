@@ -1,6 +1,6 @@
 {
   "kiosk": "polyiso",
-  "updated": "2026-12-11T03:10:15.979Z",
+  "updated": "2026-12-11T03:12:00.944Z",
   "comments": [
     {
       "id": "mxi6xximqyxo",
@@ -131,6 +131,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-11T03:10:15.799Z"
+    },
+    {
+      "id": "mxietqqamh84",
+      "screen": "stanley:a",
+      "label": "Project Profile › Roof Assembly",
+      "x": 1443,
+      "y": 311,
+      "text": "delete line around perimeter. maximize size of image",
+      "author": "Robert Abbott",
+      "t": "2026-12-11T03:12:00.658Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-11T03:12:00.761Z"
     }
   ]
 }
