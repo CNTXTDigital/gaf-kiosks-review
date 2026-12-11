@@ -1,6 +1,6 @@
 {
   "kiosk": "pvc",
-  "updated": "2026-12-11T18:56:55.677Z",
+  "updated": "2026-12-11T19:31:00.851Z",
   "comments": [
     {
       "id": "mxhpthp02dcw",
@@ -300,6 +300,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-11T18:56:55.508Z"
+    },
+    {
+      "id": "mxjdsqomxicg",
+      "screen": "map",
+      "label": "Plant map",
+      "x": 1845,
+      "y": 913,
+      "text": "Duro-Last has Carrollton, TX, and Grants Pass, OR. We should thake the only PVC west of the Mississippi out",
+      "author": "joseph.dougherty@gaf.com",
+      "t": "2026-12-11T19:31:00.502Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-11T19:31:00.558Z"
     }
   ]
 }
