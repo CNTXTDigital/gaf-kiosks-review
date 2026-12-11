@@ -441,6 +441,11 @@ body.cmopen #cmPanel{display:flex}
 /* Dec 10 (global): in a rail, the red line replaces the black heading above it, at the heading's size */
 .rail .subhead:has(+ p[style*="color:var(--red)"]){display:none}
 .rail .subhead + p[style*="color:var(--red)"]{font-size:var(--h2)!important;line-height:1.12;margin-top:0!important;letter-spacing:-.005em}
+
+/* Dec 10 (global): the enlarge cue is a labeled red pill, not a bare icon */
+.zoom{font-style:normal;position:absolute;right:24px;bottom:24px;width:auto!important;height:64px!important;padding:0 28px 0 22px;border-radius:32px!important;gap:12px;background:var(--red)!important;color:#fff!important;font-size:var(--m);font-weight:700;white-space:nowrap;box-shadow:0 6px 18px rgba(16,24,32,.28)!important;display:flex!important;align-items:center;pointer-events:none}
+.zoom svg{width:30px;height:30px;flex:none}
+.zoom.zfix{position:absolute;left:50%;right:auto!important;bottom:36px;top:auto;transform:translateX(-50%);z-index:4}
 </style>
 </head>
 <body>
@@ -555,8 +560,9 @@ const TOPICS = [
     ] }
 ];
 const HAIL = ['Adhered EverGuard® TPO 60 mil Fleece-back Membrane over adhered 5/8” DEXcell FA VSH™ Glass Mat Roof Board', 'Adhered EverGuard® TPO 60 mil Fleece-back Membrane over adhered 5/8” DensDeck® StormX™ Prime Roof Board', 'Adhered EverGuard® TPO 60 mil Smooth Membrane over adhered 5/8” DEXcell FA VSH™ Glass Mat Roof Board', 'Adhered EverGuard® TPO 80 mil Fleece-back Membrane over simultaneously fastened 5/8” DEXcell FA VSH™ Glass Mat Roof Board', 'Adhered EverGuard® TPO 60 mil Fleece-back Membrane over simultaneously fastened 7/16” OSB', null];
-const ZOOM = '<i class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></i>';
-const docScroll = (pages, alt) => `<div class="dscroll">${pages.map((f, i) => `<button class="dpage" data-lb="${f}" aria-label="Enlarge ${alt}${pages.length > 1 ? ', page ' + (i + 1) : ''}"><img src="${f}" alt="${alt}${pages.length > 1 ? ', page ' + (i + 1) : ''}">${ZOOM}</button>`).join('')}</div>`;
+const ZOOM = '<i class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span>Tap to enlarge</span></i>';
+// Dec 10: one clear "Tap to enlarge" label pinned to the visible panel (the per-page icon scrolled out of view)
+const docScroll = (pages, alt) => `<div class="dscroll">${pages.map((f, i) => `<button class="dpage" data-lb="${f}" aria-label="Enlarge ${alt}${pages.length > 1 ? ', page ' + (i + 1) : ''}"><img src="${f}" alt="${alt}${pages.length > 1 ? ', page ' + (i + 1) : ''}"></button>`).join('')}</div>${ZOOM.replace('class="zoom"', 'class="zoom zfix"')}`;
 const BYID = Object.fromEntries(TOPICS.map(t => [t.id, t]));
 const DOCS = [['Data sheet', 'EverGuard® TPO Fleece-Back'], ['Brochure', 'Re-roof with Fleeceback'], ['Brochure', 'TPO over TPO'], ['Assemblies', 'GAF Hail Systems'], ['Data sheet', 'TPO Quick Spray Adhesive'], ['Product page', 'EverGuard® Aerosols'], ['Product page', 'Primerless TPO Cover Tape'], ['Data sheet', 'MembraneShield'], ['Video', 'Roofing it Right: MembraneShield'], ['Video', 'Roofing it Right: Self-Adhered TPO']];
 /* ---------- kiosk settings (admin), saved on this kiosk ---------- */

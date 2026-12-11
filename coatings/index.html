@@ -382,6 +382,11 @@ body.cmopen #review{left:calc((100% - 380px) / 2)}
 /* Dec 10 (global): in a rail, the red line replaces the black heading above it, at the heading's size */
 .rail .subhead:has(+ p[style*="color:var(--red)"]){display:none}
 .rail .subhead + p[style*="color:var(--red)"]{font-size:var(--h2)!important;line-height:1.12;margin-top:0!important;letter-spacing:-.005em}
+
+/* Dec 10 (global): the enlarge cue is a labeled red pill, not a bare icon */
+.zoom{font-style:normal;position:absolute;right:24px;bottom:24px;width:auto!important;height:64px!important;padding:0 28px 0 22px;border-radius:32px!important;gap:12px;background:var(--red)!important;color:#fff!important;font-size:var(--m);font-weight:700;white-space:nowrap;box-shadow:0 6px 18px rgba(16,24,32,.28)!important;display:flex!important;align-items:center;pointer-events:none}
+.zoom svg{width:30px;height:30px;flex:none}
+.zoom.zfix{position:absolute;left:50%;right:auto!important;bottom:36px;top:auto;transform:translateX(-50%);z-index:4}
 </style>
 </head>
 <body>
@@ -469,8 +474,9 @@ const TOPICS = [
     head: 'GAF Roof Coatings Product Lineup', detail: '', docs: [10],
     views: [{ id: 'l', n: 'GAF Roof Coatings Product Lineup', orig: 'img/lineup.jpg', r: () => docScroll(['img/lineup.jpg'], 'GAF Roof Coatings product lineup') }] }
 ];
-const ZOOM = '<i class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></i>';
-const docScroll = (pages, alt) => `<div class="dscroll">${pages.map((f, i) => `<button class="dpage" data-lb="${f}" aria-label="Enlarge ${alt}${pages.length > 1 ? ', page ' + (i + 1) : ''}"><img src="${f}" alt="${alt}${pages.length > 1 ? ', page ' + (i + 1) : ''}">${ZOOM}</button>`).join('')}</div>`;
+const ZOOM = '<i class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span>Tap to enlarge</span></i>';
+// Dec 10: one clear "Tap to enlarge" label pinned to the visible panel (the per-page icon scrolled out of view)
+const docScroll = (pages, alt) => `<div class="dscroll">${pages.map((f, i) => `<button class="dpage" data-lb="${f}" aria-label="Enlarge ${alt}${pages.length > 1 ? ', page ' + (i + 1) : ''}"><img src="${f}" alt="${alt}${pages.length > 1 ? ', page ' + (i + 1) : ''}"></button>`).join('')}</div>${ZOOM.replace('class="zoom"', 'class="zoom zfix"')}`;
 const BYID = Object.fromEntries(TOPICS.map(t => [t.id, t]));
 const DOCS = [['Data sheet', 'GAF Ultra Clear SEBS Roof Sealant'], ['Data sheet', 'GAF Kymax® Coating'], ['Data sheet', 'GAF Silicone Mastic'], ['Project profile', 'KIA Center'], ['Project profile', 'Paradise Point'], ['Project profile', 'Circus Circus'], ['Project profile', 'Orland Park Sportsplex'], ['Guides', '5-Step Roof Restoration Guides'], ['Guías', 'Restauración Del Techo En Cinco Pasos'], ['Assemblies', 'Common Roof Coatings Assemblies'], ['Catalog', 'GAF Roof Coatings Product Lineup']];
 /* ---------- kiosk settings (admin), saved on this kiosk ---------- */
