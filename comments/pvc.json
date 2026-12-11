@@ -1,6 +1,6 @@
 {
   "kiosk": "pvc",
-  "updated": "2026-12-10T23:18:55.883Z",
+  "updated": "2026-12-11T18:46:19.794Z",
   "comments": [
     {
       "id": "mxhpthp02dcw",
@@ -274,6 +274,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-10T23:18:55.611Z"
+    },
+    {
+      "id": "mxjc7a0ghj8f",
+      "screen": "kee:film",
+      "label": "PVC KEE › Standard PVC vs PVC KEE Video",
+      "x": 1644,
+      "y": 844,
+      "text": "Is the fire rating disclaimer up to date?",
+      "author": "joseph.dougherty@gaf.com",
+      "t": "2026-12-11T18:46:19.504Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-11T18:46:19.527Z"
     }
   ]
 }
