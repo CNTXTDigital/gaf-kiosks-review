@@ -452,6 +452,11 @@ body.cmopen #cmPanel{display:flex}
 .ag .bn span{font-size:var(--m)!important;padding:8px 14px!important;letter-spacing:.04em}
 .ag .cans{background:#fff;box-shadow:0 1px 2px rgba(16,24,32,.06),0 6px 20px rgba(16,24,32,.08)}
 .ag .cans figure:not(:has(figcaption))::after{content:'';display:block;flex:none;height:calc(var(--s) * 1.42 + 3px)}
+.rail .list.lg div{font-size:var(--l);line-height:1.36}
+.rail .list.lg{gap:20px}
+.msfeat{position:absolute;left:28px;right:28px;bottom:28px;background:#fff;display:flex;align-items:center;gap:22px;padding:14px 26px 14px 14px;box-shadow:0 6px 24px rgba(16,24,32,.18);z-index:2}
+.msfeat img{position:static!important;width:150px!important;height:auto!important;object-fit:contain!important;flex:none;mix-blend-mode:multiply}
+.msfeat p{font-size:var(--l);line-height:1.25;font-weight:700;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -500,7 +505,7 @@ const TOPICS = [
     views: [
       { id: 'why', n: 'Signs of a Roof Recover Opportunity', orig: 'img/orig/fb_tpo4.jpg',
         r: () => `<video src="vid/loop-recover.mp4" poster="img/loop-recover.jpg" autoplay muted loop playsinline></video>`,
-        rail: () => `<p class="subhead">Signs of a Roof Recover Opportunity</p><p style="color:var(--red);font-weight:700">Is this roof ready for a recover?</p><div class="list"><div><b>Only one roof present.</b> If the roof has already been recovered once, you will need to tear off both roofs and completely reroof.</div><div><b>Structurally sound.</b> No significant moisture or deterioration issues.</div><div><b>Energy mitigation.</b> Adding a solar reflective TPO or PVC surface to a dark roof is desired to help mitigate energy consumption.<sup class="dag">†</sup></div></div>` },
+        rail: () => `<p class="subhead">Signs of a Roof Recover Opportunity</p><p style="color:var(--red);font-weight:700">Is this roof ready for a recover?</p><div class="list lg"><div><b>Only one roof present.</b> If the roof has already been recovered once, you will need to tear off both roofs and completely reroof.</div><div><b>Structurally sound.</b> No significant moisture or deterioration issues.</div><div><b>Energy mitigation.</b> Adding a solar reflective TPO or PVC surface to a dark roof is desired to help mitigate energy consumption.<sup class="dag">†</sup></div></div>` },
       { id: 'fb', n: 'Fleece-Back TPO Recover', orig: 'img/orig/fb_tpo1.jpg',
         r: () => `<img src="img/fleece-photo.jpg" alt="Crew walking a new EverGuard Fleece-Back TPO roof" style="object-position:center 30%">`,
         rail: () => `<p class="subhead">EverGuard® TPO Fleece-Back</p><span class="tag" style="background:#1D295B;align-self:flex-start;margin-top:-8px">Available in 60, 80, 100, 115 and 135 versions</span>
@@ -551,8 +556,8 @@ const TOPICS = [
     srcs: ['fb', 'k'], docs: [7, 8],
     views: [
       { id: 'fb', n: 'Product Features and Benefits', orig: 'img/orig/tpo_ms_3.jpg',
-        r: () => `<img src="img/ms-peel.jpg" alt="Peeling MembraneShield film off white TPO" style="object-position:80% center">`,
-        rail: () => `<div><p class="subhead">Product Features and Benefits</p><p style="margin-top:14px;font-size:var(--l);font-weight:700;color:var(--red)">A monolayer protective sheet, factory-applied to keep the TPO clean during installation.</p><div class="list" style="margin-top:26px;font-size:var(--l)">${['<b>Clean through the build.</b> Great for tear-offs and recovers, where foot traffic can easily dirty a white roof before installation is complete.', '<b>Stays on until you’re done.</b> Left on while the roof goes down, then peeled off once installation is complete.', '<b>Made for visible roofs.</b> Ideal for highly visible roofs, where a clean finish matters most.', '<b>Faster than cleaning.</b> No water source to find, no cleanup labor and no runoff to manage.', '<b>Wide availability.</b> On EverGuard® TPO Smooth 60 and 80 mil, and EverGuard TPO Fleece-Back 60 mil.', '<b>Colors.</b> Ask about color options.', '<b>Seam film and applicator.</b> Both available.'].map(x => `<div>${x}</div>`).join('')}</div></div>`, railW: 680 },
+        r: () => `<img src="img/ms-peel.jpg" alt="Peeling MembraneShield film off white TPO" style="object-position:80% center"><div class="msfeat"><img src="img/ms-seam-film.jpg" alt="MembraneShield seam film roll"><p>Protect new TPO membrane seams, too!</p></div>`,
+        rail: () => `<div><p class="subhead">Product Features and Benefits</p><p style="margin-top:14px;font-size:var(--l);font-weight:700;color:var(--red)">A monolayer protective sheet, factory-applied to keep the TPO clean during installation.</p><div class="list lg" style="margin-top:26px">${['<b>Clean through the build.</b> Foot traffic on tear-offs and recovers can’t dirty the white roof.', '<b>Peel it when you’re done.</b> The film stays on while the roof goes down.', '<b>Made for visible roofs.</b> Where a clean finish matters most.', '<b>Faster than cleaning.</b> No water, cleanup labor or runoff.', '<b>Wide availability.</b> EverGuard® TPO Smooth 60 and 80 mil and Fleece-Back 60 mil. Ask about colors.'].map(x => `<div>${x}</div>`).join('')}</div></div>`, railW: 680 },
       { id: 'ov', n: 'Overview Video', vid: true, r: () => `<div class="vid"><video src="vid/ms-15s.mp4" poster="img/poster-ms-15s.jpg" controls autoplay playsinline></video><div class="cap"><b>Overview Video</b><span>0:21</span></div></div>` },
       { id: 'ds', n: 'Data Sheet', r: () => docScroll(['img/ms-sellsheet.jpg'], 'MembraneShield data sheet') },
       { id: 'rir', n: 'Installation Video', vid: true, r: () => `<div class="vid"><video src="vid/ms-roofing-it-right.mp4" poster="img/poster-ms-roofing-it-right.jpg" controls playsinline></video><div class="cap"><b>Roofing it Right: Installation of EverGuard® TPO Membrane Shield</b><span>Video</span></div></div>` }
