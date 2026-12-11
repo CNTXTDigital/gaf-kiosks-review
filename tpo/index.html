@@ -451,6 +451,7 @@ body.cmopen #cmPanel{display:flex}
 .ag .bn b{font-size:44px!important;line-height:1;font-weight:700;color:var(--red)}
 .ag .bn span{font-size:var(--m)!important;padding:8px 14px!important;letter-spacing:.04em}
 .ag .cans{background:#fff;box-shadow:0 1px 2px rgba(16,24,32,.06),0 6px 20px rgba(16,24,32,.08)}
+.ag .cans figure:not(:has(figcaption))::after{content:'';display:block;flex:none;height:calc(var(--s) * 1.42 + 3px)}
 </style>
 </head>
 <body>
@@ -544,13 +545,13 @@ const TOPICS = [
       { id: 'how', n: 'How-to-Install Video', vid: true, r: () => `<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/0FqR6CfYr68?rel=0&amp;modestbranding=1&amp;enablejsapi=1" onload="this.contentWindow.postMessage('{&quot;event&quot;:&quot;listening&quot;}', '*')" title="How to install EverGuard Primerless TPO Cover Tape" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><span class="badge src">Streaming from YouTube for review; the show build needs the video file</span></div>` },
       { id: 'pull', n: 'Pull Test Video', vid: true, r: () => `<div class="vid"><div class="vph"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 12.5v15l12-7.5z" fill="currentColor"/></svg><b>Pull test video</b><span>Video to come from GAF</span></div></div>` }
     ] },
-  { id: 'shield', cta: 'See how it works', nav: 'MembraneShield', label: 'EverGuard® TPO with MembraneShield Temporary Dirt-Blocking Film', bigLabel: true, card: 'img/ms-photo.jpg',
+  { id: 'shield', cta: 'See how it works', nav: 'MembraneShield', label: 'EverGuard® TPO with MembraneShield Temporary Dirt-Blocking Film', bigLabel: true, card: 'img/card-ms.jpg',
     head: 'Peel back the film and walk away from a&nbsp;spotless roof',
     detail: 'MembraneShield is monolayer protective sheet that is factory applied and designed to keep the TPO clean during installations.',
     srcs: ['fb', 'k'], docs: [7, 8],
     views: [
       { id: 'fb', n: 'Product Features and Benefits', orig: 'img/orig/tpo_ms_3.jpg',
-        r: () => `<img src="img/ms-photo.jpg" alt="Peeling MembraneShield film off white TPO">`,
+        r: () => `<img src="img/ms-peel.jpg" alt="Peeling MembraneShield film off white TPO" style="object-position:80% center">`,
         rail: () => `<div><p class="subhead">Product Features and Benefits</p><p style="margin-top:14px;font-size:var(--l);font-weight:700;color:var(--red)">A monolayer protective sheet, factory-applied to keep the TPO clean during installation.</p><div class="list" style="margin-top:26px;font-size:var(--l)">${['<b>Clean through the build.</b> Great for tear-offs and recovers, where foot traffic can easily dirty a white roof before installation is complete.', '<b>Stays on until you’re done.</b> Left on while the roof goes down, then peeled off once installation is complete.', '<b>Made for visible roofs.</b> Ideal for highly visible roofs, where a clean finish matters most.', '<b>Faster than cleaning.</b> No water source to find, no cleanup labor and no runoff to manage.', '<b>Wide availability.</b> On EverGuard® TPO Smooth 60 and 80 mil, and EverGuard TPO Fleece-Back 60 mil.', '<b>Colors.</b> Ask about color options.', '<b>Seam film and applicator.</b> Both available.'].map(x => `<div>${x}</div>`).join('')}</div></div>`, railW: 680 },
       { id: 'ov', n: 'Overview Video', vid: true, r: () => `<div class="vid"><video src="vid/ms-15s.mp4" poster="img/poster-ms-15s.jpg" controls autoplay playsinline></video><div class="cap"><b>Overview Video</b><span>0:21</span></div></div>` },
       { id: 'ds', n: 'Data Sheet', r: () => docScroll(['img/ms-sellsheet.jpg'], 'MembraneShield data sheet') },
