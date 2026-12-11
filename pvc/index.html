@@ -361,11 +361,11 @@ body.cmopen #review{left:calc((100% - 380px) / 2)}
 .tp td{text-align:center;border-bottom:2px solid var(--line);padding:20px 0;font-size:var(--m)}
 .tp td.m{font-weight:700}.tp td.ty{text-align:left;font-weight:700;font-size:var(--l)}
 .tp .ck{display:inline-flex;width:52px;height:52px;align-items:center;justify-content:center;background:var(--red);color:#fff;font-style:normal;font-size:32px;font-weight:700}
-.attv{position:absolute;inset:0;padding:56px 56px;display:flex;flex-direction:column;gap:18px;background:#fff}
-.attv .ai{font-size:var(--m);line-height:1.42;color:var(--gray)}
-.attv img{width:100%;max-height:440px;object-fit:contain;margin-top:auto}
+.attv{position:absolute;inset:0;padding:52px 56px 44px;display:flex;flex-direction:column;gap:18px;background:#fff}
+.attv .ai{font-size:var(--s);line-height:1.45;color:var(--gray);margin-top:auto}
+.attv img{width:100%;flex:1;min-height:0;max-height:560px;object-fit:contain;margin-top:24px}
 .attv .at{font-size:var(--h3);font-weight:700;line-height:1.2}
-.attv .as{font-size:var(--m);color:var(--gray)}
+.attv .as{font-size:var(--m);color:var(--gray);margin-top:6px}
 .attv .badge{position:absolute;right:20px;top:20px}
 .accd{position:absolute;inset:0;border:0;padding:40px;background:#fff;display:flex;align-items:center;justify-content:center}
 .accd img{max-width:100%;max-height:100%;object-fit:contain}
@@ -514,7 +514,7 @@ const TOPICS = [
       r: () => `<img src="img/about-photo.jpg" alt="Crew rolling out EverGuard PVC">`,
       rail: () => `<div><p class="subhead">Product Features and Benefits</p>${lead('High flexibility for difficult contours and curves.')}${para('Single-ply PVC (polyvinyl chloride) membranes with increased protection against chemicals*, excellent seam strength, and long-term weathering and UV resistance.')}${blist(['<b>Enhanced fire protection.</b> Specific EverGuard® PVC assemblies tested to Class A E108 extinguished even with the flame source still applied.', '<b>Potential cooling savings.</b>‡ A highly reflective, emissive white surface helps reduce cooling costs and urban heat island effect (white membranes only).', '<b>Easy to install.</b> Pre-fabricated accessories, 10′ (3.05 m) wide sheets and quick adhesive options.', '<b>Guarantees up to 30 years.</b> For qualified systems.†'])}${foot('*GAF warranties and guarantees do not provide coverage against chemical exposure or exposure to grease, animal fats, and jet fuel. †Additional requirements apply. ‡Energy cost savings are not guaranteed and vary by climate zone, utility rates and other factors.')}</div>` },
       { id: 'att', n: 'Attachment Methods', brochure: { label: 'Get the PVC brochure', title: 'EverGuard® PVC brochure', url: 'https://www.gaf.com/en-us/document-library/documents/brochures-&-literature/everguard-pvc-brochure-comeg416.pdf', qr: 'img/qr-pvc-brochure.png' },  k: '7', orig: 'img/orig/pvcAttachment.jpg',
-        r: () => picker('att', ATT, (a, i) => `<div class="attv"><p class="ai">PVC can be installed using a wide variety of installation methods to suit application needs, desired wind uplift and puncture resistance, or economical/quick installation.</p><img src="img/attach-${i + 1}.jpg" alt="${a[0]} assembly"><p class="at">${a[0]}</p><p class="as">${a[1]}</p></div>`) },
+        r: () => picker('att', ATT, (a, i) => `<div class="attv"><div><p class="at">${a[0]}</p><p class="as">${a[1] || '&nbsp;'}</p></div><img src="img/attach-${i + 1}.jpg" alt="${a[0]} assembly"><p class="ai">PVC can be installed using a wide variety of installation methods to suit application needs, desired wind uplift and puncture resistance, or economical/quick installation.</p></div>`) },
       { id: 'learn', n: 'Learn More', vid: true, brochure: { label: 'Get the PVC brochure', title: 'EverGuard® PVC brochure', url: 'https://www.gaf.com/en-us/document-library/documents/brochures-&-literature/everguard-pvc-brochure-comeg416.pdf', qr: 'img/qr-pvc-brochure.png' }, orig: 'img/about-photo.jpg', r: () => vph('EverGuard® PVC', 'Video link to come from GAF') }] },
   { id: 'install', cta: 'See the accessories', nav: 'Installation', label: 'EverGuard® PVC', card: 'img/accessories-roof-crop.jpg', cardP: 'Prefabricated accessories',
     head: 'Install it your way with time-saving prefab accessories', detail: '', docs: [3],
