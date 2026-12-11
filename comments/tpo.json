@@ -1,6 +1,6 @@
 {
   "kiosk": "tpo",
-  "updated": "2026-12-11T13:32:18.039Z",
+  "updated": "2026-12-11T14:18:36.257Z",
   "comments": [
     {
       "id": "mx3nl0suml4j",
@@ -92,19 +92,6 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-01T01:38:34.181Z"
-    },
-    {
-      "id": "mx41dovzdddl",
-      "screen": "attract",
-      "label": "Loop",
-      "x": 243,
-      "y": 398,
-      "text": "I think we can remove the question in the screen where we are showing the answer for all loops.",
-      "author": "Kate",
-      "t": "2026-12-01T01:46:50.303Z",
-      "resolved": false,
-      "reopen": false,
-      "updated": "2026-12-01T01:46:50.344Z"
     },
     {
       "id": "mx41ggh8dra8",
