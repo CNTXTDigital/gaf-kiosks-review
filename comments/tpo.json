@@ -1,6 +1,6 @@
 {
   "kiosk": "tpo",
-  "updated": "2026-12-09T19:20:05.100Z",
+  "updated": "2026-12-11T13:31:20.513Z",
   "comments": [
     {
       "id": "mx3nl0suml4j",
@@ -651,6 +651,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-09T19:20:04.706Z"
+    },
+    {
+      "id": "mxj0y74nahmr",
+      "screen": "qs15:more",
+      "label": "Quick Spray Elite15™ › More squares per canister",
+      "x": 1262,
+      "y": 899,
+      "text": "Update image with 15sq render, or at least show LV50.  the canister shown here is being discontinued",
+      "author": "Brad",
+      "t": "2026-12-11T13:31:20.087Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-11T13:31:20.349Z"
     }
   ]
 }
