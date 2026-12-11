@@ -535,7 +535,7 @@ const TOPICS = [
     views: [
       { id: 'tape', n: 'Primerless TPO Cover Tape', orig: 'img/orig/ts_tpo7.jpg',
         r: () => `<div class="steps">${[['Clean', 'Clean the surface first, so the tape bonds to clean membrane and metal.', ''], ['Peel and stick', 'Remove the release liner and center the tape over the edge metal. No primer, no flash-off wait.', '<img src="img/tape-roll.jpg" alt="Roll of EverGuard Primerless TPO Cover Tape">'], ['Roll', 'Roll it down firmly for full contact.', '<img src="img/tape-photo-hi.jpg" alt="Rolling Primerless TPO Cover Tape onto a seam" style="object-position:center 40%">']].map(([h, t, im], k) => `<div class="s fade" style="animation-delay:${k * .06}s"><div class="im">${im || '<div class="ph">Photo of this step<br>from the how-to-install video</div>'}</div><div class="tx"><p class="n">Step ${k + 1}</p><h4>${h}</h4><p>${t}</p></div></div>`).join('')}</div>` },   // Dec 1: step copy needs GAF review; step photos to come from the how-to video
-      { id: 'how', n: 'How-to-Install Video', vid: true, r: () => `<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/0FqR6CfYr68?rel=0&amp;modestbranding=1" title="How to install EverGuard Primerless TPO Cover Tape" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><span class="badge src">Streaming from YouTube for review; the show build needs the video file</span></div>` },
+      { id: 'how', n: 'How-to-Install Video', vid: true, r: () => `<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/0FqR6CfYr68?rel=0&amp;modestbranding=1&amp;enablejsapi=1" onload="this.contentWindow.postMessage('{&quot;event&quot;:&quot;listening&quot;}', '*')" title="How to install EverGuard Primerless TPO Cover Tape" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><span class="badge src">Streaming from YouTube for review; the show build needs the video file</span></div>` },
       { id: 'pull', n: 'Pull Test Video', vid: true, r: () => `<div class="vid"><div class="vph"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 12.5v15l12-7.5z" fill="currentColor"/></svg><b>Pull test video</b><span>Video to come from GAF</span></div></div>` }
     ] },
   { id: 'shield', cta: 'See how it works', nav: 'MembraneShield', label: 'EverGuard® TPO with MembraneShield Temporary Dirt-Blocking Film', bigLabel: true, card: 'img/ms-photo.jpg',
@@ -805,7 +805,9 @@ $('#origBtn').onclick = () => { const o = origFor(); if (o) { stopLoop(); lightb
 
 let it;
 // A playing video (not the loop, not a background loop) holds off the idle reset; the timer restarts when it ends.
-function vidPlaying() { return [...document.querySelectorAll('video')].some(v => !v.closest('#attract') && !v.loop && !v.paused && !v.ended); }
+let ytPlay = false;
+window.addEventListener('message', e => { if (!/youtube/.test(e.origin)) return; try { const d = JSON.parse(e.data); if (d.info && d.info.playerState !== undefined) { ytPlay = d.info.playerState === 1 || d.info.playerState === 3; if (d.info.playerState === 0) bump(); } } catch (x) {} });
+function vidPlaying() { return (ytPlay && !!document.querySelector('iframe[src*="youtube"]')) || [...document.querySelectorAll('video')].some(v => !v.closest('#attract') && !v.loop && !v.paused && !v.ended); }
 document.addEventListener('ended', e => { if (e.target.tagName === 'VIDEO') bump(); }, true);
 function bump() { clearTimeout(it); if (CFG.idle && cur !== 'attract' && !$('#admin').classList.contains('on') && !document.body.classList.contains('cmopen')) it = setTimeout(() => { if (vidPlaying()) return bump(); track('idle_reset'); S.view = {}; S.docs = []; go('attract'); }, CFG.idle * 1000); }
 function idleLabel() { $('#idleBtn').textContent = 'Idle reset: ' + (CFG.idle ? CFG.idle + ' s' : 'off'); $('#idleBtn').classList.toggle('on', !!CFG.idle); }
