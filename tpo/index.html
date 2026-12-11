@@ -804,7 +804,10 @@ document.querySelectorAll('#review [data-go]').forEach(b => b.onclick = () => go
 $('#origBtn').onclick = () => { const o = origFor(); if (o) { stopLoop(); lightbox(o); } };
 
 let it;
-function bump() { clearTimeout(it); if (CFG.idle && cur !== 'attract' && !$('#admin').classList.contains('on') && !document.body.classList.contains('cmopen')) it = setTimeout(() => { track('idle_reset'); S.view = {}; S.docs = []; go('attract'); }, CFG.idle * 1000); }
+// A playing video (not the loop, not a background loop) holds off the idle reset; the timer restarts when it ends.
+function vidPlaying() { return [...document.querySelectorAll('video')].some(v => !v.closest('#attract') && !v.loop && !v.paused && !v.ended); }
+document.addEventListener('ended', e => { if (e.target.tagName === 'VIDEO') bump(); }, true);
+function bump() { clearTimeout(it); if (CFG.idle && cur !== 'attract' && !$('#admin').classList.contains('on') && !document.body.classList.contains('cmopen')) it = setTimeout(() => { if (vidPlaying()) return bump(); track('idle_reset'); S.view = {}; S.docs = []; go('attract'); }, CFG.idle * 1000); }
 function idleLabel() { $('#idleBtn').textContent = 'Idle reset: ' + (CFG.idle ? CFG.idle + ' s' : 'off'); $('#idleBtn').classList.toggle('on', !!CFG.idle); }
 $('#idleBtn').onclick = () => { CFG.idle = CFG.idle ? 0 : 60; saveCfg(); idleLabel(); bump(); }; idleLabel();
 function fit() { const pw = document.body.classList.contains('cmopen') ? 380 : 0, s = Math.min((innerWidth - pw) / 1920, (innerHeight - 44) / 1080); $('#stage').style.transform = `translate(${-960 * s - pw / 2}px,${-540 * s - 18}px) scale(${s})`; }
