@@ -501,7 +501,7 @@ const sysBody = a => `<div class="sysv"><p class="ai">Sample solutions for data 
   <p class="fn">*Systems must be installed by GAF GoldElite™ and PlatinumElite™ Commercial Contractors to be eligible for GAF guarantees. Additional requirements apply. †Coverage of 100 mph or greater requires an approved GAF perimeter edge metal.</p></div>`;
 const TOPICS = [
   { id: 'kee', cta: 'Explore PVC KEE', nav: 'PVC KEE', label: 'EverGuard® PVC KEE', card: 'img/kee-photo.jpg',
-    head: 'Step up to lasting flexibility and durability with KEE', detail: '', docs: [1, 8],
+    head: 'Lasting flexibility and durability with KEE', detail: '', docs: [1, 8],
     views: [
       { id: 'why', n: 'What is PVC KEE?', brochure: { label: 'Get the PVC brochure', title: 'EverGuard® PVC brochure', url: 'https://www.gaf.com/en-us/document-library/documents/brochures-&-literature/everguard-pvc-brochure-comeg416.pdf', qr: 'img/qr-pvc-brochure.png' }, orig: 'img/orig/pvcWhyKee-2.jpg', railW: 680,
         r: () => `<img src="img/kee-photo.jpg" alt="Rolls of EverGuard PVC on a roof with a crane behind">`,
@@ -509,7 +509,7 @@ const TOPICS = [
       { id: 'film', n: 'Standard PVC vs PVC KEE Video', vid: true, brochure: { label: 'Get the PVC brochure', title: 'EverGuard® PVC brochure', url: 'https://www.gaf.com/en-us/document-library/documents/brochures-&-literature/everguard-pvc-brochure-comeg416.pdf', qr: 'img/qr-pvc-brochure.png' },  orig: 'img/poster-roofing-right.jpg', r: () => vid('vid/pvc-roofing-right.mp4', 'img/poster-roofing-right.jpg', 'Roofing It Right: Standard PVC vs PVC KEE', '2:41') }
     ] },
   { id: 'about', cta: 'See the benefits', nav: 'EverGuard PVC', label: 'EverGuard® PVC', card: 'img/about-photo.jpg',
-    head: 'Get proven strength, easy welding, and reliable protection', detail: '', docs: [0, 2],
+    head: 'Proven strength, easy welding, reliable protection', detail: '', docs: [0, 2],
     views: [{ id: 'b', n: 'Benefits & Features', brochure: { label: 'Get the PVC brochure', title: 'EverGuard® PVC brochure', url: 'https://www.gaf.com/en-us/document-library/documents/brochures-&-literature/everguard-pvc-brochure-comeg416.pdf', qr: 'img/qr-pvc-brochure.png' },  orig: 'img/orig/pvcAbout.jpg', railW: 720,
       r: () => `<img src="img/about-photo.jpg" alt="Crew rolling out EverGuard PVC">`,
       rail: () => `<div><p class="subhead">Product Features and Benefits</p>${lead('High flexibility for difficult contours and curves.')}${para('Single-ply PVC with added chemical resistance*, strong seams and long-term weathering and UV resistance.')}${blist(['<b>Enhanced fire protection.</b> Specific EverGuard® PVC assemblies tested to Class A E108 put out the fire with the flame still applied.', '<b>Potential cooling savings.</b>‡ A reflective white surface helps cut cooling costs and urban heat island effect.', '<b>Easy to install.</b> Prefab accessories, 10′ wide sheets and quick adhesive options.', '<b>Guarantees up to 30 years.</b> For qualified systems.†'])}${foot('*GAF warranties and guarantees do not provide coverage against chemical exposure or exposure to grease, animal fats, and jet fuel. †Additional requirements apply. ‡White membranes only. Energy cost savings are not guaranteed and vary by climate zone, utility rates and other factors.')}</div>` },
@@ -517,14 +517,14 @@ const TOPICS = [
         r: () => picker('att', ATT, (a, i) => `<div class="attv"><div><p class="at">${a[0]}</p><p class="as">${a[1] || '&nbsp;'}</p></div><img src="img/attach-${i + 1}.jpg" alt="${a[0]} assembly"><p class="ai">Choose the method that fits the job: wind uplift, puncture resistance or speed of install.</p></div>`) },
       { id: 'learn', n: 'Learn More', vid: true, brochure: { label: 'Get the PVC brochure', title: 'EverGuard® PVC brochure', url: 'https://www.gaf.com/en-us/document-library/documents/brochures-&-literature/everguard-pvc-brochure-comeg416.pdf', qr: 'img/qr-pvc-brochure.png' }, orig: 'img/about-photo.jpg', r: () => vph('EverGuard® PVC', 'Video link to come from GAF') }] },
   { id: 'install', cta: 'See the accessories', nav: 'Installation', label: 'EverGuard® PVC', card: 'img/accessories-roof-crop.jpg', cardP: 'Prefabricated accessories',
-    head: 'Install it your way with time-saving prefab accessories', detail: '', docs: [3],
+    head: 'Install faster with prefab accessories', detail: '', docs: [3],
     views: [
             { id: 'acc', n: 'Prefabricated Accessories', k: '13', orig: 'img/orig/pvcAccessories.jpg', railW: 600,
         r: () => `<button data-lb="img/orig/pvcAccessories-hi.jpg" class="accd" style="background:#fff;padding:0"><img src="img/accessories-roof-crop.jpg" alt="Roof diagram with numbered EverGuard PVC accessories" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;mix-blend-mode:normal">${ZOOM}</button>`,
         rail: () => `<div><p class="subhead">Prefabricated Accessories</p>${lead('Eliminate field fabrication.')}${para('Reduce installation time with 13 prefabricated EverGuard® PVC accessories: corners, pipe boots, curbs and more, ready to weld.')}${blist(['<b>Faster details.</b> Less cutting and welding on the roof.', '<b>Consistent results.</b> Factory-made details on every roof.'])}${foot('Tap the drawing to see the full accessory list.')}</div>` }
     ] },
   { id: 'testing', cta: 'See the test results', nav: 'Testing', label: 'EverGuard® PVC and PVC KEE', card: 'img/testing-card-aging.jpg', cardP: 'Performance & Weathering Testing',
-    head: 'Proven against harsh weather, chemicals, and real-world exposure', detail: '', docs: [4, 5],
+    head: 'Proven against weather, chemicals and time', detail: '', docs: [4, 5],
     views: [
       { id: 'w', n: 'Accelerated Weathering', orig: 'img/orig/accelerated_weathering.jpg', railW: 560,
         r: () => bars('Hours of exposure at 7× magnified failure', [['EverGuard® PVC', 34953, 1], ['Competitor A', 19283], ['Competitor B', 18924], ['Competitor C', 17799]], 36000, ' h', 'Results obtained from GAF internal testing and based on two samples per membrane.'),
@@ -541,13 +541,13 @@ const TOPICS = [
     ] },
   { id: 'datacenter', cta: 'See the guarantee', nav: 'Data Centers', label: 'Mission Critical Data Center Guarantee', card: 'img/datacenter-photo.jpg', isNew: true,
     left: '<img src="img/mission-critical-badge.png" alt="GAF Mission Critical NDL Guarantee" class="mcb">',
-    head: 'Protect mission-critical facilities with dedicated guarantee coverage', detail: '', docs: [6],
+    head: 'Guarantee coverage built for mission-critical facilities', detail: '', docs: [6],
     views: [{ id: 'g', n: 'Focused Guarantee', brochure: { label: 'Get the data center brochure', title: 'GAF data center brochure', url: 'https://www.gaf.com/en-us/document-library/documents/brochures-&-literature/data-center-brochure-comeg456.pdf', qr: 'img/qr-datacenter-brochure.png' },  orig: 'img/orig/pvcDataCenter.jpg', railW: 720,
       r: () => `<img src="img/datacenter-photo.jpg" alt="Aerial view of a data center roof">`,
       rail: () => `<div><p class="subhead">Data Center Focused Guarantees</p>${lead('Edge to Edge protection.')}${para('The <b style="color:var(--ink)">25-Year GAF Mission Critical Data Center Single-Ply Guarantee</b> covers leaks from defects, wear and workmanship, and includes specific hail, puncture and wind coverage.')}${blist(['<b>Scheduled inspections.</b> Built into the guarantee.', '<b>No dollar limit.</b> On covered repairs.', '<b>Mission-critical training.</b> Data center-focused training for durable, high-performance TPO, PVC and PVC KEE roofs.'])}</div>` },
       { id: 'sys', n: 'System Solutions', k: '4', brochure: { label: 'Get the data center brochure', title: 'GAF data center brochure', url: 'https://www.gaf.com/en-us/document-library/documents/brochures-&-literature/data-center-brochure-comeg456.pdf', qr: 'img/qr-datacenter-brochure.png' }, orig: 'img/orig/pvcDataCenter.jpg', r: () => picker('sys', SYS, a => sysBody(a)) }] },
   { id: 'savannah', cta: 'See the project', nav: 'Project Profile', label: 'Project Profile', card: 'img/gal/savannah1.jpg', cardP: 'Project profile: Savannah, Georgia',
-    head: 'Savannah Convention Center', cardHead: 'Built to handle complex roofs—proven in Savannah, Georgia', detail: '', docs: [7],
+    head: 'Savannah Convention Center', cardHead: 'Built for complex roofs. Proven in Savannah.', detail: '', docs: [7],
     views: [
       { id: 'p', n: 'Overview', orig: 'img/orig/savannah-overview.jpg', railW: 640, r: () => slides(PROJ.savannah), rail: () => projectRail(PROJ.savannah) },
       { id: 'g', n: 'Image Gallery', k: '10', orig: 'img/gal/savannah1.jpg', r: () => pgal(PROJ.savannah) },
