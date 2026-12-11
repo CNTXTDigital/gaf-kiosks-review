@@ -687,8 +687,8 @@ function closeLb() { $('#lb').classList.remove('zoom');  $('#lb-vid').pause(); $
 
 document.addEventListener('click', e => {
   bump();
+  if (cur === 'attract' && e.target.closest('#attract')) { go('home'); return; }   // any tap on the loop opens the main menu
   if (e.target.closest('video')) return;
-  if (cur === 'attract' && e.target.closest('#attract')) { const c = LOOP[li]; go(c.go); return; }
   const g = e.target.closest('[data-go]'); if (g) { go(g.dataset.go); return; }
   const v = e.target.closest('[data-view]'); if (v) { S.view[curTopic.id] = v.dataset.view; rerender(); return; }
   const lbi = e.target.closest('[data-lbi]'); if (lbi) { LBI = +lbi.dataset.lbi; lbShow(); return; }
