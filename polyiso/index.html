@@ -524,6 +524,10 @@ body.cmopen #review{left:calc((100% - 380px) / 2)}
 .otp3 .oc{border:2px solid var(--line);padding:26px 28px;gap:12px;justify-content:flex-start}
 .otp3 .oi{height:130px;align-items:flex-start}.otp3 .oi img{object-position:left top}
 .otp3 .ot{font-size:var(--l);line-height:1.2}
+.sgg{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:10px;align-items:start}
+.sgg .dc{grid-column:auto}
+.sgi{position:relative;border:0;padding:0;background:#fff;display:block;width:100%}
+.sgi img{display:block;width:100%;height:auto;mix-blend-mode:normal}
 </style>
 </head>
 <body>
@@ -638,9 +642,10 @@ const TOPICS = [
           ${stat('33%', 'fewer panels installed')}${stat('3', 'fewer adhesive applications')}${stat('½″', 'less overall thickness')}${stat('30%', 'less labor')}</div></div>` },
       { id: 'deliver', n: 'Delivery: Arrives Pre-Cut', orig: 'img/orig/optimized-tapered-products.jpg',
         r: () => `<div class="pnl fl"><p class="flh">No cutting on the roof.</p><p class="fls">The factory does the cutting your crew would otherwise do on the roof. Contact your rep for availability.</p><div class="otp3">${SAVE.filter(a => a[0] !== '4′ × 8′ Tapered Panels').map(a => `<div class="oc"><div class="oi"><img src="${a[1]}" alt="${a[0]}"></div><p class="ot">${a[0]}</p><p class="od">${a[2]}</p>${a[4] || ''}</div>`).join('')}</div></div>` },
-      { id: 'stage', n: 'Staging: Labeled by Area', orig: 'img/orig/taperedProducts1-1.jpg', railW: 600,
-        r: () => `<div class="pnl" style="display:grid;grid-template-rows:1fr 1fr;gap:28px"><button data-lb="img/s-label.jpg" class="pimg"><img src="img/s-label.jpg" alt="Tapered bundles labeled by roof area">${ZOOM}</button><button data-lb="img/s-diagram.jpg" class="pimg"><img src="img/s-diagram.jpg" alt="Tapered loading diagram">${ZOOM}</button></div>`,
-        rail: () => `<div><p class="subhead">Tapered Load and Label</p>${lead('Bundles land where they go.')}${para('Maximize efficiency when you sort, unload, stage and install polyiso bundles. Tapered panel bundles can ship flat and pre-labeled by roof area, so mixed bundles are labeled for ease of sorting.')}${blist(['<b>Roof area labeling.</b> Contact the Tapered Design Group for more information.', '<b>Loading diagrams.</b> Comprehensive diagrams to help increase efficiency in staging and offloading, available on request.'])}</div>` },
+      { id: 'stage', n: 'Staging: Labeled by Area', orig: 'img/orig/taperedProducts1-1.jpg',
+        r: () => `<div class="pnl fl"><p class="flh">Bundles land where they go.</p><p class="fls">Tapered bundles can ship presorted and pre-labeled by roof area, so crews sort, unload and stage without guesswork.</p>
+          <div class="sgg"><div class="dc"><p class="dk">1 · Every bundle labeled</p><button data-lb="img/s-label-tag.jpg" class="sgi"><img src="img/s-label-tag.jpg" alt="GAF Tapered Design mixed polyiso bundle label">${ZOOM}</button><p class="cd">Mixed bundles list each panel, its thickness and the board count.</p></div>
+          <div class="dc"><p class="dk">2 · Mapped to the roof</p><button data-lb="img/s-roof-areas.jpg" class="sgi"><img src="img/s-roof-areas.jpg" alt="Tapered roof plan divided into numbered roof areas">${ZOOM}</button><p class="cd">Numbered roof areas match the labels. Full loading diagrams are available on request from the Tapered Design Group.</p></div></div></div>` },
       { id: 'install', n: 'Install: Two Methods', vid: true, orig: 'img/poster-mechanicallyFastened.jpg',
         r: () => `<div class="pnl fl"><p class="flh">Two attachment methods.</p><p class="fls">The same optimized tapered system, installed two ways.</p><div class="vv">${[['vid/polyiso-mechanically-fastened.mp4', 'img/poster-mechanicallyFastened.jpg', 'Mechanically fastened'], ['vid/polyiso-adhered.mp4', 'img/poster-adhered.jpg', 'Adhered']].map(([v, p, t]) => `<button data-lb="${v}" class="vc"><span class="vp"><img src="${p}" alt=""><i>${PLAY}</i></span><b>${t}</b></button>`).join('')}</div></div>` }
     ] },
