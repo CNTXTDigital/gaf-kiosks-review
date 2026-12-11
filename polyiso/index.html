@@ -454,6 +454,12 @@ body.cmopen #review{left:calc((100% - 380px) / 2)}
 .btab td b{color:var(--ink);font-size:var(--l)}.btab td.n{color:var(--red);font-weight:700;white-space:nowrap}
 .btab tr.grp td{padding-top:20px;font-size:var(--s);font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.04em;border-bottom:2px solid var(--red)}
 .btab th:nth-child(1){width:24%}.btab th:nth-child(2){width:22%}.btab th:nth-child(3){width:9%}.btab th:nth-child(4){width:11%}
+
+.rail:has(.hdm){background:#fff}
+.hdm{display:flex;flex-direction:column;height:100%}
+.hdm .hh{font-size:var(--h2);line-height:1.12;font-weight:700;color:var(--red)}
+.hdm .hl{margin-top:30px;border-top:1px solid var(--line)}.hdm .hl p{font-size:var(--l);line-height:1.35;padding:16px 0;border-bottom:1px solid var(--line)}
+.hdm .pimg.asm{flex:1;min-height:0;height:auto;margin-top:22px}
 </style>
 </head>
 <body>
@@ -576,9 +582,9 @@ const TOPICS = [
       { id: 'line', n: 'The Lineup', orig: 'img/orig/hdcb_overview.jpg',
         r: () => pnl('High-density polyiso cover board solutions to fit your specifications in terms of price, performance and labor savings.', `<table class="btab"><thead><tr><th>Board</th><th>Compressive strength</th><th>Facers</th><th>Weight</th><th>Best for</th></tr></thead>
           <tbody><tr class="grp"><td colspan="5">EnergyGuard™</td></tr>${BOARDS.filter(b => !b[5]).map(brow).join('')}<tr class="grp"><td colspan="5">EnergyGuard™ NH: TCPP-free, non-halogenated formulation</td></tr>${BOARDS.filter(b => b[5]).map(brow).join('')}</tbody></table>`) },
-      { id: 'hdma', n: 'Spotlight: HD-MA', orig: 'img/orig/hdma_board-new.jpg', railW: 760,
-        r: () => `<img src="img/hdma-hero.jpg" alt="Worker on a rope installing EnergyGuard HD-MA cover board">`,
-        rail: () => `<div><p class="subhead">EnergyGuard™ HD-MA</p>${lead('Lighter than gypsum.')}${para('A polyiso cover board for mechanically attached roofs: easier to carry, cut and place.')}<div class="pstats two" style="margin-top:26px">${stat('½″', 'thick')}${stat('R-2.5', 'per board')}${stat('80–109', 'psi')}${stat('GRF', 'facers')}</div><button data-lb="img/hdma-assembly-xd.jpg" class="pimg asm"><img src="img/hdma-assembly.png" alt="HD-MA roof assembly">${ZOOM}</button></div>` }
+      { id: 'hdma', n: 'Spotlight: HD-MA', brochure: { label: 'Learn more about cover boards', title: 'GAF commercial cover boards', url: 'https://www.gaf.com/en-us/roofing-products/commercial-roofing-products/cover-boards', qr: 'img/qr-cover-boards.jpg' }, orig: 'img/orig/hdma_board-new.jpg', railW: 820,
+        r: () => `<img src="img/hdma-worker.jpg" alt="Worker on a rope installing EnergyGuard HD-MA cover board" style="object-position:30% 45%">`,
+        rail: () => `<div class="hdm"><p class="hh">EnergyGuard™ HD-MA Polyiso Cover Board for Mechanically Attached Systems Only</p><div class="hl">${['½″ high-density polyiso cover board with GRF facer, offering a more economical choice in cover boards', 'High compressive strength: 80 psi (551 kPa) min to 109 psi (751 kPa) max', 'R-value 2.5', 'Lighter weight, easier to cut and move than gypsum cover boards'].map(x => `<p>${x}</p>`).join('')}</div><button data-lb="img/hdma-assembly-xd.jpg" class="pimg asm"><img src="img/hdma-assembly.png" alt="HD-MA roof assembly">${ZOOM}</button></div>` }
     ] },
   { id: 'stanley', cta: 'See the project', nav: 'Project Profile', label: 'Project Profile', card: 'img/gal/stanley1.jpg', cardP: 'Project Profile: Muscatine, Iowa',
     head: 'Stanley Center for Peace and Security', cardHead: 'See how EnergyGuard® powered a Living Building roof in Iowa', detail: '', docs: [11],
