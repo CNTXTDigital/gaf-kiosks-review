@@ -349,6 +349,15 @@ body.cmopen #review{left:calc((100% - 380px) / 2)}
 .lcol .label,.lcol.bigl .label{font-size:28px!important;line-height:1.25;letter-spacing:0;margin:0 0 18px!important;font-weight:700;color:var(--red)}
 .lcol .label+h1{margin-top:0}
 .lcol h1.state+.detail{margin-top:24px!important}
+.lcol .ssub{display:flex;flex-direction:column;margin:-4px 0 4px 8px;border-left:2px solid var(--line)}
+.lcol .ssub button{display:flex;align-items:center;gap:14px;border:0;background:none;text-align:left;padding:12px 20px 12px 24px;font-size:var(--l);color:var(--gray);min-height:0;box-shadow:none;position:relative}
+.lcol .ssub button.on{color:var(--ink);font-weight:700}.lcol .ssub button.on::before{content:'';position:absolute;left:-2px;top:8px;bottom:8px;width:4px;background:var(--red)}
+.lcol .ssub button .k{margin-left:auto;font-size:var(--s);font-weight:700;opacity:.8}.lcol .ssub .play{width:34px;height:34px;margin-left:auto;color:var(--red)}
+.rm .phero.solo{bottom:0}.rm .phero.solo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pgal{position:absolute;inset:0;overflow:hidden;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:8px;padding:8px;background:var(--bg)}
+.pgal button{border:0;padding:0;background:#000;overflow:hidden;position:relative}.pgal img{width:100%;height:100%;object-fit:cover;display:block}
+.pasm{position:absolute;inset:66px 48px 48px;background:#fff;padding:28px;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 40px rgba(16,24,32,.1)}.pasm img{max-width:100%;max-height:100%;object-fit:contain}
+.pvid{position:absolute;inset:0;background:#000;display:flex;align-items:center}.pvid video{width:100%;max-height:100%}
 .lnup{position:absolute;inset:0;padding:66px 40px 28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;background:var(--bg)}
 .lnup .lc{display:flex;flex-direction:column;gap:14px;min-height:0}
 .lnup h5{margin:0;color:#fff;font-size:16px;font-weight:700;line-height:1.2;padding:7px 12px}
@@ -454,6 +463,9 @@ const GUIDES_EN = [['Silicone Over Asphaltic', 'en-silicone-over-asphaltic'], ['
 const GUIDES_ES = [['Silicona sobre metal', 'es-silicona-sobre-metal'], ['Silicona sobre asfalto', 'es-silicona-sobre-asfalto'], ['Silicona sobre EPDM', 'es-silicona-sobre-epdm'], ['Silicona sobre TPO', 'es-silicona-sobre-tpo'], ['Silicona sobre concreto', 'es-silicona-sobre-concreto'], ['Sistema de acrílico HydroStop® de primera calidad sobre metal', 'es-acrilico-hydrostop-sobre-metal'], ['Sistema HydroStop® reforzado con tela sobre asfalto', 'es-hydrostop-reforzado-sobre-asfalto']];
 const ASM = [['GAF High Solids Silicone Over Metal', 'high-solids-silicone-over-metal', ['GAF High Solids Silicone Roof Coating', 'Metal Roof Panel']], ['GAF High Solids Silicone Over PVC', 'high-solids-silicone-over-pvc', ['GAF High Solids Silicone Roof Coating', 'GAF Multi-Purpose Primer', 'Existing PVC Membrane', 'Existing Acoustical Metal Roof Decking']], ['GAF High Solids Silicone Over Concrete', 'high-solids-silicone-over-concrete', ['GAF High Solids Silicone Roof Coating', 'GAF Multi-Purpose Primer', 'Structural Concrete']], ['GAF High Solids Silicone Directly Over EPDM', 'high-solids-silicone-over-epdm', ['GAF High Solids Silicone Roof Coating', 'EPDM']], ['GAF Premium HydroStop® Roof System', 'premium-hydrostop-roof-system', ['GAF Premium HydroStop® Top Coat', 'GAF Premium HydroStop® Top Coat', 'GAF Premium Acrylic HydroStop® Base Coat', 'GAF Premium Fabric', 'GAF Premium Acrylic HydroStop® Base Coat', 'Existing Built-Up Roof']], ['GAF HydroStop® Hybrid Silicone System', 'hydrostop-hybrid-silicone-system', ['GAF High Solids Silicone Roof Coating', 'GAF Premium Acrylic HydroStop® Base Coat', 'GAF PremiumCoat® Fabric', 'GAF Premium Acrylic HydroStop® Base Coat', 'EverGuard® TPO 60 mil Smooth Membrane', 'Metal Deck']], ['GAF Acrylic Over Concrete', 'acrylic-over-concrete', ['GAF Acrylic Topcoat', 'GAF Epoxy Primer', 'Structural Concrete']]];
 const S_PICK = {};
+const S_PS = {};   // nested sub-view per project profile: ov | gal | asm | vid
+const pgal = p => `<div class="pgal">${Array.from({ length: p.n }, (_, k) => `img/gal/${p.g}${k + 1}.jpg`).map((f, k) => `<button data-lb="${f}" data-set="${p.g}|${p.n}" aria-label="${p.name} photo ${k + 1}"><img src="${f}" alt=""></button>`).join('')}</div>`;
+const passembly = p => `<div class="pasm"><img src="${p.assembly}" alt="${p.name} roof assembly"></div>`;
 /* picker on the left of the media, document or drawing on the right */
 const picker = (key, list, body) => { const i = S_PICK[key] || 0; return `<div style="position:absolute;inset:0;display:grid;grid-template-columns:460px 1fr;background:#fff"><div class="pick">${list.map(([t], k) => `<button data-pick="${key}=${k}" class="${k === i ? 'cur' : ''}"><i></i><span>${t}</span></button>`).join('')}</div><div style="position:relative;background:var(--bg);overflow:hidden">${body(list[i], i)}</div></div>`; };
 const projectMedia = p => `<button class="phero" data-lb="img/gal/${p.g}1.jpg" data-set="${p.g}|${p.n}" aria-label="${p.name} photos"><img src="${p.hero}" alt="${p.name}"></button><div class="thumbs">${Array.from({ length: p.n }, (_, k) => `img/gal/${p.g}${k + 1}.jpg`).slice(0, p.video ? 2 : 3).map((f, k, arr) => `<button data-lb="${f}" data-set="${p.g}|${p.n}" aria-label="${p.name} photo ${k + 1}"><img src="${f}" alt="">${k === arr.length - 1 && p.n > arr.length ? `<span class="plus">+${p.n - arr.length}</span>` : ''}</button>`).join('')}<button data-lb="${p.assembly}" class="more">Roof assembly</button>${p.video ? `<button data-lb="${p.video[0]}" class="more play">Video</button>` : ''}</div>`;
@@ -487,7 +499,10 @@ const TOPICS = [
       r: () => `<div class="full"><img src="img/feat-mastic.jpg" alt="Roofer carrying a pail of GAF Silicone Mastic across a roof" style="object-position:center 35%"></div>` }] },
   { id: 'projects', cta: 'See project profiles', nav: 'Project Profiles', label: 'Liquid Applied Roof Systems', card: 'img/kia-center-hero.jpg', cardP: 'KIA Center, Paradise Point, Circus Circus, Orland Park',
     head: 'Coatings Project Profiles', detail: '', docs: [3, 4, 5, 6],
-    views: Object.entries(PROJ).map(([id, p]) => ({ id, n: p.name, k: p.video ? 'Video' : '', orig: p.hero, railW: 640, r: () => projectMedia(p), rail: () => projectRail(p) })) },
+    views: Object.entries(PROJ).map(([id, p]) => ({ id, n: p.name, orig: p.hero, railW: 640,
+      subs: [['ov', 'Overview'], ['gal', 'Image Gallery', String(p.n)], ['asm', 'Roof Assembly']].concat(p.video ? [['vid', 'Project Video', '', 1]] : []),
+      r: () => ({ gal: () => pgal(p), asm: () => passembly(p), vid: () => `<div class="pvid"><video src="${p.video[0]}" poster="${p.video[1]}" controls autoplay playsinline></video></div>` }[S_PS[id] || 'ov'] || (() => `<div class="phero solo"><img src="${p.hero}" alt="${p.name}"></div>`))(),
+      get rail() { return (S_PS[id] || 'ov') === 'ov' ? () => projectRail(p) : null; } })) },
   { id: 'restore', cta: 'See restoration guides', nav: 'Restoration', label: 'Liquid Applied Roof Systems', card: 'img/asm-premium-hydrostop-roof-system.jpg', cardP: 'Guides in English and Spanish, and common assemblies',
     head: '5-Step Roof Restoration Guides', detail: '', docs: [7, 8, 9],
     views: [
@@ -531,7 +546,7 @@ function rTopic(t) {
   const v = t.views.find(x => x.id === S.view[t.id]) || t.views[0];
   return header(t.id) + `<div class="topic"><div class="lcol fade">
     <p class="label">${t.label.replace(/(\w+-\w+)/g, '<span style="white-space:nowrap">$1</span>')}</p><h1 class="state" style="margin-top:0">${t.head}</h1>${t.detail ? `<p class="detail" style="margin-top:10px">${t.detail}</p>` : ''}
-    ${t.views.length > 1 ? `<div class="sub">${t.views.map(x => `<button data-view="${x.id}" class="${x === v ? 'cur' : ''}"><i></i><span>${x.n}</span>${x.vid ? PLAY : `${x.k ? `<span class="k">${x.k}</span>` : ''}<svg class="chev" viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3"/></svg>`}</button>`).join('')}</div>` : ''}
+    ${t.views.length > 1 ? `<div class="sub">${t.views.map(x => `<button data-view="${x.id}" class="${x === v ? 'cur' : ''}"><i></i><span>${x.n}</span>${x.vid ? PLAY : `${x.k ? `<span class="k">${x.k}</span>` : ''}<svg class="chev" viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3"/></svg>`}</button>${x === v && x.subs ? `<div class="ssub">${x.subs.map(([sid, sn, sk, sv]) => `<button data-psub="${x.id}=${sid}" class="${(S_PS[x.id] || 'ov') === sid ? 'on' : ''}"><span>${sn}</span>${sv ? PLAY : sk ? `<span class="k">${sk}</span>` : ''}</button>`).join('')}</div>` : ''}`).join('')}</div>` : ''}
     ${t.noTake ? '' : `<div class="ctas">${v.brochure ? `<button class="tk qc" data-act="brochure" data-t="${t.id}">${v.brochure.qr ? `<img src="${v.brochure.qr}" alt="QR code for the ${v.brochure.title}">` : `<i class="qph">QR</i>`}<span>${v.brochure.label}<small>${v.brochure.qr ? 'Tap to scan with your phone' : 'Tap for details'}</small></span></button>` : ''}</div>`}</div>
     <div class="rcol fade" style="animation-delay:.08s${v.bleed ? ';overflow:visible;background:#fff' : ''}">${v.rail ? `<div class="railwrap"${v.railW ? ` style="grid-template-columns:1fr ${v.railW}px"` : ''}><div class="rm">${v.r()}</div><aside class="rail">${v.rail()}</aside></div>` : v.r()}</div></div>`;
 }
@@ -716,6 +731,7 @@ document.addEventListener('click', e => {
   if (cur === 'attract' && e.target.closest('#attract')) { go('home'); return; }   // any tap on the loop opens the main menu
   if (e.target.closest('video')) return;
   const g = e.target.closest('[data-go]'); if (g) { go(g.dataset.go); return; }
+  const ps = e.target.closest('[data-psub]'); if (ps) { const [vv, sid] = ps.dataset.psub.split('='); S_PS[vv] = sid; rerender(); return; }
   const v = e.target.closest('[data-view]'); if (v) { S.view[curTopic.id] = v.dataset.view; rerender(); return; }
   const lbi = e.target.closest('[data-lbi]'); if (lbi) { LBI = +lbi.dataset.lbi; lbShow(); return; }
   const l = e.target.closest('[data-lb]'); if (l) { lightbox(l.dataset.lb, lbSet(l)); return; }
