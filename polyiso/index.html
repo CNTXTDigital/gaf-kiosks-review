@@ -495,6 +495,23 @@ body.cmopen #review{left:calc((100% - 380px) / 2)}
 .fst.win .ft{color:var(--red)}.fst.win .fstk{border-color:var(--red);border-width:3px}
 .fl .flb{align-self:flex-start;border:0;background:none;padding:0;height:64px}
 .fl .flb .zoom{position:static;transform:none}
+
+.cgrid3{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:24px;margin-top:10px}
+.cc{border:2px solid var(--line);padding:24px 26px;display:flex;flex-direction:column;gap:8px}
+.cc img{height:110px;width:auto;max-width:100%;object-fit:contain;object-position:left center;margin-bottom:10px}
+.cc .ct2{font-size:var(--l);font-weight:700;line-height:1.2}.cc .cd,.d48 .cd{font-size:var(--m);color:var(--gray);line-height:1.4}
+.dz{flex:1;min-height:0;display:grid;grid-template-columns:1.6fr 1fr;gap:48px}.dz>div{display:flex;flex-direction:column;min-height:0}
+.dk{font-size:var(--m);font-weight:700;color:var(--ink);margin-bottom:12px;text-transform:uppercase;letter-spacing:.03em}
+.dz .flc{gap:28px}.d48{flex:1;display:flex;flex-direction:column;gap:16px;justify-content:flex-end}.d48 img{width:100%;max-height:330px;object-fit:contain;object-position:left bottom}
+.otp3{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:36px;min-height:0;margin-top:14px}
+.otp3 .oc{display:flex;flex-direction:column;gap:10px}.otp3 .oi{height:210px;display:flex;align-items:center}.otp3 .oi img{max-width:100%;max-height:100%;object-fit:contain}
+.otp3 .ot{font-size:var(--h3);font-weight:700}.otp3 .od{font-size:var(--m);line-height:1.4;color:var(--gray)}
+.otp3 .stab{border-collapse:collapse;font-size:var(--s);margin-top:8px}.otp3 .stab caption{text-align:left;font-weight:700;padding-bottom:6px}.otp3 .stab th,.otp3 .stab td{border-bottom:1px solid var(--line);padding:6px 14px 6px 0;text-align:left}.otp3 .stab th{border-bottom:2px solid var(--ink)}
+.vv{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+.vc{border:0;padding:0;background:none;display:flex;flex-direction:column;gap:14px;text-align:left}.vc .vp{position:relative;display:block;aspect-ratio:16/9;background:#000;overflow:hidden}
+.vc .vp img{width:100%;height:100%;object-fit:cover;display:block}.vc .vp{border:2px solid var(--line);background:#fff!important}.vc .vp i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--red)}.vc .vp i svg{width:110px;height:110px}
+.vc b{font-size:var(--h3)}
+.specd{position:absolute;inset:0;border:0;padding:40px 40px 0;background:var(--bg);overflow:hidden}.specd img{width:100%;height:auto;display:block;box-shadow:0 6px 24px rgba(16,24,32,.15);mix-blend-mode:normal}
 </style>
 </head>
 <body>
@@ -512,7 +529,7 @@ body.cmopen #review{left:calc((100% - 380px) / 2)}
 </div>
 <aside id="cmPanel" aria-label="Review comments"></aside>
 <div id="review"><span>Preview</span><button data-go="attract">Loop</button><button data-go="home">Menu</button>
-<button data-go="nh">NH</button><button data-go="goals">Goals</button><button data-go="tapered">Tapered</button><button data-go="save">Save time</button><button data-go="boards">Boards</button><button data-go="stanley">Profile</button><button data-go="map">Map</button><button data-go="docs">Docs</button>
+<button data-go="nh">NH</button><button data-go="tapered">Tapered</button><button data-go="save">Save time</button><button data-go="boards">Boards</button><button data-go="stanley">Profile</button><button data-go="map">Map</button><button data-go="docs">Docs</button>
 <button id="origBtn">2026 original</button><button id="cmBtn">Comments</button><button id="adminBtn">Admin</button><button id="idleBtn">Idle reset: off</button></div>
 <script>
 const $ = s => document.querySelector(s);
@@ -572,23 +589,21 @@ const prow = (a, b) => `<div class="prow"><b>${a}</b><span>${b}</span></div>`;
 const stat = (a, b) => `<div class="pstat"><b>${a}</b><span>${b}</span></div>`;
 const TOPICS = [
   { id: 'nh', cta: 'Explore NH Polyiso', nav: 'NH Polyiso', label: 'EnergyGuard® NH Polyiso', card: 'img/nh-hero.jpg', cardP: 'EnergyGuard® NH Polyiso',
-    head: 'Get TCPP-free, Red List Free insulation at standard pricing', detail: '', docs: [0, 1],
+    head: 'Get TCPP-free, Red List Free insulation at standard pricing', detail: '', docs: [0, 1, 2, 3],
     views: [
-      { id: 'what', n: 'What It Is', orig: 'img/orig/rValue1-new-new.jpg', railW: 720,
+      { id: 'what', n: 'What Changed: No TCPP', orig: 'img/orig/rValue1-new-new.jpg', railW: 720,
         r: () => `<img src="img/nh-hero.jpg" alt="Aerial view of a worker placing EnergyGuard NH Polyiso boards">`,
-        rail: () => `<div><p class="subhead">EnergyGuard™ NH Polyiso</p>${lead('Same performance. No TCPP.')}${para('EnergyGuard™ NH Polyiso is made with a TCPP-free / Red List Free flame retardant. It maintains the same codes and approvals, R-value and performance as standard EnergyGuard™.')}${blist(['<b>Non-halogenated.</b> Made without TCPP, the halogenated flame retardant in standard polyiso.', '<b>Red List Free.</b> Declared through the International Living Future Institute.', '<b>Same performance.</b> Same codes, approvals, R-value and performance as standard EnergyGuard™.', '<b>Standard pricing.</b> No upcharge for NH.'])}</div>` },
-      { id: 'line', n: 'Product Line', k: '8', orig: 'img/orig/rValue2-new.jpg',
-        r: () => pnl('', `<div class="pcols"><div><p class="kicker">Insulation</p>${[['NH', 'Flat, GRF facers'], ['NH Ultra', 'Flat, CGF facers'], ['NH Tapered', 'Sloped, GRF facers'], ['NH Ultra Tapered', 'Sloped, CGF facers'], ['NH Barrier', 'Flat, CGF facers, for combustible decks']].map(([a, b]) => prow('EnergyGuard™ ' + a, b)).join('')}</div>
-          <div><p class="kicker">Cover boards</p>${[['NH HD', '80 psi or more'], ['NH HD Plus', '110 psi or more'], ['NH HD Barrier', '80 psi or more, for combustible decks']].map(([a, b]) => prow('EnergyGuard™ ' + a, b)).join('')}<p class="fn">Low-temperature R-value does not apply to cover boards.</p></div></div>`) }
-    ] },
-  { id: 'goals', cta: 'See the certifications', nav: 'Sustainability', label: 'Sustainability & Certifications', card: 'img/loop-goals.jpg', cardP: 'Sustainability & Certifications',
-    head: 'Hit your sustainability targets with verified labels and EPDs', detail: '', docs: [1, 2, 3],
-    views: [
-      { id: 'certs', n: 'Certifications', orig: 'img/orig/taperedDesignGroup5-new.jpg', railW: 720,
-        r: () => `<img src="img/loop-goals.jpg" alt="EnergyGuard polyiso boards on a metal deck">`,
-        rail: () => `<div><p class="subhead">Sustainability</p>${lead('Documented, not just claimed.')}${para('NH Polyiso supports sustainability goals with Declare labels, product-specific EPDs and optimized LCAs.')}${blist(['<b>Green Circle Certified.</b> For recycled content in EnergyGuard™ Tapered, Tapered NH and coordinating flat products. GAF is the only polyiso maker to hold it.', '<b>TCPP-free and Red List Free.</b> EnergyGuard™ NH Tapered and NH Ultra Tapered.', '<b>Green building ratings.</b> Supports LEED and the Living Building Challenge.'])}<div class="logos">${[['declare', 'Declare'], ['greencircle-recycled', 'GreenCircle Certified: recycled content'], ['greencircle-lca', 'GreenCircle Certified: LCA optimized'], ['nsf-epd', 'NSF Certified Environmental Product Declaration'], ['greenguard', 'UL GREENGUARD Gold'], ['tcpp-free', 'TCPP free']].map(([f, a]) => `<img src="img/logo-${f}.png" alt="${a}">`).join('')}</div></div>` },
-      { id: 'spec', n: 'GAF Spec Advisor', orig: 'img/spec-advisor.jpg',
-        r: () => docScroll(['img/spec-advisor.jpg'], 'GAF Spec Advisor for green building rating systems') }
+        rail: () => `<div><p class="subhead">EnergyGuard™ NH Polyiso</p>${lead('Same performance. No TCPP.')}${para('EnergyGuard™ NH Polyiso is made with a TCPP-free / Red List Free flame retardant. It maintains the same codes and approvals, R-value and performance as standard EnergyGuard™.')}${blist(['<b>Non-halogenated.</b> Made without TCPP, the halogenated flame retardant in standard polyiso.', '<b>Same performance.</b> Same codes, approvals, R-value and performance as standard EnergyGuard™.', '<b>Standard pricing.</b> No upcharge for NH.'])}</div>` },
+      { id: 'proof', n: 'Proof: Verified, Not Claimed', orig: 'img/orig/taperedDesignGroup5-new.jpg',
+        r: () => `<div class="pnl fl"><p class="flh">Verified, not claimed.</p><p class="fls">NH Polyiso supports sustainability goals with Declare labels, product-specific EPDs and optimized LCAs, each checked by a third party.</p>
+          <div class="cgrid3">${[['declare', 'Declare', 'Ingredient disclosure. Red List Free.'], ['nsf-epd', 'Product-specific EPD', 'Environmental Product Declaration, certified by NSF.'], ['greencircle-lca', 'GreenCircle: LCA Optimized', 'Verified life cycle assessment.'], ['greencircle-recycled', 'GreenCircle: Recycled Content', 'Third-party verified recycled content.'], ['greenguard', 'UL GREENGUARD Gold', 'Certified low chemical emissions.'], ['tcpp-free', 'TCPP free', 'Non-halogenated flame retardant.']].map(([f, t, d]) => `<div class="cc"><img src="img/logo-${f}.png" alt="${t}"><p class="ct2">${t}</p><p class="cd">${d}</p></div>`).join('')}</div></div>` },
+      { id: 'spec', n: 'Specify It: Credits It Earns', orig: 'img/spec-advisor.jpg', railW: 520,
+        r: () => `<button data-lb="img/spec-advisor.jpg" class="specd"><img src="img/spec-advisor.jpg" alt="GAF Spec Advisor for green building rating systems">${ZOOM}</button>`,
+        rail: () => `<div><p class="subhead">GAF Spec Advisor</p>${lead('See which credits it earns.')}${para('The GAF Spec Advisor maps each EnergyGuard™ product to the credits it supports in LEED v4.1, the Living Building Challenge v4 and WELL v2.')}${blist(['<b>LEED.</b> Materials and Resources, including EPD and material ingredient credits.', '<b>Living Building Challenge.</b> Red List and responsible sourcing.', '<b>WELL.</b> Materials transparency and VOC restrictions.'])}</div>` },
+      { id: 'order', n: 'Order It: The NH Lineup', orig: 'img/orig/rValue2-new.jpg',
+        r: () => pnl('The full NH line: TCPP-free, at standard pricing.', `<table class="btab"><thead><tr><th>Product</th><th>Type</th><th>Facers</th><th>Use</th></tr></thead><tbody>
+          <tr class="grp"><td colspan="4">Insulation</td></tr>${[['NH', 'Flat', 'GRF', ''], ['NH Ultra', 'Flat', 'CGF', ''], ['NH Tapered', 'Sloped', 'GRF', 'Tapered designs'], ['NH Ultra Tapered', 'Sloped', 'CGF', 'Tapered designs'], ['NH Barrier', 'Flat', 'CGF', 'Combustible decks']].map(([a, b, c, d]) => `<tr><td><b>EnergyGuard™ ${a}</b></td><td>${b}</td><td>${c}</td><td>${d || '—'}</td></tr>`).join('')}
+          <tr class="grp"><td colspan="4">Cover boards*</td></tr>${[['NH HD', '80 psi or more', 'CGF', ''], ['NH HD Plus', '110 psi or more', 'CGF', ''], ['NH HD Barrier', '80 psi or more', 'CGF', 'Combustible decks']].map(([a, b, c, d]) => `<tr><td><b>EnergyGuard™ ${a}</b></td><td class="n">${b}</td><td>${c}</td><td>${d || '—'}</td></tr>`).join('')}</tbody></table><p class="fn">*Low-temperature R-value does not pertain to EnergyGuard™ NH cover boards.</p>`) }
     ] },
   { id: 'tapered', cta: 'Meet the team', nav: 'Tapered Design', label: 'Tapered Design Services', card: 'img/tapered-hero.jpg', cardP: 'Tapered Design Services',
     head: 'Rely on our experts for tapered layouts, take-offs, and training', detail: '', docs: [4, 6],
@@ -600,22 +615,21 @@ const TOPICS = [
         r: () => `<button data-lb="img/orig/taperedDesignGroup1-new-new.jpg" class="accd"><img src="img/tdg-team.jpg" alt="Tapered Design Group team by region">${ZOOM}</button><span class="badge src" style="position:absolute;right:20px;top:20px">Names and contacts from the 2026 screen: confirm current</span>` },
       { id: 'video', n: 'Tapered Design Basics Video', vid: true, orig: 'img/poster-taperedPolyisoDesignBasics.jpg', r: () => vid('vid/polyiso-design-basics.mp4', 'img/poster-taperedPolyisoDesignBasics.jpg', 'Tapered polyiso design basics', '') }
     ] },
-  { id: 'save', cta: 'See what saves time', nav: 'Save Time', label: 'Pre-Cut Tapered Panels', card: 'img/save-hero.jpg', cardP: 'Pre-Cut Tapered Panels',
-    head: 'Cut labor and install faster with pre-cut, labeled panels', detail: '', docs: [5, 7, 8],
+  { id: 'save', cta: 'See where time is saved', nav: 'Save Time', label: 'Optimized Tapered Products', card: 'img/save-hero.jpg', cardP: 'Optimized Tapered Products',
+    head: 'Save time at every stage of a tapered job', detail: '', docs: [5, 7, 8],
     views: [
-      { id: 'products', n: 'Optimized Tapered Products', orig: 'img/orig/optimized-tapered-products.jpg',
-        r: () => `<div class="pnl otp">${SAVE.map(a => `<div class="oc"><p class="ot">${a[0]}</p>${a[3] ? '<p class="orep">Contact your rep for availability</p>' : ''}<p class="od">${a[2]}</p><div class="oi"><img src="${a[1]}" alt="${a[0]}">${a[4] || ''}</div></div>`).join('')}</div>` },
-      { id: 'label', n: 'Load and Label by Area', orig: 'img/orig/taperedProducts1-1.jpg', railW: 600,
+      { id: 'design', n: 'Design: Fewer Pieces', orig: 'img/orig/taperedProducts2-1.jpg',
+        r: () => `<div class="pnl fl"><p class="flh">Fewer pieces to place.</p><p class="fls">Two choices at the drawing stage cut the piece count before anything ships.</p>
+          <div class="dz"><div><p class="dk">1 · Composite instead of gypsum</p><div class="flc">${flStack('Polyiso + ½″ gypsum', '7 pieces · 14.0″', [['½″ gypsum overlay', .5, 'g'], ['Tapered polyiso', 1, 't'], ['2.0″ polyiso', 2, 'p'], ['2.0″ polyiso', 2, 'p'], ['2.0″ polyiso', 2, 'p'], ['2.0″ polyiso', 2, 'p'], ['4.0″ polyiso', 4, 'p']])}${flStack('Ultra HD Composite', '4 pieces · 13.5″', [['4.0″ Ultra HD Composite', 4, 'c'], ['Tapered polyiso', 1.5, 't'], ['4.0″ polyiso', 4, 'p'], ['4.0″ polyiso', 4, 'p']], 1)}</div></div>
+          <div><p class="dk">2 · 4′ × 8′ instead of 4′ × 4′</p><div class="d48"><img src="img/p-panels.jpg" alt="4 by 8 tapered panel layout"><p class="cd">Fewer boards and cuts. For field-fabricated crickets, request 4′ × 8′ Q panels.</p></div></div></div>
+          <div class="pstats">${stat('33%', 'fewer panels installed')}${stat('3', 'fewer adhesive applications')}${stat('½″', 'less overall thickness')}${stat('30%', 'less labor')}</div></div>` },
+      { id: 'deliver', n: 'Delivery: Arrives Pre-Cut', orig: 'img/orig/optimized-tapered-products.jpg',
+        r: () => `<div class="pnl fl"><p class="flh">No cutting on the roof.</p><p class="fls">The factory does the cutting your crew would otherwise do on the roof. Contact your rep for availability.</p><div class="otp3">${SAVE.filter(a => a[0] !== '4′ × 8′ Tapered Panels').map(a => `<div class="oc"><div class="oi"><img src="${a[1]}" alt="${a[0]}"></div><p class="ot">${a[0]}</p><p class="od">${a[2]}</p>${a[4] || ''}</div>`).join('')}</div></div>` },
+      { id: 'stage', n: 'Staging: Labeled by Area', orig: 'img/orig/taperedProducts1-1.jpg', railW: 600,
         r: () => `<div class="pnl" style="display:grid;grid-template-rows:1fr 1fr;gap:28px"><button data-lb="img/s-label.jpg" class="pimg"><img src="img/s-label.jpg" alt="Tapered bundles labeled by roof area">${ZOOM}</button><button data-lb="img/s-diagram.jpg" class="pimg"><img src="img/s-diagram.jpg" alt="Tapered loading diagram">${ZOOM}</button></div>`,
-        rail: () => `<div><p class="subhead">Tapered Load and Label</p>${lead('Sort, stage and install faster.')}${para('Maximize efficiency when you sort, unload, stage and install polyiso bundles. Tapered panel bundles can ship flat and pre-labeled by roof area, so mixed bundles are labeled for ease of sorting.')}${blist(['<b>Roof area labeling.</b> Contact the Tapered Design Group for more information.', '<b>Loading diagrams.</b> Comprehensive diagrams to help increase efficiency in staging and offloading, available on request.'])}</div>` },
-      { id: 'panels', n: 'Fewer Layers', orig: 'img/orig/taperedProducts2-1.jpg',
-        r: () => `<div class="pnl fl"><p class="flh">Same taper, fewer layers.</p><p class="fls">Design the taper around EnergyGuard™ Ultra HD Composite, insulation and high-density cover board bonded in one panel, instead of polyiso plus a separate ½″ gypsum overlay.</p>
-          <div class="flc">${flStack('Polyiso + ½″ gypsum overlay', '7 pieces at the high point · 14.0″', [['½″ gypsum overlay', .5, 'g'], ['Tapered polyiso', 1, 't'], ['2.0″ polyiso', 2, 'p'], ['2.0″ polyiso', 2, 'p'], ['2.0″ polyiso', 2, 'p'], ['2.0″ polyiso', 2, 'p'], ['4.0″ polyiso', 4, 'p']])}
-          ${flStack('Ultra HD Composite', '4 pieces at the high point · 13.5″', [['4.0″ Ultra HD Composite', 4, 'c'], ['Tapered polyiso', 1.5, 't'], ['4.0″ polyiso', 4, 'p'], ['4.0″ polyiso', 4, 'p']], 1)}</div>
-          <div class="pstats">${stat('33%', 'fewer panels installed')}${stat('3', 'fewer adhesive applications')}${stat('½″', 'less overall thickness')}${stat('30%', 'less labor')}</div>
-          <button data-lb="img/coverboard-compare.jpg" class="flb" aria-label="See both tapered layouts">${ZOOM.replace('Tap to enlarge', 'See both tapered layouts')}</button></div>` },
-      { id: 'mf', n: 'Mechanically Fastened Install Video', vid: true, orig: 'img/poster-mechanicallyFastened.jpg', r: () => vid('vid/polyiso-mechanically-fastened.mp4', 'img/poster-mechanicallyFastened.jpg', 'Mechanically fastened installation', '') },
-      { id: 'ad', n: 'Adhered Install Video', vid: true, orig: 'img/poster-adhered.jpg', r: () => vid('vid/polyiso-adhered.mp4', 'img/poster-adhered.jpg', 'Adhered installation', '') }
+        rail: () => `<div><p class="subhead">Tapered Load and Label</p>${lead('Bundles land where they go.')}${para('Maximize efficiency when you sort, unload, stage and install polyiso bundles. Tapered panel bundles can ship flat and pre-labeled by roof area, so mixed bundles are labeled for ease of sorting.')}${blist(['<b>Roof area labeling.</b> Contact the Tapered Design Group for more information.', '<b>Loading diagrams.</b> Comprehensive diagrams to help increase efficiency in staging and offloading, available on request.'])}</div>` },
+      { id: 'install', n: 'Install: Watch It Go Down', vid: true, orig: 'img/poster-mechanicallyFastened.jpg',
+        r: () => `<div class="pnl fl"><p class="flh">Watch it go down.</p><p class="fls">The same optimized tapered system, installed two ways.</p><div class="vv">${[['vid/polyiso-mechanically-fastened.mp4', 'img/poster-mechanicallyFastened.jpg', 'Mechanically fastened'], ['vid/polyiso-adhered.mp4', 'img/poster-adhered.jpg', 'Adhered']].map(([v, p, t]) => `<button data-lb="${v}" class="vc"><span class="vp"><img src="${p}" alt=""><i>${PLAY}</i></span><b>${t}</b></button>`).join('')}</div></div>` }
     ] },
   { id: 'boards', cta: 'Compare cover boards', nav: 'Cover Boards', label: 'High-Density Cover Boards', card: 'img/hd-photo.jpg', cardP: 'High-Density Cover Boards',
     head: 'Match the right high-density cover board to any spec or budget', detail: '', docs: [9, 10],
@@ -650,13 +664,13 @@ const BYID = Object.fromEntries(TOPICS.map(t => [t.id, t]));
 const DOCS = [['Data sheet', 'EnergyGuard™ NH Polyiso'], ['Declare label', 'EnergyGuard™ NH Polyiso'], ['EPD', 'EnergyGuard™ Polyiso, product-specific'], ['Infographic', 'GAF Spec Advisor'], ['Brochure', 'Tapered Polyiso Capabilities'], ['Guide', 'Optimized tapered products'], ['Video', 'Tapered polyiso design basics'], ['Video', 'Mechanically fastened installation'], ['Video', 'Adhered installation'], ['Data sheet', 'EnergyGuard™ HD-MA cover board'], ['Guide', 'High-density cover boards'], ['Project profile', 'Stanley Center for Peace and Security'], ['Locations', 'Polyiso manufacturing']];
 /* ---------- kiosk settings (admin), saved on this kiosk ---------- */
 const CFG_KEY = 'gafk-polyiso-settings';
-const CFG = Object.assign({ kiosk: 'ISO-01', show: 'Show name', idle: 60, loop: ['nh', 'goals'], secs: 11, pin: '2026' }, (() => { try { return JSON.parse(localStorage.getItem(CFG_KEY)) || {}; } catch (e) { return {}; } })());
+const CFG = Object.assign({ kiosk: 'ISO-01', show: 'Show name', idle: 60, loop: ['nh', 'tapered'], secs: 11, pin: '2026' }, (() => { try { return JSON.parse(localStorage.getItem(CFG_KEY)) || {}; } catch (e) { return {}; } })());
 function saveCfg() { try { localStorage.setItem(CFG_KEY, JSON.stringify(CFG)); } catch (e) {} }
 /* the 2026 attract questions, with the answer from the slide that followed each; footage cut from the 2026 attract video */
 const LOOP_ALL = [
   { go: 'nh', q: 'What is NH Polyiso?', a: 'TCPP-free and Red List Free, with the same codes, R-value and performance as standard EnergyGuard™.', m: '<img class="kb" src="img/loop-nh.jpg" alt="">' },
   { go: 'nh', q: 'Why NH Polyiso?', a: 'It’s Red List Free and comes at standard pricing. No upcharge!', m: '<img class="kb" src="img/loop-why.jpg" alt="">' },
-  { go: 'goals', q: 'How can EnergyGuard™ NH help meet sustainability goals?', a: 'With Declare labels, product-specific EPDs and optimized LCAs.', m: '<img class="kb" src="img/loop-goals.jpg" alt="">' }
+  { go: 'nh', q: 'How can EnergyGuard™ NH help meet sustainability goals?', a: 'With Declare labels, product-specific EPDs and optimized LCAs.', m: '<img class="kb" src="img/loop-goals.jpg" alt="">' }
 ];
 const LOOP = LOOP_ALL.filter(c => CFG.loop.includes(c.go)).length ? LOOP_ALL.filter(c => CFG.loop.includes(c.go)) : LOOP_ALL;
 document.documentElement.style.setProperty('--secs', CFG.secs + 's');
