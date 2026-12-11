@@ -464,6 +464,18 @@ body.cmopen #review{left:calc((100% - 380px) / 2)}
 .hdm .hh{font-size:var(--h2);line-height:1.12;font-weight:700;color:var(--red)}
 .hdm .hl{margin-top:30px;border-top:1px solid var(--line)}.hdm .hl p{font-size:var(--l);line-height:1.35;padding:16px 0;border-bottom:1px solid var(--line)}
 .hdm .pimg.asm{flex:1;min-height:0;height:auto;margin-top:22px}
+
+.pnl.otp{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:40px 56px;padding:52px 60px}
+.otp .oc{display:flex;flex-direction:column;min-height:0}
+.otp .ot{font-size:var(--h3);font-weight:700;line-height:1.15}
+.otp .orep{font-size:var(--s);font-weight:700;color:var(--red);margin-top:8px}
+.otp .od{font-size:var(--m);line-height:1.4;color:var(--gray);margin-top:10px}
+.otp .oi{flex:1;min-height:0;display:flex;gap:22px;align-items:center;margin-top:16px}
+.otp .oi img{max-height:100%;max-width:100%;min-width:0;object-fit:contain;object-position:left center;flex:0 1 auto}
+.otp .stab{border-collapse:collapse;font-size:var(--s);flex:1}
+.otp .stab caption{text-align:left;font-weight:700;padding-bottom:6px}
+.otp .stab th,.otp .stab td{border-bottom:1px solid var(--line);padding:6px 10px 6px 0;text-align:left}
+.otp .stab th{border-bottom:2px solid var(--ink)}
 </style>
 </head>
 <body>
@@ -518,11 +530,12 @@ const vph = (t, sub) => `<div class="vid"><div class="vph"><svg viewBox="0 0 40 
 const foot = t => `<p class="fn">${t}</p>`;
 const vid = (s, p, title, len) => `<div class="vid"><video src="${s}" poster="${p}" controls autoplay playsinline></video><div class="cap"><b>${title}</b><span>${len}</span></div></div>`;
 const bars = (title, rows, max, unit, note) => `<div class="chart"><p class="ct">${title}</p><div class="bars">${rows.map(([l, v, us]) => `<div class="r"><span>${l}</span><div class="t"><div class="f${us ? ' us' : ''}" style="width:${v / max * 100}%"><b>${v.toLocaleString()}${unit}</b></div></div></div>`).join('')}</div>${note ? `<p class="cn">${note}</p>` : ''}</div>`;
-const SAVE = [
-  ['Pre-Cut Hips & Valleys', 'img/p-hips.jpg', 'Ship ready to install, as part of your tapered design or ordered on their own. Check with your regionalized TDG professional for availability on all tapered product offering options of EnergyGuard™, EnergyGuard™ Ultra, EnergyGuard™ NH and EnergyGuard™ NH Ultra.'],
-  ['Tapered Double Packs', 'img/p-double.jpg', 'Two 4′ × 4′ bundles in one, to help save time staging, unloading and on cranes. Available in tapered, fill and cover boards for tapered design projects only.'],
-  ['Pre-Cut Sumps', 'img/p-sumps.jpg', 'Drive water inward to the lowest point of slope, with circle marks to guide cutting the center to access the drain. Available in EnergyGuard™ Ultra Tapered 25 psi only.'],
-  ['4′ × 8′ Tapered Panels', 'img/p-panels.jpg', 'Save on labor and decrease the required number of boards and cuts by using 4′ × 8′ rather than 4′ × 4′ EnergyGuard™ Tapered panels. For field-fabricated crickets, request 4′ × 8′ Q panels.']
+const SAVE = [   // [name, image, copy, contact rep, extra] from the 2026 Optimized Tapered Products screen
+  ['Pre-Cut Hips & Valleys', 'img/p-hips.jpg', 'These products ship ready-to-install as part of your tapered design or when purchased à la carte. Check with your regionalized TDG professional for availability on all tapered product offering options of EnergyGuard™, EnergyGuard™ Ultra, EnergyGuard™ NH and EnergyGuard™ NH Ultra.', 1],
+  ['Tapered Double Packs', 'img/p-double.jpg', 'Contains two 4′ × 4′ bundles to help save time staging, unloading and on cranes. Available in tapered, fill and cover boards for tapered design projects only.', 0],
+  ['Pre-Cut Sumps', 'img/p-sumps.jpg', 'Drives water inward to the lowest point of slope and includes circle marks to guide cutting the center to access the drain. Available in EnergyGuard™ Ultra Tapered 25 psi only.', 1,
+    '<table class="stab"><caption>Pre-cut sump packaging</caption><tr><th>Sump</th><th>Thickness</th><th>Pieces per package</th></tr><tr><td>Q1</td><td>0.5″–1.5″</td><td>32</td></tr><tr><td>Q2</td><td>1.5″–2.5″</td><td>19</td></tr></table>'],
+  ['4′ × 8′ Tapered Panels', 'img/p-panels.jpg', 'Save on labor and decrease the required number of boards and cuts by using 4′ × 8′ rather than 4′ × 4′ EnergyGuard™ Tapered panels. For field-fabricated crickets, request 4′ × 8′ Q panels.', 0]
 ];
 const BOARDS = [   // [name, psi, facers, weight, use, NH] from the 2026 overview screen
   ['HD and HD Plus', '80–109 / 110–139 psi', 'CGF', '11 / 13 lb', 'High-density cover board', 0],
@@ -570,8 +583,8 @@ const TOPICS = [
   { id: 'save', cta: 'See what saves time', nav: 'Save Time', label: 'Pre-Cut Tapered Panels', card: 'img/save-hero.jpg', cardP: 'Pre-Cut Tapered Panels',
     head: 'Cut labor and install faster with pre-cut, labeled panels', detail: '', docs: [5, 7, 8],
     views: [
-      { id: 'products', n: 'Pre-Cut Products', k: '4', orig: 'img/orig/optimized-tapered-products.jpg',
-        r: () => picker('save', SAVE, a => `<div class="attv sv"><img src="${a[1]}" alt="${a[0]}"><p class="at">${a[0]}</p><p class="as">${a[2]}</p><p class="fn">Contact your rep for availability of pre-cut products.</p></div>`) },
+      { id: 'products', n: 'Optimized Tapered Products', orig: 'img/orig/optimized-tapered-products.jpg',
+        r: () => `<div class="pnl otp">${SAVE.map(a => `<div class="oc"><p class="ot">${a[0]}</p>${a[3] ? '<p class="orep">Contact your rep for availability</p>' : ''}<p class="od">${a[2]}</p><div class="oi"><img src="${a[1]}" alt="${a[0]}">${a[4] || ''}</div></div>`).join('')}</div>` },
       { id: 'label', n: 'Load and Label by Area', orig: 'img/orig/taperedProducts1-1.jpg', railW: 600,
         r: () => `<div class="pnl" style="display:grid;grid-template-rows:1fr 1fr;gap:28px"><button data-lb="img/s-label.jpg" class="pimg"><img src="img/s-label.jpg" alt="Tapered bundles labeled by roof area">${ZOOM}</button><button data-lb="img/s-diagram.jpg" class="pimg"><img src="img/s-diagram.jpg" alt="Tapered loading diagram">${ZOOM}</button></div>`,
         rail: () => `<div><p class="subhead">Tapered Load and Label</p>${lead('Sort, stage and install faster.')}${para('Maximize efficiency when you sort, unload, stage and install polyiso bundles. Tapered panel bundles can ship flat and pre-labeled by roof area, so mixed bundles are labeled for ease of sorting.')}${blist(['<b>Roof area labeling.</b> Contact the Tapered Design Group for more information.', '<b>Loading diagrams.</b> Comprehensive diagrams to help increase efficiency in staging and offloading, available on request.'])}</div>` },
