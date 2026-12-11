@@ -1,6 +1,6 @@
 {
   "kiosk": "polyiso",
-  "updated": "2026-12-11T03:13:08.486Z",
+  "updated": "2026-12-11T03:15:35.079Z",
   "comments": [
     {
       "id": "mxi6xximqyxo",
@@ -157,6 +157,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-11T03:13:08.311Z"
+    },
+    {
+      "id": "mxieybx4q5kd",
+      "screen": "stanley:p",
+      "label": "Project Profile › Overview",
+      "x": 1497,
+      "y": 241,
+      "text": "The headline in this column is redundant. REmove the black headline, and make the red headline to larger size. Make text larger if there is a larger standard.",
+      "author": "Robert Abbott",
+      "t": "2026-12-11T03:15:34.744Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-11T03:15:34.864Z"
     }
   ]
 }
