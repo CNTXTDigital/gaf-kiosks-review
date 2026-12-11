@@ -454,8 +454,8 @@ body.cmopen #cmPanel{display:flex}
 .ag .cans figure:not(:has(figcaption))::after{content:'';display:block;flex:none;height:calc(var(--s) * 1.42 + 3px)}
 .rail .list.lg div{font-size:var(--l);line-height:1.36}
 .rail .list.lg{gap:20px}
-.msfeat{position:absolute;left:28px;bottom:28px;width:300px;background:#fff;display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:22px 24px 26px;box-shadow:0 6px 24px rgba(16,24,32,.18);z-index:2}
-.msfeat img{position:static!important;width:200px!important;height:auto!important;object-fit:contain!important;flex:none;mix-blend-mode:multiply}
+.msfeat{position:absolute;left:28px;bottom:36px;width:320px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;z-index:2}
+.msfeat img{position:static!important;width:260px!important;height:auto!important;object-fit:contain!important;flex:none;mix-blend-mode:normal;filter:drop-shadow(0 8px 14px rgba(16,24,32,.18))}
 .msfeat p{font-size:var(--l);line-height:1.25;font-weight:700;color:var(--ink)}
 </style>
 </head>
@@ -556,7 +556,7 @@ const TOPICS = [
     srcs: ['fb', 'k'], docs: [7, 8],
     views: [
       { id: 'fb', n: 'Product Features and Benefits', orig: 'img/orig/tpo_ms_3.jpg',
-        r: () => `<img src="img/ms-peel.jpg" alt="Peeling MembraneShield film off white TPO" style="object-position:80% center"><div class="msfeat"><img src="img/ms-seam-film.jpg" alt="MembraneShield seam film roll"><p>Protect new TPO membrane seams with our 5″ Field&#8209;Applied Seam&nbsp;Film.</p></div>`,
+        r: () => `<img src="img/ms-peel.jpg" alt="Peeling MembraneShield film off white TPO" style="object-position:80% center"><div class="msfeat"><img src="img/ms-seam-film.png" alt="MembraneShield seam film roll"><p>Protect new TPO membrane seams with our 5″ Field&#8209;Applied Seam&nbsp;Film.</p></div>`,
         rail: () => `<div><p class="subhead">Product Features and Benefits</p><p style="margin-top:14px;font-size:var(--l);font-weight:700;color:var(--red)">A monolayer protective sheet, factory-applied to keep the TPO clean during installation.</p><div class="list lg" style="margin-top:26px">${['<b>Clean through the build.</b> Foot traffic on tear-offs and recovers can’t dirty the white roof.', '<b>Peel it when you’re done.</b> The film stays on while the roof goes down.', '<b>Made for visible roofs.</b> Where a clean finish matters most.', '<b>Faster than cleaning.</b> No water, cleanup labor or runoff.', '<b>Wide availability.</b> EverGuard® TPO Smooth 60 and 80 mil and Fleece-Back 60 mil. Ask about colors.'].map(x => `<div>${x}</div>`).join('')}</div></div>`, railW: 680 },
       { id: 'ov', n: 'Overview Video', vid: true, r: () => `<div class="vid"><video src="vid/ms-15s.mp4" poster="img/poster-ms-15s.jpg" controls autoplay playsinline></video><div class="cap"><b>Overview Video</b><span>0:21</span></div></div>` },
       { id: 'ds', n: 'Data Sheet', r: () => docScroll(['img/ms-sellsheet.jpg'], 'MembraneShield data sheet') },
