@@ -444,7 +444,9 @@ body.cmopen #review{left:calc((100% - 380px) / 2)}
 .pthumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.pthumbs button{border:0;padding:0;aspect-ratio:4/3;background:var(--bg);overflow:hidden}.pthumbs img{width:100%;height:100%;object-fit:cover;display:block}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}.chips span{border:2px solid var(--line);padding:8px 14px;font-size:var(--s);font-weight:700}
 .bpsi{margin-top:auto;display:flex;flex-direction:column;gap:6px}.bpsi b{font-size:84px;line-height:1;color:var(--red)}.bpsi span{font-size:var(--m);color:var(--gray)}
-.attv .bpsi+.at{margin-top:24px}
+.attv.sv img{flex:1;min-height:0;max-height:none;margin-top:0}.attv.sv .at{font-size:var(--h2)}.attv.sv .as{font-size:var(--l);line-height:1.42}.attv .fn{margin-top:auto;padding-top:14px;border-top:2px solid var(--line)}
+.attv.bv{gap:22px;justify-content:center}.attv.bv .fn{position:absolute;left:56px;right:56px;bottom:40px}.attv.bv .at{font-size:var(--h2);line-height:1.15}.attv.bv .bpsi{margin-top:0}.attv.bv .bpsi b{font-size:104px;line-height:1.05}.attv.bv .bpsi span{font-size:var(--l)}.attv.bv .as{font-size:var(--h3);line-height:1.35;color:var(--ink)}.attv.bv img{flex:1;min-height:0;max-height:none;margin-top:0;object-fit:contain}
+.rail .pimg.asm{height:430px;background:transparent;margin-top:26px}.rail .pimg.asm img{width:100%;height:100%;object-fit:contain;mix-blend-mode:normal}
 </style>
 </head>
 <body>
@@ -479,7 +481,7 @@ const QR = 'img/qr.png';
 
 /* Topics. Copy is word for word from the 2026 EnergyGuard Polyiso kiosk where it exists; lead-ins and callouts written to the series pattern are marked for GAF review. */
 const PROJ = {
-  stanley: { name: 'Stanley Center for Peace and Security', hero: 'img/stanley-hero.jpg', assembly: 'img/stanley-assembly.jpg', g: 'stanley', n: 8,
+  stanley: { name: 'Stanley Center for Peace and Security', hero: 'img/stanley-hero.jpg', assembly: 'img/stanley-assembly-hi.jpg', g: 'stanley', n: 8,
     lead: 'A Living Building Challenge roof.',
     copy: ['The Stanley Center is one of only 30 buildings in the world designed to meet the rigorous requirements of the Living Building Challenge. GAF’s sustainable Commercial membrane and insulation products play an important role in supporting the rainwater catchment, solar arrays and material specifications of an LBC roof system.'],
     mats: ['EverGuard Extreme® TPO', 'EnergyGuard™ NH HD Polyiso Cover Board', 'EnergyGuard™ NH Polyiso'],
@@ -489,8 +491,9 @@ const PROJ = {
 const S_PICK = {};
 const picker = (key, list, body) => { const i = S_PICK[key] || 0; return `<div style="position:absolute;inset:0;display:grid;grid-template-columns:460px 1fr;background:#fff"><div class="pick">${list.map(([t], k) => `<button data-pick="${key}=${k}" class="${k === i ? 'cur' : ''}"><i></i><span>${t}</span></button>`).join('')}</div><div style="position:relative;background:var(--bg);overflow:hidden">${body(list[i], i)}</div></div>`; };
 const projectMedia = p => `<button class="phero" data-lb="img/gal/${p.g}1.jpg" data-set="${p.g}|${p.n}" aria-label="${p.name} photos"><img src="${p.hero}" alt="${p.name}"></button><div class="thumbs">${Array.from({ length: p.n }, (_, k) => `img/gal/${p.g}${k + 1}.jpg`).slice(0, p.video ? 2 : 3).map((f, k, arr) => `<button data-lb="${f}" data-set="${p.g}|${p.n}" aria-label="${p.name} photo ${k + 1}"><img src="${f}" alt="">${k === arr.length - 1 && p.n > arr.length ? `<span class="plus">+${p.n - arr.length}</span>` : ''}</button>`).join('')}<button data-lb="${p.assembly}" class="more">Roof assembly</button>${p.video ? `<button data-lb="${p.video[0]}" class="more play">Video</button>` : ''}</div>`;
-const projectRail = p => `<p class="subhead">${p.name}</p><p style="margin-top:14px;font-size:var(--l);font-weight:700;color:var(--red)">${p.lead || '${p.lead}'}</p><div style="display:flex;flex-direction:column;gap:14px;margin-top:16px">${p.copy.map(x => `<p style="font-size:var(--m);line-height:1.42;color:var(--gray)">${x}</p>`).join('')}</div>
-  <div style="margin-top:12px"><p class="kicker" style="font-size:var(--m)">Materials used</p><div class="list" style="margin-top:12px;gap:10px">${p.mats.map(m => `<div style="font-size:var(--s)">${m}</div>`).join('')}</div></div>`;
+// Dec 10: no repeated project name in the rail (the page headline carries it); red lead at h3, copy one step up
+const projectRail = p => `<p style="font-size:var(--h3);line-height:1.2;font-weight:700;color:var(--red)">${p.lead || '${p.lead}'}</p><div style="display:flex;flex-direction:column;gap:14px;margin-top:20px">${p.copy.map(x => `<p style="font-size:${p.small ? 'var(--m)' : 'var(--l)'};line-height:1.42;color:var(--gray)">${x}</p>`).join('')}</div>
+  <div style="margin-top:16px"><p class="kicker" style="font-size:var(--l)">Materials used</p><div class="list" style="margin-top:12px;gap:10px">${p.mats.map(m => `<div style="font-size:${p.small ? 'var(--s)' : 'var(--m)'}">${m}</div>`).join('')}</div></div>`;
 const lead = t => `<p style="margin-top:14px;font-size:var(--l);font-weight:700;color:var(--red)">${t}</p>`;
 const para = t => `<p style="margin-top:16px;font-size:var(--m);line-height:1.45;color:var(--gray)">${t}</p>`;
 const blist = xs => `<div class="list" style="margin-top:26px;font-size:var(--l)">${xs.map(x => `<div>${x}</div>`).join('')}</div>`;
@@ -549,7 +552,7 @@ const TOPICS = [
     head: 'Cut labor and install faster with pre-cut, labeled panels', detail: '', docs: [5, 7, 8],
     views: [
       { id: 'products', n: 'Pre-Cut Products', k: '4', orig: 'img/orig/optimized-tapered-products.jpg',
-        r: () => picker('save', SAVE, a => `<div class="attv"><p class="ai">Contact your rep for availability of pre-cut products.</p><img src="${a[1]}" alt="${a[0]}"><p class="at">${a[0]}</p><p class="as">${a[2]}</p></div>`) },
+        r: () => picker('save', SAVE, a => `<div class="attv sv"><img src="${a[1]}" alt="${a[0]}"><p class="at">${a[0]}</p><p class="as">${a[2]}</p><p class="fn">Contact your rep for availability of pre-cut products.</p></div>`) },
       { id: 'label', n: 'Load and Label by Area', orig: 'img/orig/taperedProducts1-1.jpg', railW: 600,
         r: () => `<div class="pnl" style="display:grid;grid-template-rows:1fr 1fr;gap:28px"><button data-lb="img/s-label.jpg" class="pimg"><img src="img/s-label.jpg" alt="Tapered bundles labeled by roof area">${ZOOM}</button><button data-lb="img/s-diagram.jpg" class="pimg"><img src="img/s-diagram.jpg" alt="Tapered loading diagram">${ZOOM}</button></div>`,
         rail: () => `<div><p class="subhead">Tapered Load and Label</p>${lead('Sort, stage and install faster.')}${para('Maximize efficiency when you sort, unload, stage and install polyiso bundles. Tapered panel bundles can ship flat and pre-labeled by roof area, so mixed bundles are labeled for ease of sorting.')}${blist(['<b>Roof area labeling.</b> Contact the Tapered Design Group for more information.', '<b>Loading diagrams.</b> Comprehensive diagrams to help increase efficiency in staging and offloading, available on request.'])}</div>` },
@@ -562,10 +565,10 @@ const TOPICS = [
     head: 'Match the right high-density cover board to any spec or budget', detail: '', docs: [9, 10],
     views: [
       { id: 'line', n: 'The Lineup', k: '6', orig: 'img/orig/hdcb_overview.jpg',
-        r: () => picker('boards', BOARDS, a => `<div class="attv"><p class="ai">High-density polyiso cover boards, matched to price, performance and labor.</p><div class="bpsi"><b>${a[1]}</b><span>compressive strength</span></div><p class="at">${a[0]}</p><p class="as">${a[2]}</p></div>`) },
-      { id: 'hdma', n: 'Spotlight: HD-MA', orig: 'img/orig/hdma_board-new.jpg', railW: 640,
+        r: () => picker('boards', BOARDS, a => `<div class="attv bv"><p class="at">${a[0]}</p><div class="bpsi"><b>${a[1].split(' and ').map(x => `<i style="white-space:nowrap;font-style:normal">${x}</i>`).join(' and ')}</b><span>compressive strength</span></div><p class="as">${a[2]}</p><p class="fn">High-density polyiso cover boards, matched to price, performance and labor.</p></div>`) },
+      { id: 'hdma', n: 'Spotlight: HD-MA', orig: 'img/orig/hdma_board-new.jpg', railW: 760,
         r: () => `<img src="img/hdma-hero.jpg" alt="Worker on a rope installing EnergyGuard HD-MA cover board">`,
-        rail: () => `<div><p class="subhead">EnergyGuard™ HD-MA</p>${lead('Lighter than gypsum.')}${para('A polyiso cover board for mechanically attached roofs: easier to carry, cut and place.')}<div class="pstats two" style="margin-top:26px">${stat('½″', 'thick')}${stat('R-2.5', 'per board')}${stat('80–109', 'psi')}${stat('GRF', 'facers')}</div><button data-lb="img/hdma-assembly-xd.jpg" class="pimg" style="height:260px;margin-top:22px"><img src="img/hdma-assembly-xd.jpg" alt="HD-MA roof assembly">${ZOOM}</button></div>` }
+        rail: () => `<div><p class="subhead">EnergyGuard™ HD-MA</p>${lead('Lighter than gypsum.')}${para('A polyiso cover board for mechanically attached roofs: easier to carry, cut and place.')}<div class="pstats two" style="margin-top:26px">${stat('½″', 'thick')}${stat('R-2.5', 'per board')}${stat('80–109', 'psi')}${stat('GRF', 'facers')}</div><button data-lb="img/hdma-assembly-xd.jpg" class="pimg asm"><img src="img/hdma-assembly.png" alt="HD-MA roof assembly">${ZOOM}</button></div>` }
     ] },
   { id: 'stanley', cta: 'See the project', nav: 'Project Profile', label: 'Project Profile', card: 'img/gal/stanley1.jpg', cardP: 'Project Profile: Muscatine, Iowa',
     head: 'Stanley Center for Peace and Security', cardHead: 'See how EnergyGuard® powered a Living Building roof in Iowa', detail: '', docs: [11],
@@ -583,7 +586,7 @@ const galFiles = p => Array.from({ length: p.n }, (_, k) => `img/gal/${p.g}${k +
 const slides = p => { const n = p.n, d = 4, fr = galFiles(p), a = (100 / n * .18).toFixed(2), b = (100 / n).toFixed(2), c = (100 / n * 1.18).toFixed(2);
   return `<style>@keyframes pf${n}{0%{opacity:0}${a}%{opacity:1}${b}%{opacity:1}${c}%{opacity:0}100%{opacity:0}}</style><button class="phero slides" data-lb="${fr[0]}" data-set="${p.g}|${n}" aria-label="${p.name} photos">${fr.map((f, k) => `<img src="${f}" alt="" style="animation:pf${n} ${n * d}s ${(k * d - d * .18).toFixed(2)}s infinite">`).join('')}</button>`; };
 const pgal = p => `<div class="pgal">${galFiles(p).slice(0, 16).map((f, k) => `<button data-lb="${f}" data-set="${p.g}|${p.n}" aria-label="${p.name} photo ${k + 1}"><img src="${f}" alt=""></button>`).join('')}</div>`;
-const passembly = p => `<button data-lb="${p.assembly}" class="accd" style="background:#fff"><img src="${p.assembly}" alt="${p.name} roof assembly">${ZOOM}</button>`;
+const passembly = p => `<button data-lb="${p.assembly}" class="accd" style="background:#fff;padding:12px"><img src="${p.assembly}" alt="${p.name} roof assembly" style="width:100%;height:100%">${ZOOM}</button>`;
 const docScroll = (pages, alt) => `<div class="dscroll">${pages.map((f, i) => `<button class="dpage" data-lb="${f}" aria-label="Enlarge ${alt}${pages.length > 1 ? ', page ' + (i + 1) : ''}"><img src="${f}" alt="${alt}${pages.length > 1 ? ', page ' + (i + 1) : ''}">${ZOOM}</button>`).join('')}</div>`;
 const BYID = Object.fromEntries(TOPICS.map(t => [t.id, t]));
 const DOCS = [['Data sheet', 'EnergyGuard™ NH Polyiso'], ['Declare label', 'EnergyGuard™ NH Polyiso'], ['EPD', 'EnergyGuard™ Polyiso, product-specific'], ['Infographic', 'GAF Spec Advisor'], ['Brochure', 'Tapered Polyiso Capabilities'], ['Guide', 'Optimized tapered products'], ['Video', 'Tapered polyiso design basics'], ['Video', 'Mechanically fastened installation'], ['Video', 'Adhered installation'], ['Data sheet', 'EnergyGuard™ HD-MA cover board'], ['Guide', 'High-density cover boards'], ['Project profile', 'Stanley Center for Peace and Security'], ['Locations', 'Polyiso manufacturing']];
