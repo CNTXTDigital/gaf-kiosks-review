@@ -517,7 +517,7 @@ body.cmopen #review{left:calc((100% - 380px) / 2)}
 .dc .dk{margin:0}.dcs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
 .dst .ft{font-size:var(--l);font-weight:700;line-height:1.2;margin:0;white-space:nowrap}.dst .fstk{width:100%}.dst .fsub{font-size:var(--m);color:var(--gray);margin:2px 0 12px}
 .dst.win .ft{color:var(--red)}.dst .fstk{border:2px solid var(--ink)}.dst.win .fstk{border-color:var(--red)}
-.dc .d48{flex:1;min-height:0;display:flex;align-items:flex-start}.dc .d48 img{width:100%;max-height:100%;object-fit:contain;object-position:left top}
+.dc .d48{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}.dc .d48 img{width:100%;height:100%;object-fit:contain;object-position:center;mix-blend-mode:multiply}
 .dc>.cd{font-size:var(--m);color:var(--gray);line-height:1.4;margin:0}
 .dzg .pstat{margin:0;background:none;border:2px solid var(--line);padding:18px 26px}
 .otp3{gap:24px;margin-top:10px;align-items:stretch}
@@ -634,7 +634,7 @@ const TOPICS = [
       { id: 'design', n: 'Design: Fewer Pieces', orig: 'img/orig/taperedProducts2-1.jpg',
         r: () => `<div class="pnl fl"><p class="flh">Fewer pieces to place.</p><p class="fls">Two choices at the drawing stage cut the piece count before anything ships.</p>
           <div class="dzg"><div class="dc dc2"><p class="dk">1 · Composite instead of gypsum</p><div class="dcs">${dzStack('Gypsum overlay', '7 pieces · 14.0″', [['½″ gypsum overlay', .5, 'g'], ['Tapered polyiso', 1, 't'], ['2.0″ polyiso', 2, 'p'], ['2.0″ polyiso', 2, 'p'], ['2.0″ polyiso', 2, 'p'], ['2.0″ polyiso', 2, 'p'], ['4.0″ polyiso', 4, 'p']])}${dzStack('Ultra HD Composite', '4 pieces · 13.5″', [['4.0″ Ultra HD', 4, 'c'], ['Tapered polyiso', 1.5, 't'], ['4.0″ polyiso', 4, 'p'], ['4.0″ polyiso', 4, 'p']], 1)}</div></div>
-          <div class="dc"><p class="dk">2 · 4′ × 8′ instead of 4′ × 4′</p><div class="dst"><p class="ft">4′ × 8′ tapered panels</p><p class="fsub">Fewer boards and cuts</p></div><div class="d48"><img src="img/p-panels.jpg" alt="4 by 8 tapered panel layout"></div><p class="cd">For field-fabricated crickets, request 4′ × 8′ Q panels.</p></div>
+          <div class="dc"><p class="dk">2 · 4′ × 8′ instead of 4′ × 4′</p><div class="dst"><p class="ft">4′ × 8′ tapered panels</p><p class="fsub">Fewer boards and cuts</p></div><div class="d48"><img src="img/p-panels-crop.jpg" alt="4 by 8 tapered panel layout"></div><p class="cd">For field-fabricated crickets, request 4′ × 8′ Q panels.</p></div>
           ${stat('33%', 'fewer panels installed')}${stat('3', 'fewer adhesive applications')}${stat('½″', 'less overall thickness')}${stat('30%', 'less labor')}</div></div>` },
       { id: 'deliver', n: 'Delivery: Arrives Pre-Cut', orig: 'img/orig/optimized-tapered-products.jpg',
         r: () => `<div class="pnl fl"><p class="flh">No cutting on the roof.</p><p class="fls">The factory does the cutting your crew would otherwise do on the roof. Contact your rep for availability.</p><div class="otp3">${SAVE.filter(a => a[0] !== '4′ × 8′ Tapered Panels').map(a => `<div class="oc"><div class="oi"><img src="${a[1]}" alt="${a[0]}"></div><p class="ot">${a[0]}</p><p class="od">${a[2]}</p>${a[4] || ''}</div>`).join('')}</div></div>` },
