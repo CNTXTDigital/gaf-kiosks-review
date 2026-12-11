@@ -1,6 +1,6 @@
 {
   "kiosk": "tpo",
-  "updated": "2026-12-11T13:31:20.513Z",
+  "updated": "2026-12-11T13:32:18.039Z",
   "comments": [
     {
       "id": "mx3nl0suml4j",
@@ -664,6 +664,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-11T13:31:20.349Z"
+    },
+    {
+      "id": "mxj0zfaqaa2y",
+      "screen": "qs15:more",
+      "label": "Quick Spray Elite15™ › More squares per canister",
+      "x": 176,
+      "y": 290,
+      "text": "\"Same Canister - More Coverage\"",
+      "author": "Brad",
+      "t": "2026-12-11T13:32:17.330Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-11T13:32:17.586Z"
     }
   ]
 }
