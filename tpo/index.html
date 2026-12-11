@@ -393,9 +393,9 @@ body.cmopen #cmPanel{display:flex}
 .steps .im{position:relative;flex:1;overflow:hidden;background:#E9E9E7}
 .steps .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .steps .ph{position:absolute;inset:18px;border:2px dashed #C9C7C4;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--gray);font-size:var(--s);padding:20px}
-.steps .tx{padding:26px 28px 30px;height:210px;flex:none;display:block}
+.steps .tx{padding:28px 28px 32px;flex:none;display:block}
 .steps .n{font-size:var(--s);font-weight:700;color:var(--red);letter-spacing:.06em;text-transform:uppercase}
-.steps h4{font-size:44px;font-weight:700;line-height:1;margin:8px 0 0}
+.steps h4{font-size:44px;font-weight:700;line-height:1;margin:0;color:var(--red)}
 .steps .tx p:last-child{font-size:var(--s);line-height:1.4;color:var(--gray);margin-top:10px}
 
 /* ---------- Dec 2: aerosol cards are type + membrane banners over larger cans; no write-ups ---------- */
@@ -530,12 +530,12 @@ const TOPICS = [
         r: () => `<div class="ag">${AERO.map(([type, mem, cans, caps]) => `<div class="c${cans.length > 1 ? ' two' : ''}"><div class="bn"><b>${type}</b><span class="${mem.toLowerCase()}">${mem}</span></div><div class="cans">${cans.map((k, n) => `<figure><img src="img/can-${k}.jpg" alt="GAF ${mem} ${type.toLowerCase()} aerosol">${caps ? `<figcaption>${caps[n]}</figcaption>` : ''}</figure>`).join('')}</div></div>`).join('')}</div>` }
     ] },
   { id: 'tape', cta: 'Explore Cover Tape', nav: 'Cover Tape', label: 'Primerless Cover Tape', tight: true, badge: 'Industry First', card: 'img/tape-photo.jpg',
-    head: 'Cures like traditional cover tape — without the primer!',
+    head: 'Cures like traditional cover tape, without the primer!',
     detail: 'Save time and labor with the industry’s first primerless, self-adhered TPO cover tape.<span class="dl3"><span><b>Strips in fast:</b> Use for stripping in edge metal.</span><span><b>Fewer callbacks:</b> Factory-built adhesion reduces leak risk.</span><span><b>Clean finish:</b> Delivers a uniform aesthetic on every seam.</span></span>',   // client copy, Dec 1
     srcs: ['fb', 'k'], docs: [6],
     views: [
       { id: 'tape', n: 'Primerless TPO Cover Tape', orig: 'img/orig/ts_tpo7.jpg',
-        r: () => `<div class="steps">${[['Clean', 'Clean the surface first, so the tape bonds to clean membrane and metal.', ''], ['Peel and stick', 'Remove the release liner and center the tape over the edge metal. No primer, no flash-off wait.', '<img src="img/tape-roll.jpg" alt="Roll of EverGuard Primerless TPO Cover Tape">'], ['Roll', 'Roll it down firmly for full contact.', '<img src="img/tape-photo-hi.jpg" alt="Rolling Primerless TPO Cover Tape onto a seam" style="object-position:center 40%">']].map(([h, t, im], k) => `<div class="s fade" style="animation-delay:${k * .06}s"><div class="im">${im || '<div class="ph">Photo of this step<br>from the how-to-install video</div>'}</div><div class="tx"><p class="n">Step ${k + 1}</p><h4>${h}</h4><p>${t}</p></div></div>`).join('')}</div>` },   // Dec 1: step copy needs GAF review; step photos to come from the how-to video
+        r: () => `<div class="steps">${[['Clean', 'Clean the surface first, so the tape bonds to clean membrane and metal.', ''], ['Peel and stick', 'Remove the release liner and center the tape over the edge metal. No primer, no flash-off wait.', '<img src="img/tape-roll.jpg" alt="Roll of EverGuard Primerless TPO Cover Tape">'], ['Roll', 'Roll it down firmly for full contact.', '<img src="img/tape-photo-hi.jpg" alt="Rolling Primerless TPO Cover Tape onto a seam" style="object-position:center 40%">']].map(([h, t, im], k) => `<div class="s fade" style="animation-delay:${k * .06}s"><div class="im">${im || '<div class="ph">Photo of this step<br>from the how-to-install video</div>'}</div><div class="tx"><h4>${h}.</h4></div></div>`).join('')}</div>` },   // Dec 1: step copy needs GAF review; step photos to come from the how-to video
       { id: 'how', n: 'How-to-Install Video', vid: true, r: () => `<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/0FqR6CfYr68?rel=0&amp;modestbranding=1&amp;enablejsapi=1" onload="this.contentWindow.postMessage('{&quot;event&quot;:&quot;listening&quot;}', '*')" title="How to install EverGuard Primerless TPO Cover Tape" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><span class="badge src">Streaming from YouTube for review; the show build needs the video file</span></div>` },
       { id: 'pull', n: 'Pull Test Video', vid: true, r: () => `<div class="vid"><div class="vph"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 12.5v15l12-7.5z" fill="currentColor"/></svg><b>Pull test video</b><span>Video to come from GAF</span></div></div>` }
     ] },
