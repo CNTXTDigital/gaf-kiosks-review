@@ -409,6 +409,23 @@ body.cmopen #review{left:calc((100% - 380px) / 2)}
 #attract.land .r{visibility:hidden}   /* the shake moves the red panel; keep the video area from peeking out at the top right */
 @keyframes thud{0%{transform:translateY(0)}15%{transform:translateY(18px)}32%{transform:translateY(-10px)}50%{transform:translate(4px,6px)}68%{transform:translate(-2px,-3px)}84%{transform:translateY(1px)}100%{transform:none}}
 
+/* ---------- Dec 10 review: project slideshow, gallery grid, left-column extras ---------- */
+.rm .phero.slides{bottom:0}
+.phero.slides img{opacity:0}
+.pgal{position:absolute;inset:0;overflow:hidden;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:8px;padding:8px;background:var(--bg)}
+.pgal button{border:0;padding:0;background:#000;overflow:hidden;position:relative}.pgal img{width:100%;height:100%;object-fit:cover;display:block;mix-blend-mode:normal}
+.lx{margin-top:34px}
+.lx .mcb{width:190px;margin:0}
+.logos{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 26px;margin-top:28px;align-items:center;justify-items:center}
+.logos img{max-width:100%;max-height:118px;object-fit:contain;mix-blend-mode:multiply}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:150px;gap:10px}.cgrid button{border:0;padding:0;background:#000;overflow:hidden}.cgrid img{width:100%;height:100%;object-fit:cover;display:block;mix-blend-mode:normal}
+.sysv{position:absolute;inset:0;padding:44px 52px;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+.sysv .ai{font-size:var(--m);color:var(--gray);margin-bottom:14px}.sysv .sk{font-size:var(--s);font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.04em}
+.sysv .at{font-size:var(--h3);font-weight:700;line-height:1.15;margin-bottom:18px}.sysv .at small{display:block;font-size:var(--m);font-weight:400;color:var(--gray);margin-top:4px}
+.sysv .sg{display:grid;grid-template-columns:1fr 1fr;gap:40px}.sysv .sn{font-size:var(--l);font-weight:700;line-height:1.25;margin-top:6px}.sysv .as{font-size:var(--m);line-height:1.42;color:var(--gray);margin-top:8px}
+.sysv .sl{border-left:6px solid var(--red);background:#fff;padding:12px 16px;margin-top:10px;display:flex;flex-direction:column;gap:4px}.sysv .sl b{font-size:var(--m)}.sysv .sl span{font-size:var(--s);color:var(--gray);line-height:1.35}
+.sysv .fn{margin-top:auto}
+
 #attract.intro .logo{left:220px;top:450px;height:180px}
 
 /* ---------- Sustainable panels ---------- */
@@ -421,6 +438,7 @@ body.cmopen #review{left:calc((100% - 380px) / 2)}
 .sdocs{margin-top:26px;border:3px solid var(--red);padding:18px 22px;display:flex;flex-direction:column;gap:8px}
 .sdocs p{font-size:var(--m);font-weight:700;color:var(--red)}.sdocs span{font-size:var(--s);font-weight:700;line-height:1.35}
 .hdr .home img{height:40px}
+.rm .phero.slides.wt{bottom:110px}
 #attract:not(.intro) .logo{height:64px}
 .rail .list.blist div,.rail .list div{line-height:1.35}
 </style>
@@ -479,19 +497,19 @@ const PROJ = {
 const S_PICK = {};
 const picker = (key, list, body) => { const i = S_PICK[key] || 0; return `<div style="position:absolute;inset:0;display:grid;grid-template-columns:460px 1fr;background:#fff"><div class="pick">${list.map(([t], k) => `<button data-pick="${key}=${k}" class="${k === i ? 'cur' : ''}"><i></i><span>${t}</span></button>`).join('')}</div><div style="position:relative;background:var(--bg);overflow:hidden">${body(list[i], i)}</div></div>`; };
 const projectMedia = p => `<button class="phero" data-lb="img/gal/${p.g}1.jpg" data-set="${p.g}|${p.n}" aria-label="${p.name} photos"><img src="${p.hero}" alt="${p.name}"></button><div class="thumbs">${Array.from({ length: p.n }, (_, k) => `img/gal/${p.g}${k + 1}.jpg`).slice(0, p.video ? 2 : 3).map((f, k, arr) => `<button data-lb="${f}" data-set="${p.g}|${p.n}" aria-label="${p.name} photo ${k + 1}"><img src="${f}" alt="">${k === arr.length - 1 && p.n > arr.length ? `<span class="plus">+${p.n - arr.length}</span>` : ''}</button>`).join('')}<button data-lb="${p.assembly}" class="more">Roof assembly</button>${p.video ? `<button data-lb="${p.video[0]}" class="more play">Video</button>` : ''}</div>`;
-const projectRail = p => `<p class="subhead">${p.name}</p><p style="margin-top:14px;font-size:var(--l);font-weight:700;color:var(--red)">${p.lead}</p><div style="display:flex;flex-direction:column;gap:14px;margin-top:16px">${p.copy.map(x => `<p style="font-size:var(--m);line-height:1.42;color:var(--gray)">${x}</p>`).join('')}</div>
+const projectRail = p => `<p class="subhead">${p.name}</p><p style="margin-top:14px;font-size:var(--l);font-weight:700;color:var(--red)">${p.lead || '${p.lead}'}</p><div style="display:flex;flex-direction:column;gap:14px;margin-top:16px">${p.copy.map(x => `<p style="font-size:var(--m);line-height:1.42;color:var(--gray)">${x}</p>`).join('')}</div>
   <div style="margin-top:12px"><p class="kicker" style="font-size:var(--m)">Materials used</p><div class="list" style="margin-top:12px;gap:10px">${p.mats.map(m => `<div style="font-size:var(--s)">${m}</div>`).join('')}</div></div>`;
 const lead = t => `<p style="margin-top:14px;font-size:var(--l);font-weight:700;color:var(--red)">${t}</p>`;
 const para = t => `<p style="margin-top:16px;font-size:var(--m);line-height:1.45;color:var(--gray)">${t}</p>`;
 const blist = xs => `<div class="list" style="margin-top:26px;font-size:var(--l)">${xs.map(x => `<div>${x}</div>`).join('')}</div>`;
+const vph = (t, sub) => `<div class="vid"><div class="vph"><svg viewBox="0 0 40 40" aria-hidden="true" style="width:72px"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 12.5v15l12-7.5z" fill="currentColor"/></svg><b style="font-size:var(--l)">${t}</b><span style="font-size:var(--m)">${sub}</span></div></div>`;
 const foot = t => `<p class="fn">${t}</p>`;
 const vid = (s, p, title, len) => `<div class="vid"><video src="${s}" poster="${p}" controls autoplay playsinline></video><div class="cap"><b>${title}</b><span>${len}</span></div></div>`;
 const bars = (title, rows, max, unit, note) => `<div class="chart"><p class="ct">${title}</p><div class="bars">${rows.map(([l, v, us]) => `<div class="r"><span>${l}</span><div class="t"><div class="f${us ? ' us' : ''}" style="width:${v / max * 100}%"><b>${v.toLocaleString()}${unit}</b></div></div></div>`).join('')}</div>${note ? `<p class="cn">${note}</p>` : ''}</div>`;
-const projMedia = p => `<button class="phero" data-lb="img/gal/${p.g}1.jpg" data-set="${p.g}|${p.n}" aria-label="${p.name} photos"><img src="${p.hero}" alt="${p.name}"></button><div class="thumbs">${Array.from({ length: p.n }, (_, k) => `img/gal/${p.g}${k + 1}.jpg`).slice(0, (p.video ? 1 : 2) + (p.assembly ? 0 : 1)).map((f, k, arr) => `<button data-lb="${f}" data-set="${p.g}|${p.n}" aria-label="${p.name} photo ${k + 1}"><img src="${f}" alt="">${k === arr.length - 1 && p.n > arr.length ? `<span class="plus">+${p.n - arr.length}</span>` : ''}</button>`).join('')}${p.assembly ? `<button data-lb="${p.assembly}" class="more">Roof assembly</button>` : ''}${p.video ? `<button data-lb="${p.video[0]}" class="more play">Video</button>` : ''}</div>`;
+const projMedia = p => `${slides(p).replace('phero slides', 'phero slides wt')}<div class="thumbs">${Array.from({ length: p.n }, (_, k) => `img/gal/${p.g}${k + 1}.jpg`).slice(0, (p.video ? 1 : 2) + (p.assembly ? 0 : 1)).map((f, k, arr) => `<button data-lb="${f}" data-set="${p.g}|${p.n}" aria-label="${p.name} photo ${k + 1}"><img src="${f}" alt="">${k === arr.length - 1 && p.n > arr.length ? `<span class="plus">+${p.n - arr.length}</span>` : ''}</button>`).join('')}${p.assembly ? `<button data-lb="${p.assembly}" class="more">Roof assembly</button>` : ''}${p.video ? `<button data-lb="${p.video[0]}" class="more play">Video</button>` : ''}</div>`;
 const projRail = p => `<p class="subhead">${p.name}</p>${lead(p.lead)}<div style="display:flex;flex-direction:column;gap:14px;margin-top:16px">${p.copy.map(x => `<p style="font-size:var(--m);line-height:1.42;color:var(--gray)">${x}</p>`).join('')}</div>
   <div style="margin-top:12px"><p class="kicker" style="font-size:var(--m)">${p.lh}</p><div class="list" style="margin-top:12px;gap:10px">${p.list.map(m => `<div style="font-size:var(--s)">${m}</div>`).join('')}</div></div>`;
 const docs = (f, alt) => docScroll([`img/doc/${f}.jpg`], alt);
-const vph = (t, s) => `<div class="vid"><div class="vph"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 12.5v15l12-7.5z" fill="currentColor"/></svg><b>${t}</b><span>${s}</span></div></div>`;
 const docsBlock = xs => `<div class="sdocs"><p>Sustainability documents</p>${xs.map(x => `<span>${x}</span>`).join('')}</div>`;
 const FT = 'Energy cost savings are not guaranteed and the amount of savings may vary based on climate zone, utility rates, radiative properties on roofing products, insulation levels, HVAC equipment efficiency and other factors.';
 const pnl = (t, body) => `<div class="pnl">${t ? `<p class="ct">${t}</p>` : ''}${body}</div>`;
@@ -559,6 +577,12 @@ const TOPICS = [
 ];
 
 const ZOOM = '<i class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></i>';
+
+const galFiles = p => Array.from({ length: p.n }, (_, k) => `img/gal/${p.g}${k + 1}.jpg`);
+const slides = p => { const n = p.n, d = 4, fr = galFiles(p), a = (100 / n * .18).toFixed(2), b = (100 / n).toFixed(2), c = (100 / n * 1.18).toFixed(2);
+  return `<style>@keyframes pf${n}{0%{opacity:0}${a}%{opacity:1}${b}%{opacity:1}${c}%{opacity:0}100%{opacity:0}}</style><button class="phero slides" data-lb="${fr[0]}" data-set="${p.g}|${n}" aria-label="${p.name} photos">${fr.map((f, k) => `<img src="${f}" alt="" style="animation:pf${n} ${n * d}s ${(k * d - d * .18).toFixed(2)}s infinite">`).join('')}</button>`; };
+const pgal = p => `<div class="pgal">${galFiles(p).slice(0, 16).map((f, k) => `<button data-lb="${f}" data-set="${p.g}|${p.n}" aria-label="${p.name} photo ${k + 1}"><img src="${f}" alt=""></button>`).join('')}</div>`;
+const passembly = p => `<button data-lb="${p.assembly}" class="accd" style="background:#fff"><img src="${p.assembly}" alt="${p.name} roof assembly">${ZOOM}</button>`;
 const docScroll = (pages, alt) => `<div class="dscroll">${pages.map((f, i) => `<button class="dpage" data-lb="${f}" aria-label="Enlarge ${alt}${pages.length > 1 ? ', page ' + (i + 1) : ''}"><img src="${f}" alt="${alt}${pages.length > 1 ? ', page ' + (i + 1) : ''}">${ZOOM}</button>`).join('')}</div>`;
 const BYID = Object.fromEntries(TOPICS.map(t => [t.id, t]));
 const DOCS = [['Product guide', 'EverGuard® TPO sustainable attributes'], ['Product guide', 'EverGuard® PVC sustainable attributes'], ['Product guide', 'Polyiso sustainable attributes'], ['Product listing', 'TCPP-free EnergyGuard™ NH Polyiso'], ['Product overview', 'Bright White Granules'], ['Product details', 'Products with Bright White Granules'], ['Video', 'Asphaltic Cool Roof-Rated Products'], ['Product guide', 'Roof Coatings and StreetBond® sustainable attributes'], ['Product guide', 'Green Building Rating Systems (GAF Spec Advisor)'], ['Rating system', 'LEED'], ['Rating system', 'Living Building Challenge'], ['Rating system', 'WELL Building Certification'], ['Guide', 'GAF Commercial Guide to Sustainable Buildings'], ['Guide', 'Recycled materials'], ['Program', 'Single-ply roof recycling'], ['Project profile', 'Stanley Center for Peace and Security'], ['Project profile', '10 World Trade'], ['Project profile', 'Orland Park Sportsplex'], ['Project profile', 'GAF Cool Communities: Pacoima']];
@@ -588,14 +612,14 @@ function rTopic(t) {
   const v = t.views.find(x => x.id === S.view[t.id]) || t.views[0];
   return header(t.id) + `<div class="topic"><div class="lcol fade">
     <p class="label">${t.label.replace(/(\w+-\w+)/g, '<span style="white-space:nowrap">$1</span>')}</p><h1 class="state" style="margin-top:0">${t.head}</h1>${t.detail ? `<p class="detail" style="margin-top:10px">${t.detail}</p>` : ''}
-    ${t.views.length > 1 ? `<div class="sub">${t.views.map(x => `<button data-view="${x.id}" class="${x === v ? 'cur' : ''}"><i></i><span>${x.n}</span>${x.vid ? PLAY : `${x.k ? `<span class="k">${x.k}</span>` : ''}<svg class="chev" viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3"/></svg>`}</button>`).join('')}</div>` : ''}
+    ${t.views.length > 1 ? `<div class="sub">${t.views.map(x => `<button data-view="${x.id}" class="${x === v ? 'cur' : ''}"><i></i><span>${x.n}</span>${x.vid ? PLAY : `${x.k ? `<span class="k">${x.k}</span>` : ''}<svg class="chev" viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3"/></svg>`}</button>`).join('')}</div>` : ''}${t.left ? `<div class="lx">${t.left}</div>` : ''}
     ${t.noTake ? '' : `<div class="ctas">${v.brochure ? `<button class="tk qc" data-act="brochure" data-t="${t.id}">${v.brochure.qr ? `<img src="${v.brochure.qr}" alt="QR code for the ${v.brochure.title}">` : `<i class="qph">QR</i>`}<span>${v.brochure.label}<small>${v.brochure.qr ? 'Tap to scan with your phone' : 'Tap for details'}</small></span></button>` : ''}</div>`}</div>
     <div class="rcol fade" style="animation-delay:.08s${v.bleed ? ';overflow:visible;background:#fff' : ''}">${v.rail ? `<div class="railwrap"${v.railW ? ` style="grid-template-columns:1fr ${v.railW}px"` : ''}><div class="rm">${v.r()}</div><aside class="rail">${v.rail()}</aside></div>` : v.r()}</div></div>`;
 }
 function rHome() {
   return header() + `
-    <div class="grid">${TOPICS.map((t, i) => `<button class="card fade" data-go="${t.id}" style="animation-delay:${i * .05}s;position:relative"><span class="ph">${t.isNew ? '<span class="new">New</span>' : ''}<img src="${t.card}" alt=""></span>
-    <span class="tx"><span class="p">${t.cardP || t.label}</span><h3>${t.head.replace(/(\S+-\S+)/g, '<span style="white-space:nowrap">$1</span>')}</h3><span class="go"><b>${(t.cta || 'See how').replace(/ (\S+)$/, '&nbsp;$1')}&nbsp;→</b></span></span></button>`).join('')}</div>`;
+    <div class="grid">${TOPICS.map((t, i) => `<button class="card fade" data-go="${t.id}" style="animation-delay:${i * .05}s;position:relative"><span class="ph">${t.isNew ? '<span class="new">New</span>' : ''}<img src="${t.card}" alt=""${t.cardFit ? ' style="object-fit:contain;background:#fff;padding:14px"' : ''}></span>
+    <span class="tx"><span class="p">${t.cardP || t.label}</span><h3>${(t.cardHead || t.head).replace(/(\S+-\S+)/g, '<span style="white-space:nowrap">$1</span>')}</h3><span class="go"><b>${(t.cta || 'See how').replace(/ (\S+)$/, '&nbsp;$1')}&nbsp;→</b></span></span></button>`).join('')}</div>`;
 }
 function rDocs() {
   const n = S.docs.length;

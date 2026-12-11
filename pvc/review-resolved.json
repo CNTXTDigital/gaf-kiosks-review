@@ -1,4 +1,26 @@
 {
-  "about": "Notes from Context Digital on review comments that have been actioned. Keyed by comment id.",
-  "resolved": {}
+ "about": "Notes from Context Digital on review comments that have been actioned. Keyed by comment id.",
+ "resolved": {
+  "mxhpthp02dcw": "Tab renamed \"What is PVC\". (The 2026 kiosk used \"What is PVC KEE?\"; say if you prefer that.)",
+  "mxhpvxbsfwas": "Menu is now Benefits & Features, Attachment Methods and Learn More. Attachment Methods moved here from Installation, with sharp drawings taken from the 2026 source file.",
+  "mxhpwlbvmvso": "Headline replaced with your new line; nav and eyebrow use EverGuard® PVC.",
+  "mxhpylcut1ik": "Eyebrow reads EverGuard® PVC KEE; headline replaced with your new line.",
+  "mxhq0cdg4us0": "Added \"Get the PVC brochure\" QR (links to the EverGuard PVC brochure PDF) on the KEE and EverGuard PVC views.",
+  "mxhqa9uorcwp": "Tab renamed \"Accelerated Weathering\".",
+  "mxhqdy5cqt83": "Tabs now match the 2026 names: Accelerated Weathering, Outdoor Exposure, Chemical Resistance Improvement, Now Third Party Validated to Meet ASTM D4434 Type IV.",
+  "mxhqg1zqekob": "Added a \"Learn More\" video tab with a play icon. Placeholder until you send the link.",
+  "mxhr0uv88d5c": "Nav renamed \"Project Profile\".",
+  "mxhr1qnn7cch": "Headline is now \"Savannah Convention Center\"; eyebrow reads Project Profile.",
+  "mxhr2550blv6": "Done: headline is \"Savannah Convention Center\". The menu card keeps your new line.",
+  "mxhr2hgyzbi7": "Overview, Image Gallery, Roof Assembly and Video are now tabs on the left. The overview photos also flip through automatically.",
+  "mxhr4h0q0ydy": "Renamed \"Stocking Locations\".",
+  "mxhr5vbzdhsn": "Plant photos are now a larger 2 × 3 grid, sharper versions from the 2026 source file. Tap any photo to page through them.",
+  "mxhr91kxvtac": "Testing card now uses a roof photo instead of the cropped test samples.",
+  "mxhrbl9kgx3u": "Installation card now shows the whole accessory drawing, numbers included.",
+  "mxi67j6mnbdd": "Eyebrow changed to \"Performance & Weathering Testing\".",
+  "mxi6cto5sp4b": "All six headlines changed to your new lines (cards and pages).",
+  "mxi6eack4mkp": "Mission Critical logo moved to the left column, under the menu.",
+  "mxi6ffey24a0": "QR now links to the data center brochure PDF.",
+  "mxi6hzhbozfu": "Menu added: Focused Guarantee and System Solutions. System Solutions has the four challenges from the gaf.com chart (recommended system, layers, guarantee term)."
+ }
 }
