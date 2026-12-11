@@ -349,6 +349,13 @@ body.cmopen #review{left:calc((100% - 380px) / 2)}
 .lcol .label,.lcol.bigl .label{font-size:28px!important;line-height:1.25;letter-spacing:0;margin:0 0 18px!important;font-weight:700;color:var(--red)}
 .lcol .label+h1{margin-top:0}
 .lcol h1.state+.detail{margin-top:24px!important}
+.lnup{position:absolute;inset:0;padding:66px 40px 28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;background:var(--bg)}
+.lnup .lc{display:flex;flex-direction:column;gap:14px;min-height:0}
+.lnup h5{margin:0;color:#fff;font-size:16px;font-weight:700;line-height:1.2;padding:7px 12px}
+.lnup .lp{display:grid;grid-template-columns:50px 1fr;gap:12px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.lnup .lp img{width:50px;height:56px;object-fit:contain;mix-blend-mode:multiply}
+.lnup .lp b{display:block;font-size:15.5px;line-height:1.2}
+.lnup .lp span{display:block;font-size:13.5px;line-height:1.28;color:var(--gray);margin-top:2px}
 .asmv{position:absolute;inset:66px 48px 48px;background:#fff;padding:36px 44px 40px;display:flex;flex-direction:column;align-items:center;gap:30px;box-shadow:0 10px 40px rgba(16,24,32,.1)}
 .asmv img{flex:1;min-height:0;width:100%;object-fit:contain;mix-blend-mode:multiply}
 .asmv ol{list-style:none;margin:0;padding:0;width:100%;display:flex;flex-direction:column;gap:6px}
@@ -453,6 +460,18 @@ const projectMedia = p => `<button class="phero" data-lb="img/gal/${p.g}1.jpg" d
 const projectRail = p => `<p class="subhead">${p.name}</p><div style="display:flex;flex-direction:column;gap:14px">${p.copy.map(x => `<p style="font-size:var(--m);line-height:1.42;color:var(--gray)">${x}</p>`).join('')}</div>
   <div style="margin-top:12px"><p class="kicker" style="font-size:var(--m)">Materials used</p><div class="list" style="margin-top:12px;gap:10px">${p.mats.map(m => `<div style="font-size:var(--s)">${m}</div>`).join('')}</div>${p.extra ? `<img src="${p.extra}" alt="Orland Park accolades: thermal emittance, solar reflectivity and SRI" style="width:100%;margin-top:32px;display:block">` : ''}</div>`;
 
+
+// Product lineup rebuilt as live text from the 2026 GAF Roof Coatings lineup sheet (img/lineup.jpg)
+const LINEUP = [
+  [['Premium Acrylic HydroStop® Liquid Coatings', '#013871', [['premium-top', 'GAF Premium Acrylic HydroStop® Top Coat', 'Water-based top coat for the Premium Acrylic HydroStop® System, with GAF Premium Fabric'], ['premium-base', 'GAF Premium Acrylic HydroStop® Base Coat', 'Water-based acrylic base coat used with GAF Premium Fabric in the same system']]],
+   ['Acrylic Protective Coatings', '#D9532B', [['acrylic-top', 'GAF Acrylic Top Coat', 'Elastomeric acrylic coating'], ['acrylic-base', 'GAF Acrylic Base Coat', 'Combine with GAF Acrylic Top Coat for an elastomeric, monolithic membrane'], ['high-tensile', 'GAF High Tensile Acrylic Top Coat', 'High-tensile emulsion polymers and reinforcing pigments for durability'], ['wob', 'GAF WOB Acrylic TopCoat®', 'Water-based, biocide-free acrylic. Meets NSF P151 for rainwater catchment'], ['quickset', 'GAF QuickSet Acrylic Top Coat', 'Wash-off resistance from light rain or dew in 30 minutes']]],
+   ['Silicone Protective Coatings', '#1B6F62', [['high-solids', 'GAF High Solids Silicone Roof Coating', 'A high-solids, low-VOC, moisture-cure silicone coating'], ['unisil', 'GAF Unisil Silicone Roof Coating', 'A low-solids, solvent-based silicone coating']]]],
+  [['GAF Sealants', '#8E8F91', [['repairpro', 'GAF RepairPro Trowel-Grade Sealant', 'Solvent-based elastomeric sealant; can be used for emergency leak repairs'], ['silicone-mastic', 'GAF Silicone Mastic', 'A thick, brush-grade, high-build silicone sealant'], ['silicone-fibered', 'GAF Silicone Fibered Sealant', 'Fiber-reinforced, high-build, non-sagging vertical grade sealant'], ['brush-flashing', 'GAF Premium Brush-Grade Acrylic Flashing', 'Fills gaps, alligatoring and low-lying areas. Flexible, no plasticizers']]],
+   ['Specialty', '#5F2780', [['kymax', 'GAF Kymax™ Coating', 'Performance of traditional KYNAR® PVDF coatings, with exceptional UV and color stability'], ['traffic-coat', 'GAF Traffic Coat Pedestrian Surface Coating', 'Water-based acrylic with an epoxy additive for abrasion resistance'], ['sky-lite', 'GAF Sky-Lite Clear SEBS Coating', 'Clear rubber sealer for weathered fiberglass and plastic skylights'], ['barrierguard', 'GAF BarrierGuard® Surface Coating', 'Polymer-modified cement that helps GAF coatings adhere to masonry and concrete'], ['surface-seal', 'GAF Surface Seal SB Thermoplastic Rubber Coating', 'Sprayable, solvent-based coating that cures to a seamless rubber membrane']]]],
+  [['GAF Primers and Cleaners', '#C55A15', [['epdm-activator', 'GAF EPDM Activator', 'Water-based, rinsable primer for rubber (EPDM) roofs'], ['cleaning', 'GAF Cleaning Concentrate', 'Water-based cleaner and degreaser for most surfaces and substrates'], ['metal-primer', 'GAF Metal Roof Primer', 'Premium exterior acrylic latex primer for metal substrates'], ['tpo-red', 'GAF TPO Red Primer', 'Solvent-based thermoplastic primer for TPO'], ['bonding', 'GAF Bonding Primer PART A & B', 'Two-part, quick-drying epoxy primer/sealer for porous substrates'], ['epoxy', 'GAF Epoxy Primer', 'Single-component epoxy primer/sealer for porous substrates'], ['multi-purpose', 'GAF Multi-Purpose Primer PART A & B', 'Two-part, water-based primer for silicone, acrylic, polyurethane and butyl coatings'], ['bleed-block', 'GAF Bleed-Block Asphalt Primer', 'Acrylic primer that blocks asphalt bleed under GAF High Solids Silicone'], ['unibase', 'GAF UniBase Primer', 'Penetrating primer that improves adhesion of acrylic top coats']]],
+   ['Wall', '#E9A825', [['flexcoat', 'GAF FlexCoat® Wall Coating', 'Tinted advanced acrylic elastomer to waterproof exterior vertical surfaces'], ['canyon-tone', 'GAF Canyon Tone Stain®', 'Tinted water-based acrylic sealer that repels water from walls. Also in clear']]]]
+];
+const lineup = () => `<div class="lnup">${LINEUP.map(col => `<div class="lc">${col.map(([t, c, xs]) => `<section><h5 style="background:${c}">${t}</h5>${xs.map(([k, n, d]) => `<div class="lp"><img src="img/prod/${k}.jpg" alt=""><div><b>${n}</b><span>${d}</span></div></div>`).join('')}</section>`).join('')}</div>`).join('')}</div>`;
 const TOPICS = [
   { id: 'clear', cta: 'Learn about Ultra Clear', nav: 'Ultra Clear', label: 'GAF Ultra Clear SEBS Roof Sealant', card: 'img/feat-ultraclear.jpg', isNew: true,
     head: 'What if your roof repairs could perform and look better?', detail: '<b style="color:var(--red)">A repair you can barely see.</b><span class="ulst"><span>Durable and high-performance sealing</span><span>Crystal-clear, non-yellowing finish</span><span>Seals seams, vents, flashings, gutters &amp; hail damage</span><span>Blends seamlessly with any surface</span></span>', docs: [0],
@@ -477,8 +496,9 @@ const TOPICS = [
       { id: 'asm', n: 'Common Roof Coatings Assemblies', orig: 'img/asm-premium-hydrostop-roof-system.jpg', r: () => picker('asm', ASM, a => `<div class="asmv"><img src="img/asm-art-${a[1]}.jpg" alt="${a[0]} assembly"><ol>${a[2].map((x, k) => `<li><i>${k + 1}</i><span>${x}</span></li>`).join('')}</ol></div>`) }
     ] },
   { id: 'lineup', cta: 'View the product lineup', nav: 'Product Lineup', label: 'Liquid Applied Roof Systems', card: 'img/cat-silicone.jpg', cardP: 'Every GAF coating, sealant and primer',
-    head: 'GAF Roof Coatings Product Lineup', detail: '', docs: [10],
-    views: [{ id: 'l', n: 'GAF Roof Coatings Product Lineup', orig: 'img/lineup.jpg', r: () => docScroll(['img/lineup.jpg'], 'GAF Roof Coatings product lineup') }] }
+    cardHead: 'GAF Roof Coatings Product Lineup',
+    head: 'Find the GAF liquid solution for your roof', detail: 'GAF Coatings is building our liquid-applied roofing line around the needs of your business. Whatever your next project, you can find the high-quality roof coating you need right here.', docs: [10],
+    views: [{ id: 'l', n: 'GAF Roof Coatings Product Lineup', orig: 'img/lineup.jpg', r: () => lineup() }] }
 ];
 const ZOOM = '<i class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span>Tap to enlarge</span></i>';
 // Dec 10: one clear "Tap to enlarge" label pinned to the visible panel (the per-page icon scrolled out of view)
