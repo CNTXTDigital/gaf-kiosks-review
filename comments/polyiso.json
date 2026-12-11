@@ -1,6 +1,6 @@
 {
   "kiosk": "polyiso",
-  "updated": "2026-12-11T03:08:52.957Z",
+  "updated": "2026-12-11T03:10:15.979Z",
   "comments": [
     {
       "id": "mxi6xximqyxo",
@@ -118,6 +118,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-11T03:08:52.780Z"
+    },
+    {
+      "id": "mxierhqr5d8v",
+      "screen": "boards:line",
+      "label": "Cover Boards › The Lineup",
+      "x": 1430,
+      "y": 466,
+      "text": "For this whole section, move the content on the right side to maximize. Top \"high\" statement to the bottom",
+      "author": "Robert Abbott",
+      "t": "2026-12-11T03:10:15.699Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-11T03:10:15.799Z"
     }
   ]
 }
