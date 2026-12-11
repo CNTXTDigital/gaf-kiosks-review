@@ -434,6 +434,8 @@ body.cmopen #review{left:calc((100% - 380px) / 2)}
 .zoom{font-style:normal;position:absolute;right:24px;bottom:24px;width:auto!important;height:64px!important;padding:0 28px 0 22px;border-radius:32px!important;gap:12px;background:var(--red)!important;color:#fff!important;font-size:var(--m);font-weight:700;white-space:nowrap;box-shadow:0 6px 18px rgba(16,24,32,.28)!important;display:flex!important;align-items:center;pointer-events:none}
 .zoom svg{width:30px;height:30px;flex:none}
 .zoom.zfix{position:absolute;left:50%;right:auto!important;bottom:36px;top:auto;transform:translateX(-50%);z-index:4}
+.rail .list.lg div{font-size:var(--l);line-height:1.36}
+.rail .list.lg{gap:20px}
 </style>
 </head>
 <body>
@@ -481,7 +483,7 @@ const projectRail = p => `<p style="font-size:var(--h2);line-height:1.12;font-we
   <div style="margin-top:16px"><p class="kicker" style="font-size:var(--l)">Materials used</p><div class="list" style="margin-top:12px;gap:10px">${p.mats.map(m => `<div style="font-size:${p.small ? 'var(--s)' : 'var(--m)'}">${m}</div>`).join('')}</div></div>`;
 const lead = t => `<p style="margin-top:14px;font-size:var(--l);font-weight:700;color:var(--red)">${t}</p>`;
 const para = t => `<p style="margin-top:16px;font-size:var(--m);line-height:1.45;color:var(--gray)">${t}</p>`;
-const blist = xs => `<div class="list" style="margin-top:26px;font-size:var(--l)">${xs.map(x => `<div>${x}</div>`).join('')}</div>`;
+const blist = xs => `<div class="list lg" style="margin-top:26px">${xs.map(x => `<div>${x}</div>`).join('')}</div>`;
 const vph = (t, sub) => `<div class="vid"><div class="vph"><svg viewBox="0 0 40 40" aria-hidden="true" style="width:72px"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 12.5v15l12-7.5z" fill="currentColor"/></svg><b style="font-size:var(--l)">${t}</b><span style="font-size:var(--m)">${sub}</span></div></div>`;
 const foot = t => `<p class="fn">${t}</p>`;
 const vid = (s, p, title, len) => `<div class="vid"><video src="${s}" poster="${p}" controls autoplay playsinline></video><div class="cap"><b>${title}</b><span>${len}</span></div></div>`;
@@ -503,7 +505,7 @@ const TOPICS = [
     views: [
       { id: 'why', n: 'What is PVC KEE?', brochure: { label: 'Get the PVC brochure', title: 'EverGuard® PVC brochure', url: 'https://www.gaf.com/en-us/document-library/documents/brochures-&-literature/everguard-pvc-brochure-comeg416.pdf', qr: 'img/qr-pvc-brochure.png' }, orig: 'img/orig/pvcWhyKee-2.jpg', railW: 680,
         r: () => `<img src="img/kee-photo.jpg" alt="Rolls of EverGuard PVC on a roof with a crane behind">`,
-        rail: () => `<div><p class="subhead">PVC benefits, plus</p>${lead('A solid plasticizer, not a liquid.')}${para('KEE (Ketone Ethylene Ester, aka Dow ELVALOY™ KEE) is a highly flexible polymer used as a plasticizer. Unlike the liquid plasticizers used in traditional PVC, KEE is a solid.')}${blist(['<b>Cold-weather flexibility.</b> Improved flexibility when temperatures drop.', '<b>Long-term weathering.</b> Performance that lasts over the life of the roof.', '<b>Chemical resistance.</b> Increased resistance to chemicals, grease, and jet fuel.*', '<b>Longer guarantees.</b> Eligible for GAF guarantee coverage up to 5 years longer than similar systems using standard PVC.'])}${foot('*GAF warranties and guarantees do not provide coverage against chemical exposure or exposure to grease, animal fats, and jet fuel.')}</div>` },
+        rail: () => `<div><p class="subhead">PVC benefits, plus</p>${lead('A plasticizer that stays put.')}${para('KEE (Ketone Ethylene Ester, aka Dow® ELVALOY™ KEE) is a solid plasticizer. Standard PVC uses liquid plasticizers that can migrate out of the membrane over time. KEE stays in, so the roof keeps its flexibility, UV resistance and thermal stability.')}${blist(['<b>Cold-weather flexibility.</b> Stays flexible when temperatures drop.', '<b>Long-term weathering.</b> UV resistance and thermal stability over the life of the roof.', '<b>Chemical resistance.</b> Resists chemicals, grease and jet fuel.*', '<b>Longer guarantees.</b> Up to 5 years more GAF guarantee coverage than similar systems using standard PVC.'])}${foot('*GAF warranties and guarantees do not provide coverage against chemical exposure or exposure to grease, animal fats, and jet fuel.')}</div>` },
       { id: 'film', n: 'Standard PVC vs PVC KEE Video', vid: true, brochure: { label: 'Get the PVC brochure', title: 'EverGuard® PVC brochure', url: 'https://www.gaf.com/en-us/document-library/documents/brochures-&-literature/everguard-pvc-brochure-comeg416.pdf', qr: 'img/qr-pvc-brochure.png' },  orig: 'img/poster-roofing-right.jpg', r: () => vid('vid/pvc-roofing-right.mp4', 'img/poster-roofing-right.jpg', 'Roofing It Right: Standard PVC vs PVC KEE', '2:41') }
     ] },
   { id: 'about', cta: 'See the benefits', nav: 'EverGuard PVC', label: 'EverGuard® PVC', card: 'img/about-photo.jpg',
