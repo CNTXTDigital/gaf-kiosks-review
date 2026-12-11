@@ -447,6 +447,13 @@ body.cmopen #review{left:calc((100% - 380px) / 2)}
 .attv.sv img{flex:1;min-height:0;max-height:none;margin-top:0}.attv.sv .at{font-size:var(--h2)}.attv.sv .as{font-size:var(--l);line-height:1.42}.attv .fn{margin-top:auto;padding-top:14px;border-top:2px solid var(--line)}
 .attv.bv{gap:22px;justify-content:center}.attv.bv .fn{position:absolute;left:56px;right:56px;bottom:40px}.attv.bv .at{font-size:var(--h2);line-height:1.15}.attv.bv .bpsi{margin-top:0}.attv.bv .bpsi b{font-size:104px;line-height:1.05}.attv.bv .bpsi span{font-size:var(--l)}.attv.bv .as{font-size:var(--h3);line-height:1.35;color:var(--ink)}.attv.bv img{flex:1;min-height:0;max-height:none;margin-top:0;object-fit:contain}
 .rail .pimg.asm{height:430px;background:transparent;margin-top:26px}.rail .pimg.asm img{width:100%;height:100%;object-fit:contain;mix-blend-mode:normal}
+
+.btab{width:100%;border-collapse:collapse;font-size:var(--m)}
+.btab th{text-align:left;font-size:var(--s);font-weight:700;color:var(--gray);text-transform:uppercase;letter-spacing:.03em;padding:0 16px 12px 0;border-bottom:3px solid var(--ink)}
+.btab td{padding:11px 16px 11px 0;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.3;color:var(--gray)}
+.btab td b{color:var(--ink);font-size:var(--l)}.btab td.n{color:var(--red);font-weight:700;white-space:nowrap}
+.btab tr.grp td{padding-top:20px;font-size:var(--s);font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.04em;border-bottom:2px solid var(--red)}
+.btab th:nth-child(1){width:24%}.btab th:nth-child(2){width:22%}.btab th:nth-child(3){width:9%}.btab th:nth-child(4){width:11%}
 </style>
 </head>
 <body>
@@ -507,14 +514,16 @@ const SAVE = [
   ['Pre-Cut Sumps', 'img/p-sumps.jpg', 'Drive water inward to the lowest point of slope, with circle marks to guide cutting the center to access the drain. Available in EnergyGuard™ Ultra Tapered 25 psi only.'],
   ['4′ × 8′ Tapered Panels', 'img/p-panels.jpg', 'Save on labor and decrease the required number of boards and cuts by using 4′ × 8′ rather than 4′ × 4′ EnergyGuard™ Tapered panels. For field-fabricated crickets, request 4′ × 8′ Q panels.']
 ];
-const BOARDS = [
-  ['EnergyGuard™ HD and HD Plus', '80–109 and 110–139 psi', 'High-density polyiso bonded to coated glass facers (CGF). 11 and 13 lb per board.'],
-  ['EnergyGuard™ HD-MA', '80–109 psi', 'For mechanically attached systems only. Economical, with glass-reinforced facers (GRF).'],
-  ['EnergyGuard™ HD Barrier', '80–109 psi', 'For direct-to-combustible-deck applications. CGF facers.'],
-  ['EnergyGuard™ Ultra HD Composite', '80–109 psi', 'HD and Ultra polyiso in one board, for faster installs and less adhesive.'],
-  ['EnergyGuard™ NH HD and NH HD Plus', '80–109 and 110–139 psi', 'TCPP-free, non-halogenated. CGF facers.'],
-  ['EnergyGuard™ NH HD Barrier', '80–109 psi', 'TCPP-free, for direct-to-combustible decks.']
+const BOARDS = [   // [name, psi, facers, weight, use, NH] from the 2026 overview screen
+  ['HD and HD Plus', '80–109 / 110–139 psi', 'CGF', '11 / 13 lb', 'High-density cover board', 0],
+  ['HD-MA', '80–109 psi', 'GRF', '', 'Mechanically attached systems only. Economical option', 0],
+  ['HD Barrier', '80–109 psi', 'CGF', '', 'Direct-to-combustible deck applications', 0],
+  ['Ultra HD Composite', '80–109 psi', 'CGF', '', 'Combines HD iso with Ultra iso for faster installation. Saves on adhesives', 0],
+  ['NH HD', '80–109 psi', 'CGF', '11 lb', 'High-density cover board', 1],
+  ['NH HD Plus', '110–139 psi', 'CGF', '13 lb', 'High-density cover board, higher strength', 1],
+  ['NH HD Barrier', '80–109 psi', 'CGF', '', 'Direct-to-combustible deck applications', 1]
 ];
+const brow = b => `<tr><td><b>${b[0]}</b></td><td class="n">${b[1]}</td><td>${b[2]}</td><td>${b[3] || '—'}</td><td>${b[4]}</td></tr>`;
 const pnl = (t, body) => `<div class="pnl">${t ? `<p class="ct">${t}</p>` : ''}${body}</div>`;
 const prow = (a, b) => `<div class="prow"><b>${a}</b><span>${b}</span></div>`;
 const stat = (a, b) => `<div class="pstat"><b>${a}</b><span>${b}</span></div>`;
@@ -564,8 +573,9 @@ const TOPICS = [
   { id: 'boards', cta: 'Compare cover boards', nav: 'Cover Boards', label: 'High-Density Cover Boards', card: 'img/hd-photo.jpg', cardP: 'High-Density Cover Boards',
     head: 'Match the right high-density cover board to any spec or budget', detail: '', docs: [9, 10],
     views: [
-      { id: 'line', n: 'The Lineup', k: '6', orig: 'img/orig/hdcb_overview.jpg',
-        r: () => picker('boards', BOARDS, a => `<div class="attv bv"><p class="at">${a[0]}</p><div class="bpsi"><b>${a[1].split(' and ').map(x => `<i style="white-space:nowrap;font-style:normal">${x}</i>`).join(' and ')}</b><span>compressive strength</span></div><p class="as">${a[2]}</p><p class="fn">High-density polyiso cover boards, matched to price, performance and labor.</p></div>`) },
+      { id: 'line', n: 'The Lineup', orig: 'img/orig/hdcb_overview.jpg',
+        r: () => pnl('High-density polyiso cover board solutions to fit your specifications in terms of price, performance and labor savings.', `<table class="btab"><thead><tr><th>Board</th><th>Compressive strength</th><th>Facers</th><th>Weight</th><th>Best for</th></tr></thead>
+          <tbody><tr class="grp"><td colspan="5">EnergyGuard™</td></tr>${BOARDS.filter(b => !b[5]).map(brow).join('')}<tr class="grp"><td colspan="5">EnergyGuard™ NH: TCPP-free, non-halogenated formulation</td></tr>${BOARDS.filter(b => b[5]).map(brow).join('')}</tbody></table>`) },
       { id: 'hdma', n: 'Spotlight: HD-MA', orig: 'img/orig/hdma_board-new.jpg', railW: 760,
         r: () => `<img src="img/hdma-hero.jpg" alt="Worker on a rope installing EnergyGuard HD-MA cover board">`,
         rail: () => `<div><p class="subhead">EnergyGuard™ HD-MA</p>${lead('Lighter than gypsum.')}${para('A polyiso cover board for mechanically attached roofs: easier to carry, cut and place.')}<div class="pstats two" style="margin-top:26px">${stat('½″', 'thick')}${stat('R-2.5', 'per board')}${stat('80–109', 'psi')}${stat('GRF', 'facers')}</div><button data-lb="img/hdma-assembly-xd.jpg" class="pimg asm"><img src="img/hdma-assembly.png" alt="HD-MA roof assembly">${ZOOM}</button></div>` }
