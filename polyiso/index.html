@@ -481,6 +481,20 @@ body.cmopen #review{left:calc((100% - 380px) / 2)}
 .otp .stab caption{text-align:left;font-weight:700;padding-bottom:6px}
 .otp .stab th,.otp .stab td{border-bottom:1px solid var(--line);padding:6px 10px 6px 0;text-align:left}
 .otp .stab th{border-bottom:2px solid var(--ink)}
+
+.pnl.fl{gap:22px;padding:52px 64px 44px}
+.fl .flh{font-size:var(--h2);font-weight:700;color:var(--red);line-height:1.1}
+.fl .fls{font-size:var(--l);line-height:1.4;color:var(--gray);max-width:1080px}
+.fl .flc{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:end}
+.fst{display:flex;flex-direction:column}.fstk{display:flex;flex-direction:column;border:2px solid var(--ink);width:100%}
+.fly{display:flex;align-items:center;padding:0 16px;border-top:1px solid rgba(16,24,32,.35);font-size:var(--s);font-weight:700;color:var(--ink);overflow:hidden}
+.fly:first-child{border-top:0}.fly span{white-space:nowrap}
+.fly.p{background:#EFE6CF}.fly.t{background:repeating-linear-gradient(-12deg,#E6D7B2 0 10px,#EFE6CF 10px 20px)}.fly.g{background:#B9BEC4;color:var(--ink)}
+.fly.c{background:linear-gradient(#C9A878 0 14px,#EFE6CF 14px)}.fly.c span{margin-top:14px}
+.fst .ft{font-size:var(--l);font-weight:700;margin-top:14px}.fst .fsub{font-size:var(--m);color:var(--gray);margin-top:2px}
+.fst.win .ft{color:var(--red)}.fst.win .fstk{border-color:var(--red);border-width:3px}
+.fl .flb{align-self:flex-start;border:0;background:none;padding:0;height:64px}
+.fl .flb .zoom{position:static;transform:none}
 </style>
 </head>
 <body>
@@ -552,6 +566,7 @@ const BOARDS = [   // [name, psi, facers, weight, use, NH] from the 2026 overvie
   ['NH HD Barrier', '80–109 psi', 'CGF', '', 'Direct-to-combustible deck applications', 1]
 ];
 const brow = b => `<tr><td><b>${b[0]}</b></td><td class="n">${b[1]}</td><td>${b[2]}</td><td>${b[3] || '—'}</td><td>${b[4]}</td></tr>`;
+const flStack = (t, sub, layers, win) => `<div class="fst${win ? ' win' : ''}"><div class="fstk">${layers.map(([n, h, k]) => `<div class="fly ${k}" style="height:${Math.max(h * 26, 36)}px"><span>${n}</span></div>`).join('')}</div><p class="ft">${t}</p><p class="fsub">${sub}</p></div>`;
 const pnl = (t, body) => `<div class="pnl">${t ? `<p class="ct">${t}</p>` : ''}${body}</div>`;
 const prow = (a, b) => `<div class="prow"><b>${a}</b><span>${b}</span></div>`;
 const stat = (a, b) => `<div class="pstat"><b>${a}</b><span>${b}</span></div>`;
@@ -593,8 +608,12 @@ const TOPICS = [
       { id: 'label', n: 'Load and Label by Area', orig: 'img/orig/taperedProducts1-1.jpg', railW: 600,
         r: () => `<div class="pnl" style="display:grid;grid-template-rows:1fr 1fr;gap:28px"><button data-lb="img/s-label.jpg" class="pimg"><img src="img/s-label.jpg" alt="Tapered bundles labeled by roof area">${ZOOM}</button><button data-lb="img/s-diagram.jpg" class="pimg"><img src="img/s-diagram.jpg" alt="Tapered loading diagram">${ZOOM}</button></div>`,
         rail: () => `<div><p class="subhead">Tapered Load and Label</p>${lead('Sort, stage and install faster.')}${para('Maximize efficiency when you sort, unload, stage and install polyiso bundles. Tapered panel bundles can ship flat and pre-labeled by roof area, so mixed bundles are labeled for ease of sorting.')}${blist(['<b>Roof area labeling.</b> Contact the Tapered Design Group for more information.', '<b>Loading diagrams.</b> Comprehensive diagrams to help increase efficiency in staging and offloading, available on request.'])}</div>` },
-      { id: 'panels', n: '33% Fewer Panels', orig: 'img/orig/taperedProducts2-1.jpg',
-        r: () => pnl('Ultra HD Composite polyiso vs a gypsum overlay', `<div class="pstats">${stat('33%', 'fewer panels installed')}${stat('3', 'fewer adhesive applications')}${stat('½″', 'reduction in overall thickness')}${stat('30%', 'less labor')}</div><button data-lb="img/coverboard-compare.jpg" class="pimg" style="flex:1"><img src="img/coverboard-compare.jpg" alt="Tapered layouts compared: gypsum overlay vs Ultra HD Composite">${ZOOM}</button>`) },
+      { id: 'panels', n: 'Fewer Layers', orig: 'img/orig/taperedProducts2-1.jpg',
+        r: () => `<div class="pnl fl"><p class="flh">Same taper, fewer layers.</p><p class="fls">Design the taper around EnergyGuard™ Ultra HD Composite, insulation and high-density cover board bonded in one panel, instead of polyiso plus a separate ½″ gypsum overlay.</p>
+          <div class="flc">${flStack('Polyiso + ½″ gypsum overlay', '7 pieces at the high point · 14.0″', [['½″ gypsum overlay', .5, 'g'], ['Tapered polyiso', 1, 't'], ['2.0″ polyiso', 2, 'p'], ['2.0″ polyiso', 2, 'p'], ['2.0″ polyiso', 2, 'p'], ['2.0″ polyiso', 2, 'p'], ['4.0″ polyiso', 4, 'p']])}
+          ${flStack('Ultra HD Composite', '4 pieces at the high point · 13.5″', [['4.0″ Ultra HD Composite', 4, 'c'], ['Tapered polyiso', 1.5, 't'], ['4.0″ polyiso', 4, 'p'], ['4.0″ polyiso', 4, 'p']], 1)}</div>
+          <div class="pstats">${stat('33%', 'fewer panels installed')}${stat('3', 'fewer adhesive applications')}${stat('½″', 'less overall thickness')}${stat('30%', 'less labor')}</div>
+          <button data-lb="img/coverboard-compare.jpg" class="flb" aria-label="See both tapered layouts">${ZOOM.replace('Tap to enlarge', 'See both tapered layouts')}</button></div>` },
       { id: 'mf', n: 'Mechanically Fastened Install Video', vid: true, orig: 'img/poster-mechanicallyFastened.jpg', r: () => vid('vid/polyiso-mechanically-fastened.mp4', 'img/poster-mechanicallyFastened.jpg', 'Mechanically fastened installation', '') },
       { id: 'ad', n: 'Adhered Install Video', vid: true, orig: 'img/poster-adhered.jpg', r: () => vid('vid/polyiso-adhered.mp4', 'img/poster-adhered.jpg', 'Adhered installation', '') }
     ] },
