@@ -588,7 +588,7 @@ body.cmopen #review{left:calc((100% - 380px) / 2)}
 .tdgv .sp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 22px}
 .tdgv .sp .pp{grid-template-columns:60px 1fr;gap:14px;padding:7px 0}.tdgv .sp .pp img{width:60px;height:60px}
 .tdgv .sp .pp b{font-size:20px}.tdgv .sp .pp span{font-size:15px}
-.tdgv .map{width:100%;max-width:440px;display:block;margin:-4px 0 2px;mix-blend-mode:multiply}
+.tdgv .mapf{border:2px solid var(--line);background:#fff;padding:18px 24px;margin:2px 0 22px}.tdgv .map{width:100%;display:block}
 .tdgv .rg{font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin:10px 0 2px}.tdgv .rg.r-n{color:#258836}.tdgv .rg.r-s{color:#B98E00}.tdgv .rg.r-w{color:#3E8F88}
 .tdgv .ft{grid-column:1/-1;display:flex;align-items:center;gap:24px;border-top:1px solid var(--line);padding-top:12px;font-size:var(--m)}
 .tdgv .ft b{color:var(--ink)}.tdgv .ft .zoom{position:static;margin-left:auto}
@@ -677,7 +677,7 @@ const TDG_R = { n: 'North', s: 'South', w: 'West & Intl' };
 const tdgP = ([k, n, t, e, ph, r], tag) => `<div class="pp${r ? ' r-' + r : ''}"><img src="img/tdg/${k}.jpg" alt=""><div><b>${n}${r && tag ? `<i>${TDG_R[r]}</i>` : ''}</b>${t ? `<em>${t}</em>` : ''}<span>${e}${tag ? ' &nbsp;·&nbsp; ' : '<br>'}${ph}</span></div></div>`;
 const tdgG = (r, xs) => `<p class="rg r-${r}">${{ n: 'North', s: 'South', w: 'West and International' }[r]}</p>${xs.map(x => tdgP(x)).join('')}`;
 const tdgTeam = () => `<div class="tdgv"><div><h4>Management team</h4>${TDG_MGMT.map(x => tdgP(x, 1)).join('')}</div>
-  <div><h4>Specialists by region</h4><img class="map" src="img/tdg/regions.jpg" alt="Map of North, South and West and International regions"><div class="sp"><div>${tdgG('n', TDG_SPEC[0].slice(0, 3))}${tdgG('w', TDG_SPEC[0].slice(3))}</div><div>${tdgG('s', TDG_SPEC[1])}</div></div></div>
+  <div><h4>Specialists by region</h4><div class="mapf"><img class="map" src="img/tdg/regions.jpg" alt="Map of North, South and West and International regions"></div><div class="sp"><div>${tdgG('n', TDG_SPEC[0].slice(0, 3))}${tdgG('w', TDG_SPEC[0].slice(3))}</div><div>${tdgG('s', TDG_SPEC[1])}</div></div></div>
   <div class="ft"><span>Email us at <b>tdg@gaf.com</b> &nbsp;|&nbsp; <b>gaf.com/tapereddesign</b></span><button data-lb="img/orig/taperedDesignGroup1-new-new.jpg" style="border:0;background:none;padding:0;margin-left:auto">${ZOOM}</button></div></div>`;
 const TOPICS = [
   { id: 'nh', cta: 'Explore NH Polyiso', nav: 'NH Polyiso', label: 'EnergyGuard® NH Polyiso', card: 'img/nh-hero.jpg', cardP: 'EnergyGuard® NH Polyiso', cardHead: 'TCPP-free and Red List Free at standard pricing',
