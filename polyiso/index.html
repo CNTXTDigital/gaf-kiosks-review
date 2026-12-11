@@ -512,6 +512,18 @@ body.cmopen #review{left:calc((100% - 380px) / 2)}
 .vc .vp img{width:100%;height:100%;object-fit:cover;display:block}.vc .vp{border:2px solid var(--line);background:#fff!important}.vc .vp i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--red)}.vc .vp i svg{width:110px;height:110px}
 .vc b{font-size:var(--h3)}
 .specd{position:absolute;inset:0;border:0;padding:40px 40px 0;background:var(--bg);overflow:hidden}.specd img{width:100%;height:auto;display:block;box-shadow:0 6px 24px rgba(16,24,32,.15);mix-blend-mode:normal}
+.dzg{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr auto;gap:24px;margin-top:10px}
+.dc{border:2px solid var(--line);padding:26px 28px;display:flex;flex-direction:column;gap:16px;min-height:0;grid-column:span 2}
+.dc .dk{margin:0}.dcs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.dst .ft{font-size:var(--l);font-weight:700;line-height:1.2;margin:0;white-space:nowrap}.dst .fstk{width:100%}.dst .fsub{font-size:var(--m);color:var(--gray);margin:2px 0 12px}
+.dst.win .ft{color:var(--red)}.dst .fstk{border:2px solid var(--ink)}.dst.win .fstk{border-color:var(--red)}
+.dc .d48{flex:1;min-height:0;display:flex;align-items:flex-start}.dc .d48 img{width:100%;max-height:100%;object-fit:contain;object-position:left top}
+.dc>.cd{font-size:var(--m);color:var(--gray);line-height:1.4;margin:0}
+.dzg .pstat{margin:0;background:none;border:2px solid var(--line);padding:18px 26px}
+.otp3{gap:24px;margin-top:10px;align-items:stretch}
+.otp3 .oc{border:2px solid var(--line);padding:26px 28px;gap:12px;justify-content:flex-start}
+.otp3 .oi{height:130px;align-items:flex-start}.otp3 .oi img{object-position:left top}
+.otp3 .ot{font-size:var(--l);line-height:1.2}
 </style>
 </head>
 <body>
@@ -586,6 +598,7 @@ const brow = b => `<tr><td><b>${b[0]}</b></td><td class="n">${b[1]}</td><td>${b[
 const flStack = (t, sub, layers, win) => `<div class="fst${win ? ' win' : ''}"><div class="fstk">${layers.map(([n, h, k]) => `<div class="fly ${k}" style="height:${Math.max(h * 26, 36)}px"><span>${n}</span></div>`).join('')}</div><p class="ft">${t}</p><p class="fsub">${sub}</p></div>`;
 const pnl = (t, body) => `<div class="pnl">${t ? `<p class="ct">${t}</p>` : ''}${body}</div>`;
 const prow = (a, b) => `<div class="prow"><b>${a}</b><span>${b}</span></div>`;
+const dzStack = (t, sub, layers, win) => `<div class="dst${win ? ' win' : ''}"><p class="ft">${t}</p><p class="fsub">${sub}</p><div class="fstk">${layers.map(([n, h, k]) => `<div class="fly ${k}" style="height:${Math.max(h * 24, 34)}px"><span>${n}</span></div>`).join('')}</div></div>`;
 const stat = (a, b) => `<div class="pstat"><b>${a}</b><span>${b}</span></div>`;
 const TOPICS = [
   { id: 'nh', cta: 'Explore NH Polyiso', nav: 'NH Polyiso', label: 'EnergyGuard® NH Polyiso', card: 'img/nh-hero.jpg', cardP: 'EnergyGuard® NH Polyiso',
@@ -620,15 +633,15 @@ const TOPICS = [
     views: [
       { id: 'design', n: 'Design: Fewer Pieces', orig: 'img/orig/taperedProducts2-1.jpg',
         r: () => `<div class="pnl fl"><p class="flh">Fewer pieces to place.</p><p class="fls">Two choices at the drawing stage cut the piece count before anything ships.</p>
-          <div class="dz"><div><p class="dk">1 · Composite instead of gypsum</p><div class="flc">${flStack('Polyiso + ½″ gypsum', '7 pieces · 14.0″', [['½″ gypsum overlay', .5, 'g'], ['Tapered polyiso', 1, 't'], ['2.0″ polyiso', 2, 'p'], ['2.0″ polyiso', 2, 'p'], ['2.0″ polyiso', 2, 'p'], ['2.0″ polyiso', 2, 'p'], ['4.0″ polyiso', 4, 'p']])}${flStack('Ultra HD Composite', '4 pieces · 13.5″', [['4.0″ Ultra HD Composite', 4, 'c'], ['Tapered polyiso', 1.5, 't'], ['4.0″ polyiso', 4, 'p'], ['4.0″ polyiso', 4, 'p']], 1)}</div></div>
-          <div><p class="dk">2 · 4′ × 8′ instead of 4′ × 4′</p><div class="d48"><img src="img/p-panels.jpg" alt="4 by 8 tapered panel layout"><p class="cd">Fewer boards and cuts. For field-fabricated crickets, request 4′ × 8′ Q panels.</p></div></div></div>
-          <div class="pstats">${stat('33%', 'fewer panels installed')}${stat('3', 'fewer adhesive applications')}${stat('½″', 'less overall thickness')}${stat('30%', 'less labor')}</div></div>` },
+          <div class="dzg"><div class="dc dc2"><p class="dk">1 · Composite instead of gypsum</p><div class="dcs">${dzStack('Gypsum overlay', '7 pieces · 14.0″', [['½″ gypsum overlay', .5, 'g'], ['Tapered polyiso', 1, 't'], ['2.0″ polyiso', 2, 'p'], ['2.0″ polyiso', 2, 'p'], ['2.0″ polyiso', 2, 'p'], ['2.0″ polyiso', 2, 'p'], ['4.0″ polyiso', 4, 'p']])}${dzStack('Ultra HD Composite', '4 pieces · 13.5″', [['4.0″ Ultra HD', 4, 'c'], ['Tapered polyiso', 1.5, 't'], ['4.0″ polyiso', 4, 'p'], ['4.0″ polyiso', 4, 'p']], 1)}</div></div>
+          <div class="dc"><p class="dk">2 · 4′ × 8′ instead of 4′ × 4′</p><div class="dst"><p class="ft">4′ × 8′ tapered panels</p><p class="fsub">Fewer boards and cuts</p></div><div class="d48"><img src="img/p-panels.jpg" alt="4 by 8 tapered panel layout"></div><p class="cd">For field-fabricated crickets, request 4′ × 8′ Q panels.</p></div>
+          ${stat('33%', 'fewer panels installed')}${stat('3', 'fewer adhesive applications')}${stat('½″', 'less overall thickness')}${stat('30%', 'less labor')}</div></div>` },
       { id: 'deliver', n: 'Delivery: Arrives Pre-Cut', orig: 'img/orig/optimized-tapered-products.jpg',
         r: () => `<div class="pnl fl"><p class="flh">No cutting on the roof.</p><p class="fls">The factory does the cutting your crew would otherwise do on the roof. Contact your rep for availability.</p><div class="otp3">${SAVE.filter(a => a[0] !== '4′ × 8′ Tapered Panels').map(a => `<div class="oc"><div class="oi"><img src="${a[1]}" alt="${a[0]}"></div><p class="ot">${a[0]}</p><p class="od">${a[2]}</p>${a[4] || ''}</div>`).join('')}</div></div>` },
       { id: 'stage', n: 'Staging: Labeled by Area', orig: 'img/orig/taperedProducts1-1.jpg', railW: 600,
         r: () => `<div class="pnl" style="display:grid;grid-template-rows:1fr 1fr;gap:28px"><button data-lb="img/s-label.jpg" class="pimg"><img src="img/s-label.jpg" alt="Tapered bundles labeled by roof area">${ZOOM}</button><button data-lb="img/s-diagram.jpg" class="pimg"><img src="img/s-diagram.jpg" alt="Tapered loading diagram">${ZOOM}</button></div>`,
         rail: () => `<div><p class="subhead">Tapered Load and Label</p>${lead('Bundles land where they go.')}${para('Maximize efficiency when you sort, unload, stage and install polyiso bundles. Tapered panel bundles can ship flat and pre-labeled by roof area, so mixed bundles are labeled for ease of sorting.')}${blist(['<b>Roof area labeling.</b> Contact the Tapered Design Group for more information.', '<b>Loading diagrams.</b> Comprehensive diagrams to help increase efficiency in staging and offloading, available on request.'])}</div>` },
-      { id: 'install', n: 'Install: Two Attachment Methods', vid: true, orig: 'img/poster-mechanicallyFastened.jpg',
+      { id: 'install', n: 'Install: Two Methods', vid: true, orig: 'img/poster-mechanicallyFastened.jpg',
         r: () => `<div class="pnl fl"><p class="flh">Two attachment methods.</p><p class="fls">The same optimized tapered system, installed two ways.</p><div class="vv">${[['vid/polyiso-mechanically-fastened.mp4', 'img/poster-mechanicallyFastened.jpg', 'Mechanically fastened'], ['vid/polyiso-adhered.mp4', 'img/poster-adhered.jpg', 'Adhered']].map(([v, p, t]) => `<button data-lb="${v}" class="vc"><span class="vp"><img src="${p}" alt=""><i>${PLAY}</i></span><b>${t}</b></button>`).join('')}</div></div>` }
     ] },
   { id: 'boards', cta: 'Compare cover boards', nav: 'Cover Boards', label: 'High-Density Cover Boards', card: 'img/hd-photo.jpg', cardP: 'High-Density Cover Boards',
