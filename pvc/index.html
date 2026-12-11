@@ -363,7 +363,7 @@ body.cmopen #review{left:calc((100% - 380px) / 2)}
 .tp .ck{display:inline-flex;width:52px;height:52px;align-items:center;justify-content:center;background:var(--red);color:#fff;font-style:normal;font-size:32px;font-weight:700}
 .attv{position:absolute;inset:0;padding:52px 56px 44px;display:flex;flex-direction:column;gap:18px;background:#fff}
 .attv .ai{font-size:var(--l);line-height:1.36;color:var(--gray);margin-top:auto}
-.attv img{width:100%;flex:1;min-height:0;max-height:560px;object-fit:contain;margin-top:24px}
+.attv img{width:100%;flex:1;min-height:0;object-fit:contain;object-position:left center;margin-top:24px}
 .attv .at{font-size:var(--h3);font-weight:700;line-height:1.2}
 .attv .as{font-size:var(--m);color:var(--gray);margin-top:6px}
 .attv .badge{position:absolute;right:20px;top:20px}
@@ -546,7 +546,7 @@ const TOPICS = [
       r: () => `<img src="img/datacenter-photo.jpg" alt="Aerial view of a data center roof">`,
       rail: () => `<div><p class="subhead">Data Center Focused Guarantees</p>${lead('Edge to Edge protection.')}${para('The <b style="color:var(--ink)">25-Year GAF Mission Critical Data Center Single-Ply Guarantee</b> covers leaks from defects, wear and workmanship, and includes specific hail, puncture and wind coverage.')}${blist(['<b>Scheduled inspections.</b> Built into the guarantee.', '<b>No dollar limit.</b> On covered repairs.', '<b>Mission-critical training.</b> Data center-focused training for durable, high-performance TPO, PVC and PVC KEE roofs.'])}</div>` },
       { id: 'sys', n: 'System Solutions', k: '4', brochure: { label: 'Get the data center brochure', title: 'GAF data center brochure', url: 'https://www.gaf.com/en-us/document-library/documents/brochures-&-literature/data-center-brochure-comeg456.pdf', qr: 'img/qr-datacenter-brochure.png' }, orig: 'img/orig/pvcDataCenter.jpg', r: () => picker('sys', SYS, a => sysBody(a)) }] },
-  { id: 'savannah', cta: 'See the project', nav: 'Project Profile', label: 'Project Profile', card: 'img/gal/savannah1.jpg', cardP: 'Project profile: Savannah, Georgia',
+  { id: 'savannah', cta: 'See the project', nav: 'Project Profile', label: 'Project Profile', card: 'img/gal/savannah1.jpg', cardP: 'Project profile:<br>Savannah, Georgia',
     head: 'Savannah Convention Center', cardHead: 'Built for complex roofs. Proven in Savannah.', detail: '', docs: [7],
     views: [
       { id: 'p', n: 'Overview', orig: 'img/orig/savannah-overview.jpg', railW: 640, r: () => slides(PROJ.savannah), rail: () => projectRail(PROJ.savannah) },
