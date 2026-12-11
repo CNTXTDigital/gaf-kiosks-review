@@ -575,7 +575,7 @@ body.cmopen #review{left:calc((100% - 380px) / 2)}
 .dtw .sgi img{mix-blend-mode:multiply}
 
 /* Your Team: live contact sheet rebuilt from the Tapered Design Group flyer */
-.tdgv{position:absolute;inset:0;padding:66px 48px 24px;display:grid;grid-template-columns:500px minmax(0,1fr);grid-template-rows:1fr auto;gap:0 40px;background:var(--bg)}
+.tdgv{position:absolute;inset:0;padding:66px 64px 24px 48px;display:grid;grid-template-columns:480px minmax(0,1fr);grid-template-rows:1fr auto;gap:0 40px;background:var(--bg)}
 .tdgv h4{font-size:var(--l);font-weight:700;color:var(--red);margin:0 0 14px;line-height:1.1}
 .tdgv .pp{display:grid;grid-template-columns:68px 1fr;gap:16px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
 .tdgv .pp img{width:68px;height:68px;object-fit:cover;display:block;border-bottom:6px solid transparent;background:#fff}
@@ -587,7 +587,7 @@ body.cmopen #review{left:calc((100% - 380px) / 2)}
 .tdgv .r-n i{background:#258836}.tdgv .r-s i{background:#D9A708}.tdgv .r-w i{background:#4FA69E}
 .tdgv .sp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 22px}
 .tdgv .sp .pp{grid-template-columns:60px 1fr;gap:14px;padding:7px 0}.tdgv .sp .pp img{width:60px;height:60px}
-.tdgv .sp .pp b{font-size:20px}.tdgv .sp .pp span{font-size:15px}
+.tdgv .sp .pp b{font-size:19px}.tdgv .sp .pp span{font-size:14.5px}
 .tdgv .mapf{border:2px solid var(--line);background:#fff;padding:18px 24px;margin:2px 0 22px}.tdgv .map{width:100%;display:block}
 .tdgv .rg{font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin:10px 0 2px}.tdgv .rg.r-n{color:#258836}.tdgv .rg.r-s{color:#B98E00}.tdgv .rg.r-w{color:#3E8F88}
 .tdgv .ft{grid-column:1/-1;display:flex;align-items:center;gap:24px;border-top:1px solid var(--line);padding-top:12px;font-size:var(--m)}
@@ -698,7 +698,7 @@ const TOPICS = [
           <tr class="grp"><td colspan="4">Cover boards*</td></tr>${[['NH HD', '80 psi or more', 'CGF', ''], ['NH HD Plus', '110 psi or more', 'CGF', ''], ['NH HD Barrier', '80 psi or more', 'CGF', 'Combustible decks']].map(([a, b, c, d]) => `<tr><td><b>EnergyGuard™ ${a}</b></td><td class="n">${b}</td><td>${c}</td><td>${d || '—'}</td></tr>`).join('')}</tbody></table><p class="fn">*Low-temperature R-value does not pertain to EnergyGuard™ NH cover boards.</p>`) }
     ] },
   { id: 'tapered', cta: 'Meet the team', nav: 'Tapered Design', label: 'Tapered Design Services', card: 'img/tapered-hero.jpg', cardP: 'Tapered Design Services', cardHead: 'Expert tapered layouts, take-offs and training',
-    head: 'Rely on our experts for tapered layouts, take-offs, and training', detail: '', docs: [4, 6],
+    head: 'Rely on our experts<br>for tapered layouts,<br>take-offs, and training', detail: '', docs: [4, 6],
     views: [
       { id: 'svc', n: 'Tapered Services', orig: 'img/orig/taperedDesignGroup3.jpg', railW: 720,
         r: () => `<img src="img/tapered-hero.jpg" alt="Crew installing tapered polyiso around a roof drain">`,
