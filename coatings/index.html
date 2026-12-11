@@ -486,7 +486,7 @@ const LINEUP = [
 ];
 const lineup = () => `<div class="lnup">${LINEUP.map(col => `<div class="lc">${col.map(([t, c, xs]) => `<section><h5 style="background:${c}">${t}</h5>${xs.map(([k, n, d]) => `<div class="lp"><img src="img/prod/${k}.jpg" alt=""><div><b>${n}</b><span>${d}</span></div></div>`).join('')}</section>`).join('')}</div>`).join('')}</div>`;
 const TOPICS = [
-  { id: 'clear', cta: 'Learn about Ultra Clear', nav: 'Ultra Clear', label: 'GAF Ultra Clear SEBS Roof Sealant', card: 'img/card-ultraclear.jpg', isNew: true,
+  { id: 'clear', cta: 'Learn about Ultra Clear', nav: 'Ultra Clear', label: 'GAF Ultra Clear SEBS Roof Sealant', card: 'img/card-ultraclear.jpg', cardP: 'GAF Ultra Clear SEBS<br>Roof Sealant', isNew: true,
     head: 'What if your roof repairs could perform and look better?', detail: '<b style="color:var(--red)">A repair you can barely see.</b><span class="ulst"><span>Durable and high-performance sealing</span><span>Crystal-clear, non-yellowing finish</span><span>Seals seams, vents, flashings, gutters &amp; hail damage</span><span>Blends seamlessly with any surface</span></span>', docs: [0],
     views: [{ id: 'p', n: 'GAF Ultra Clear SEBS Roof Sealant', orig: 'img/orig/intro-Coatings_Intro_2.jpg',
       r: () => `<img src="img/feat-ultraclear.jpg" alt="GAF Ultra Clear SEBS Roof Sealant cartridge laying a clear bead" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center">` }] },
