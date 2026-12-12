@@ -663,7 +663,7 @@ const vid = (s, p, title, len) => `<div class="vid"><video src="${s}" poster="${
 const bars = (title, rows, max, unit, note) => `<div class="chart"><p class="ct">${title}</p><div class="bars">${rows.map(([l, v, us]) => `<div class="r"><span>${l}</span><div class="t"><div class="f${us ? ' us' : ''}" style="width:${v / max * 100}%"><b>${v.toLocaleString()}${unit}</b></div></div></div>`).join('')}</div>${note ? `<p class="cn">${note}</p>` : ''}</div>`;
 const TOPICS = [
   { id: 'adhere', cta: 'See the fastest installs', nav: 'Adhesives', label: 'Membranes & Adhesives', card: 'img/card-adhere.jpg', cardP: 'Membranes & Adhesives', cardHead: 'Skip the buckets and rollers',
-    head: 'What if your crew never had to clean a bucket again?', detail: '', docs: [0, 1, 2],
+    head: 'What if you could skip the buckets, rollers and cleanup?', detail: '', docs: [0, 1, 2],
     views: [
       { id: 'sa', n: 'Self-Adhered TPO', orig: 'img/card-sa-peel.jpg', railW: 540,
         r: () => fullImg('img/card-sa-peel.jpg', 'Roofer peeling the release liner from EverGuard SA TPO', 'center 30%'),
@@ -761,7 +761,7 @@ const CFG = Object.assign({ kiosk: 'LAB-01', show: 'Show name', idle: 60, loop: 
 function saveCfg() { try { localStorage.setItem(CFG_KEY, JSON.stringify(CFG)); } catch (e) {} }
 /* the 2026 attract questions, with the answer from the slide that followed each; footage cut from the 2026 attract video */
 const LOOP_ALL = [
-  { go: 'adhere', q: 'What if your crew never had to clean a bucket again?', a: 'Self-adhered TPO and spray adhesives replace the bucket and roller.', m: '<img class="kb" src="img/hero-qs.jpg" alt="">' },
+  { go: 'adhere', q: 'What if you could skip the buckets, rollers and cleanup?', a: 'Self-adhered TPO and spray adhesives replace the bucket and roller.', m: '<img class="kb" src="img/hero-qs.jpg" alt="">' },
   { go: 'mastic', q: 'What if you could spray your seams instead of brushing them?', a: 'New GAF Sprayable Silicone Mastic finished the test seam in about half the time.', m: '<img class="kb" src="img/poster-mastic-pipe.jpg" alt="">' },
   { go: 'primer', q: 'What if you could skip the primer?', a: 'Primerless cover tape, a self-adhered vent boot and SA Vapor Retarder XL.', m: '<img class="kb" src="img/tape-photo-hi.jpg" alt="">' },
   { go: 'detail', q: 'What if your entire repair kit fit into a single backpack?', a: 'The battery-powered GAF Backpack Welder. No generator, no cords.', m: '<img class="kb" src="img/hero-welder.jpg" alt="">' },
