@@ -603,6 +603,8 @@ body.cmopen #review{left:calc((100% - 380px) / 2)}
 .wroll{display:flex;flex-direction:column;gap:22px;margin:10px 0 6px}.wr{display:flex;align-items:center;gap:20px}.wr span{display:block;height:84px;background:repeating-linear-gradient(90deg,#d9d8d4 0 2px,#ecebe8 2px 60px);border:2px solid #c9c8c4}.wr.win span{background:repeating-linear-gradient(90deg,#c9c8c4 0 2px,#fff 2px 60px);border-color:var(--red)}.wr b{font-size:var(--l);white-space:nowrap}
 .tsteps{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.tsteps div{display:flex;flex-direction:column;gap:14px;min-height:0}.tsteps p{font-size:var(--h3);font-weight:700;color:var(--red);margin:0}.tsteps img{position:static!important;flex:1;min-height:0;width:100%!important;height:100%!important;object-fit:cover}
 .ptiles{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;align-items:start;margin-top:8px}.ptiles.fill{flex:1;min-height:0;grid-template-columns:repeat(6,1fr);grid-template-rows:1fr 1fr;align-items:stretch;margin-top:4px}.ptiles.fill .ptile{grid-column:span 2;min-height:0}.ptiles.fill .ptile:nth-child(n+4){grid-column:span 3}.ptiles.fill .pti{height:auto;flex:1;min-height:0}.ptiles.fill .ptd{font-size:var(--m)}
+.ptiles.three.fill2{flex:1;min-height:0;align-items:stretch;margin-top:4px;grid-template-columns:1fr;grid-template-rows:repeat(3,1fr)}.ptiles.fill2 .ptile{display:grid;grid-template-columns:1.5fr 1fr;grid-template-rows:auto 1fr;column-gap:32px;align-content:center}.ptiles.fill2 .pti{grid-row:span 2;align-self:stretch}.ptiles.fill2 .ptt{align-self:end;font-size:var(--h3)}.ptiles.fill2 .ptd{align-self:start;font-size:var(--l);line-height:1.3}.ptiles.fill2 .ptile{min-height:0;padding:24px}.ptiles.fill2 .pti{height:auto;flex:1;min-height:0}.ptiles.fill2 .pti img{width:100%;height:100%}.ptiles.fill2 .ptd{font-size:var(--m)}
+.aerov{position:absolute;inset:0;background:#fff;display:grid;grid-template-rows:1fr auto}.aerov .sp{position:static!important;width:100%!important;height:100%!important;object-fit:cover;object-position:center 30%;min-height:0}.aerov .cans{padding:20px 24px 28px;display:flex;justify-content:center}.aerov .cans img{position:static!important;width:100%!important;height:auto!important}
 .ptiles.three{grid-template-columns:repeat(3,1fr)}
 .ptile{border:2px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:10px;background:#fff}.pti{height:300px;display:flex;align-items:center;justify-content:center}.pti img{max-width:100%;max-height:100%;object-fit:contain}
 .ptt{font-size:var(--l);font-weight:700;line-height:1.2;margin:0}.ptd{font-size:var(--m);color:var(--gray);line-height:1.35;margin:0}
@@ -697,11 +699,11 @@ const TOPICS = [
       { id: 'tape', n: 'Primerless Cover Tape', orig: 'img/tape-photo-hi.jpg',
         r: () => `<div class="pnl fl"><p class="flh">Cures like cover tape, without the primer.</p><p class="fls"><b>Industry first:</b> EverGuard® TPO Primerless 6″ Cover Tape is self-adhered, needs no primer and is only available from GAF.</p>
           <div class="tsteps">${[['Clean.', 'tape-step-clean'], ['Peel and stick.', 'tape-step-peel'], ['Roll.', 'tape-step-roll']].map(([t, f]) => `<div><p>${t}</p><img src="img/${f}.jpg" alt="${t}"></div>`).join('')}</div></div>` },
-      { id: 'boot', n: 'Self-Adhered Vent Boot', orig: 'img/ventboot.jpg', railW: 540,
-        r: () => onWhite('img/ventboot.jpg', 'EverGuard TPO Self-Adhered White Vent Boot', 70),
+      { id: 'boot', n: 'Self-Adhered Vent Boot', orig: 'img/ventboot-cutout.png', railW: 540,
+        r: () => `<div class="lwhite"><img src="img/ventboot-cutout.png" alt="EverGuard TPO Self-Adhered White Vent Boot with its release liner being peeled" style="max-height:88%"></div>`,
         rail: () => `<div><p class="subhead">EverGuard® Self-Adhered White Vent Boot</p>${lead('Flash a pipe without a welder.')}${blist(['<b>No primer and no welding</b> on standard pipe details.', '<b>Lowers the skill level</b> needed, ideal for newer installers.', '<b>Great for repairs:</b> no generator on the roof.'])}</div>` },
       { id: 'vr', n: 'SA Vapor Retarder XL', orig: 'img/pp-sa-vapor-retarder-xl.jpg', railW: 540,
-        r: () => onWhite('img/pp-sa-vapor-retarder-xl.jpg', 'Roll of GAF SA Vapor Retarder XL', 78),
+        r: () => `<div class="lwhite"><img src="img/vr-tight.jpg" alt="Roll of GAF SA Vapor Retarder XL" style="width:92%!important;max-height:80%"></div>`,
         rail: () => `<div><p class="subhead">GAF SA Vapor Retarder XL</p>${lead('One less step on adhered assemblies.')}${blist(['<b>No primer</b> before installation.', '<b>Slip-resistant</b> embossed surface.', '<b>Large rolls</b> mean fewer rolls and fewer seams.'])}</div>` }
     ] },
   { id: 'detail', cta: 'See what’s in the pack', nav: 'Tools & Details', label: 'Tools & Accessories', card: 'img/card-welder.jpg', cardP: 'Tools & Accessories', cardHead: 'Your repair kit in a single backpack',
@@ -714,7 +716,7 @@ const TOPICS = [
         r: () => `<div class="pnl fl"><p class="flh">Hold and weld. No preheating.</p><p class="fls">Flexible, prefabricated accessories bend around corners and penetrations, so crews skip the warm-up and the field fabrication.</p>
           <div class="ptiles fill">${prodTile('img/pp-universal-corners.jpg', 'Universal Corners')}${prodTile('img/pp-inside-corner.jpg', 'Inside Corners')}${prodTile('img/pp-split-pipe-boot.jpg', 'Split Pipe Boots')}${prodTile('img/pp-split-pourable-sealer-pocket.jpg', 'Split Pourable Sealer Pocket', 'Split design wraps around irregular penetrations.')}${prodTile('img/pp-equipment-mount.jpg', 'GAF Rooftop Equipment Mount 100', 'Designed for easy welding, with a wide integrated TPO, TPO Extreme or PVC flange.')}</div></div></div>` },
       { id: 'aero', n: 'Aerosols', orig: 'img/aerosols.jpg', railW: 540,
-        r: () => `<div class="lwhite"><img src="img/aerosols-tight.jpg" alt="Lineup of GAF aerosol adhesives, primers and cleaners" style="max-width:96%;max-height:90%"></div>`,
+        r: () => `<div class="aerov"><img class="sp" src="img/aerosol-spray.jpg" alt="Spraying EverGuard TPO Quick Spray Adhesive LV50 from an aerosol can"><div class="cans"><img src="img/aerosols-tight.jpg" alt="Lineup of six GAF aerosols"></div></div>`,
         rail: () => `<div><p class="subhead">EverGuard® Aerosols</p>${lead('Lighter than canisters. Nothing to clean.')}${blist(['<b>Primer, seam cleaner and adhesives</b> in a handheld can.', '<b>No hoses or brushes</b> to clean.', '<b>Less to carry</b> up the ladder.'])}</div>` }
     ] },
   { id: 'taper', cta: 'See where time is saved', nav: 'Tapered', label: 'Tapered Design Group', card: 'img/card-taper.jpg', cardP: 'Tapered Insulation', cardHead: 'Fewer pieces, fewer cuts, faster staging',
@@ -725,9 +727,9 @@ const TOPICS = [
           <div class="lsplit"><div class="lpic"><img src="img/p-panels-crop.jpg" alt="4 by 8 tapered panel layout"></div><div class="pstats">${stat('33%', 'fewer panels installed')}${stat('30%', 'less labor')}</div></div></div>` },
       { id: 'precut', n: 'Pre-Cut Products', orig: 'img/p-hips.jpg',
         r: () => `<div class="pnl fl"><p class="flh">Minimize cutting on the roof.</p><p class="fls">The GAF Tapered Design Group supplies pre-cut pieces, so the factory does much of the cutting your crew would otherwise do.</p>
-          <div class="ptiles three">${prodTile('img/p-hips.jpg', 'Pre-Cut Hips & Valleys')}${prodTile('img/p-sumps.jpg', 'Pre-Cut Sumps')}${prodTile('img/p-double.jpg', 'Tapered Double Packs', 'Two 4′ × 4′ bundles save time unloading, on cranes and staging.')}</div></div>` },
+          <div class="ptiles three fill2">${prodTile('img/p-hips.jpg', 'Pre-Cut Hips & Valleys', 'Ship ready to install as part of your tapered design, or à la carte.')}${prodTile('img/p-sumps.jpg', 'Pre-Cut Sumps', 'Drive water to the drain, with circle marks to guide cutting the center.')}${prodTile('img/p-double.jpg', 'Tapered Double Packs', 'Two 4′ × 4′ bundles save time unloading, on cranes and staging.')}</div></div></div>` },
       { id: 'composite', n: 'Ultra HD Composite', orig: 'img/pp-ultra-hd-composite-insulation.jpg', railW: 540,
-        r: () => onWhite('img/pp-ultra-hd-composite-insulation.jpg', 'EnergyGuard Ultra HD Composite Insulation', 70),
+        r: () => `<div class="lwhite"><img src="img/composite-tight.jpg" alt="EnergyGuard Ultra HD Composite Insulation" style="width:92%!important;max-height:80%"></div>`,
         rail: () => `<div><p class="subhead">EnergyGuard™ Ultra HD Composite Insulation</p>${lead('Two layers in one board.')}${blist(['<b>Eliminates one full adhesive application</b> in adhered systems.', '<b>Insulation and cover board</b> go down together.'])}</div>` }
     ] },
   { id: 'restore', cta: 'Skip the tear-off', nav: 'Recover & Restore', label: 'Recover & Restore', card: 'img/card-restore.jpg', cardP: 'Recover & Restore', cardHead: 'Skip the tear-off on sound roofs',
