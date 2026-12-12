@@ -605,6 +605,7 @@ body.cmopen #review{left:calc((100% - 380px) / 2)}
 .ptiles{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;align-items:start;margin-top:8px}.ptiles.fill{flex:1;min-height:0;grid-template-columns:repeat(6,1fr);grid-template-rows:1fr 1fr;align-items:stretch;margin-top:4px}.ptiles.fill .ptile{grid-column:span 2;min-height:0}.ptiles.fill .ptile:nth-child(n+4){grid-column:span 3}.ptiles.fill .pti{height:auto;flex:1;min-height:0}.ptiles.fill .ptd{font-size:var(--m)}
 .ptiles.three.fill2{flex:1;min-height:0;align-items:stretch;margin-top:4px;grid-template-columns:1fr;grid-template-rows:repeat(3,1fr)}.ptiles.fill2 .ptile{display:grid;grid-template-columns:1.5fr 1fr;grid-template-rows:auto 1fr;column-gap:32px;align-content:center}.ptiles.fill2 .pti{grid-row:span 2;align-self:stretch}.ptiles.fill2 .ptt{align-self:end;font-size:var(--h3)}.ptiles.fill2 .ptd{align-self:start;font-size:var(--l);line-height:1.3}.ptiles.fill2 .ptile{min-height:0;padding:24px}.ptiles.fill2 .pti{height:auto;flex:1;min-height:0}.ptiles.fill2 .pti img{width:100%;height:100%}.ptiles.fill2 .ptd{font-size:var(--m)}
 .aerov{position:absolute;inset:0;background:#fff;display:grid;grid-template-rows:1fr auto}.aerov .sp{position:static!important;width:100%!important;height:100%!important;object-fit:cover;object-position:center 30%;min-height:0}.aerov .cans{padding:20px 24px 28px;display:flex;justify-content:center}.aerov .cans img{position:static!important;width:100%!important;height:auto!important}
+.ptiles.eq{flex:1;min-height:0;align-items:stretch;margin-top:4px}.ptiles.eq .ptile{min-height:0;padding:16px 18px 20px}.ptiles.eq .pti{height:auto;flex:1;min-height:0}.ptiles.eq .pti img{width:100%;height:100%}.ptiles.eq .ptt{min-height:3.6em;display:flex;align-items:flex-end}.ptiles.eq .ptd{font-size:var(--m);min-height:5.4em}
 .ptiles.three{grid-template-columns:repeat(3,1fr)}
 .ptile{border:2px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:10px;background:#fff}.pti{height:300px;display:flex;align-items:center;justify-content:center}.pti img{max-width:100%;max-height:100%;object-fit:contain}
 .ptt{font-size:var(--l);font-weight:700;line-height:1.2;margin:0}.ptd{font-size:var(--m);color:var(--gray);line-height:1.35;margin:0}
@@ -647,7 +648,7 @@ const stat = (a, b) => `<div class="pstat"><b>${a}</b><span>${b}</span></div>`;
 // Labor Savings kiosk, Dec 12 mockup. Claims from gaf.com "Easier is better" / "Labor-saving solutions" and the GAF time-saving blogs; ¹ = GAF head-to-head lab testing.
 const FN1 = '<p class="lfn">¹Based on GAF head-to-head testing under controlled laboratory conditions.</p>';
 const NEW = '<span class="lnew">New</span>';
-const prodTile = (img, t, d) => `<div class="ptile"><div class="pti"><img src="${img}" alt="${t}"></div><p class="ptt">${t}</p>${d ? `<p class="ptd">${d}</p>` : ''}</div>`;
+const prodTile = (img, t, d) => `<div class="ptile"><div class="pti"><img src="${img}" alt="${t}"></div><p class="ptt"><span>${t}</span></p>${d ? `<p class="ptd">${d}</p>` : ''}</div>`;
 const fullImg = (src, alt, pos) => `<img src="${src}" alt="${alt}" style="object-position:${pos || 'center'}">`;
 const onWhite = (src, alt, w) => `<div class="lwhite"><img src="${src}" alt="${alt}" style="max-width:${w || 80}%"></div>`;
 
@@ -743,7 +744,7 @@ const TOPICS = [
         rail: () => `<div><p class="subhead">GAF Roof Coatings</p>${lead('Restore it instead of replacing it.')}${blist(['<b>No tear-off labor,</b> debris hauling or disposal fees on structurally sound low-slope roofs.', '<b>Seamless</b> liquid-applied systems such as HydroStop® PremiumCoat® and GAF silicone coatings.', '<b>Installs over</b> most existing roof types.'])}</div>` },
       { id: 'one', n: 'One-Step Products', orig: 'img/repairpro.jpg',
         r: () => `<div class="pnl fl"><p class="flh">Fewer steps to mix and apply.</p><p class="fls">Coatings products that cut steps out of repairs and prep.</p>
-          <div class="ptiles">${prodTile('img/repairpro.jpg', 'RepairPro Trowel-Grade Sealant', 'One-step application, no mixing.')}${prodTile('img/bleed-block.jpg', 'Bleed-Block Asphalt Primer', 'Water-based, simpler mixing; boosts adhesion of silicone coatings.')}${prodTile('img/high-solids.jpg', 'High Solids Silicone Roof Coating', 'High-solids, low-VOC, moisture-cure silicone.')}${prodTile('img/premium-top.jpg', 'Premium Acrylic HydroStop®', 'Top coat and base coat used with GAF Premium Fabric.')}</div></div>` }
+          <div class="ptiles eq">${prodTile('img/repairpro.jpg', 'RepairPro Trowel-Grade Sealant', 'One-step application, no mixing.')}${prodTile('img/bleed-block.jpg', 'Bleed-Block Asphalt Primer', 'Water-based, simpler mixing; boosts adhesion of silicone coatings.')}${prodTile('img/high-solids.jpg', 'High Solids Silicone Roof Coating', 'High-solids, low-VOC, moisture-cure silicone.')}${prodTile('img/premium-top.jpg', 'Premium Acrylic HydroStop®', 'Top coat and base coat used with GAF Premium Fabric.')}</div></div>` }
     ] }
 ];
 
