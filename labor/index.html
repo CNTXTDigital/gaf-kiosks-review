@@ -706,8 +706,8 @@ const TOPICS = [
   { id: 'detail', cta: 'See what’s in the pack', nav: 'Tools & Details', label: 'Tools & Accessories', card: 'img/card-welder.jpg', cardP: 'Tools & Accessories', cardHead: 'Your repair kit in a single backpack',
     head: 'What if your entire repair kit fit into a single backpack?', detail: '', docs: [7, 8],
     views: [
-      { id: 'welder', n: 'Backpack Welder', orig: 'img/hero-welder-big.jpg', railW: 540,
-        r: () => onWhite('img/hero-welder-big.jpg', 'GAF Backpack Welder with two batteries', 92),
+      { id: 'welder', n: 'Backpack Welder', orig: 'img/welder-cutout.png', railW: 540,
+        r: () => `<div class="lwhite qs15v"><img src="img/welder-cutout.png" alt="GAF Backpack Welder with two batteries, hand roller and seam probe" style="max-height:86%"></div>`,
         rail: () => `<div><p class="subhead">GAF Backpack Welder</p>${lead('Weld TPO and PVC without a generator.')}${blist(['<b>Battery-powered:</b> no generator or power cords to haul.', '<b>Room for the kit:</b> aerosols, a roller and detail membrane.', '<b>Ideal for repairs</b> and small details.'])}</div>` },
       { id: 'flex', n: 'Flexible TPO Accessories', orig: 'img/pp-universal-corners.jpg',
         r: () => `<div class="pnl fl"><p class="flh">Hold and weld. No preheating.</p><p class="fls">Flexible TPO accessories bend around corners and penetrations, so crews skip the heat gun warm-up and the wrestling.</p>
