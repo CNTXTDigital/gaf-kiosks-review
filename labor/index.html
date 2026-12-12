@@ -600,6 +600,9 @@ body.cmopen #review{left:calc((100% - 380px) / 2)}
 .lwhite{position:absolute;inset:0;background:#fff;display:flex;align-items:center;justify-content:center}.lwhite img{position:static!important;width:auto!important;height:auto!important;max-height:84%;object-fit:contain}
 .vbv{overflow:hidden}.vbv img{position:absolute!important;top:auto!important;right:auto!important;left:50%!important;bottom:-30px!important;transform:translateX(-50%);width:90%!important;height:auto!important;max-height:none!important;max-width:none!important}
 .vrv{position:absolute;inset:0;background:#fff;display:grid;grid-template-rows:38% 1fr}.vrv .vp{display:flex;align-items:center;justify-content:center;padding:20px 30px 10px;min-height:0}.vrv .vp img{position:static!important;width:auto!important;height:100%!important;max-width:100%;object-fit:contain}.vrv .vf{position:static!important;width:100%!important;height:100%!important;object-fit:cover;object-position:center 40%;min-height:0;padding:0!important;background:none!important}
+.uhd{display:grid;grid-template-columns:1fr 1fr;gap:44px;flex:1;min-height:0;margin-top:6px}.uhl{display:flex;flex-direction:column;gap:24px;min-height:0}.uhp{width:100%;height:auto;max-height:260px;object-fit:contain}
+.ucert{display:flex;gap:28px;align-items:center;margin-top:auto}.ucert img{height:96px;width:auto}
+.uht{font-size:var(--m);font-weight:700;color:var(--gray);margin:0 0 10px}.utab{width:100%}.utab td,.utab th{font-size:var(--m)}.utab tr.gyp td{color:var(--red);font-weight:700;border-top:3px solid var(--line)}
 .qs15v img{max-width:94%!important;max-height:92%}
 .lstat{display:flex;align-items:baseline;gap:18px;margin-top:26px;border-left:8px solid var(--red);background:var(--bg);padding:14px 22px}.lstat b{font-size:84px;line-height:1;color:var(--red)}.lstat span{font-size:var(--m);color:var(--gray);line-height:1.3}
 .wroll{display:flex;flex-direction:column;gap:22px;margin:10px 0 6px}.wr{display:flex;align-items:center;gap:20px}.wr span{display:block;height:84px;background:repeating-linear-gradient(90deg,#d9d8d4 0 2px,#ecebe8 2px 60px);border:2px solid #c9c8c4}.wr.win span{background:repeating-linear-gradient(90deg,#c9c8c4 0 2px,#fff 2px 60px);border-color:var(--red)}.wr b{font-size:var(--l);white-space:nowrap}
@@ -731,9 +734,15 @@ const TOPICS = [
       { id: 'precut', n: 'Pre-Cut Products', orig: 'img/p-hips.jpg',
         r: () => `<div class="pnl fl"><p class="flh">Minimize cutting on the roof.</p><p class="fls">The GAF Tapered Design Group supplies pre-cut pieces, so the factory does much of the cutting your crew would otherwise do.</p>
           <div class="ptiles three fill2">${prodTile('img/p-hips.jpg', 'Pre-Cut Hips & Valleys', 'Ship ready to install as part of your tapered design, or à la carte.')}${prodTile('img/p-sumps.jpg', 'Pre-Cut Sumps', 'Drive water to the drain, with circle marks to guide cutting the center.')}${prodTile('img/p-double.jpg', 'Tapered Double Packs', 'Two 4′ × 4′ bundles save time unloading, on cranes and staging.')}</div></div></div>` },
-      { id: 'composite', n: 'Ultra HD Composite', orig: 'img/pp-ultra-hd-composite-insulation.jpg', railW: 540,
-        r: () => `<div class="lwhite"><img src="img/composite-tight.jpg" alt="EnergyGuard Ultra HD Composite Insulation" style="width:92%!important;max-height:80%"></div>`,
-        rail: () => `<div><p class="subhead">EnergyGuard™ Ultra HD Composite Insulation</p>${lead('Two layers in one board.')}${blist(['<b>Eliminates one full adhesive application</b> in adhered systems.', '<b>Insulation and cover board</b> go down together.'])}</div>` }
+      { id: 'composite', n: 'Ultra HD Composite', orig: 'img/composite-tight.jpg',
+        r: () => `<div class="pnl fl"><p class="flh">Two layers in one board.</p><p class="fls">An EnergyGuard™ HD cover board (80 psi) bonded at the factory to EnergyGuard™ Ultra polyiso (20 psi), with CGF facers.</p>
+          <div class="uhd"><div class="uhl"><img class="uhp" src="img/composite-tight.jpg" alt="EnergyGuard Ultra HD Composite Insulation panel">
+            <div class="list lg">${['<b>Eliminates one full adhesive application</b> in adhered systems.', '<b>Up to 4× lighter</b> than other cover boards.', '<b>FM Approved</b> for fully adhered and mechanically attached systems.¹'].map(x => `<div>${x}</div>`).join('')}</div>
+            <div class="ucert"><img src="img/logo-nsf-epd.png" alt="NSF Certified Environmental Product Declaration"><img src="img/logo-greenguard.png" alt="UL GREENGUARD Gold Certified"></div></div>
+          <div class="uhr"><p class="uht">Per 4′ × 8′ panel</p><table class="btab utab"><thead><tr><th>Thickness</th><th>Weight</th><th>R-value</th></tr></thead><tbody>
+            ${[['2.0″', '22 lbs', '11.1'], ['2.5″', '24.6 lbs', '13.9'], ['3.0″', '27 lbs', '16.9'], ['3.5″', '29 lbs', '19.9'], ['4.0″', '32 lbs', '23.0'], ['4.5″', '36 lbs', '26.1']].map(([a, b, c]) => `<tr><td><b>${a}</b></td><td>${b}</td><td>${c}</td></tr>`).join('')}
+            <tr class="gyp"><td>½″ gypsum board</td><td>64–88 lbs</td><td>0.5–0.56</td></tr></tbody></table>
+            <p class="lfn" style="margin-top:14px">¹Consult RoofNav.com for specific assemblies.</p></div></div></div>` }
     ] },
   { id: 'restore', cta: 'Skip the tear-off', nav: 'Recover & Restore', label: 'Recover & Restore', card: 'img/card-restore.jpg', cardP: 'Recover & Restore', cardHead: 'Skip the tear-off on sound roofs',
     head: 'What if you didn’t have to tear off the old roof?', detail: '', docs: [11, 12],
