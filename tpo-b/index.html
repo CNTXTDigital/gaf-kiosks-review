@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAF EverGuard TPO Kiosk, Version B — Design preview</title>
+<style>
+@font-face{font-family:Adventor;src:url(fonts/adventor-regular.woff2) format('woff2');font-weight:400}
+@font-face{font-family:Adventor;src:url(fonts/adventor-bold.woff2) format('woff2');font-weight:700}
+:root{--h1:54px;--h2:44px;--h3:32px;--l:26px;--m:22px;--s:18px;--red:#D71920;--ink:#101820;--gray:#636466;--line:#E2E1DE;--bg:#F4F4F2}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#2b2e33;overflow:hidden;font-family:Adventor,'Century Gothic',sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;background:#fff;overflow:hidden;transform-origin:0 0}
+.scr{position:absolute;inset:0;display:none}.scr.on{display:block}
+h1,h2,h3,p{margin:0}
+.fade{animation:fade .5s ease both}@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.reveal{animation:reveal .9s cubic-bezier(.2,.7,.2,1) both}@keyframes reveal{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+
+/* ---------- header: anchored topic menu ---------- */
+.hdr{position:absolute;left:0;right:0;top:0;height:112px;display:flex;align-items:stretch;border-bottom:1px solid var(--line);background:#fff;z-index:5}
+.hdr .home{display:flex;align-items:center;gap:18px;padding:0 32px 0 48px;border:0;background:none}
+.hdr .home img{height:54px}
+.hdr .home span{font-size:var(--m);font-weight:700;color:var(--red);white-space:nowrap}
+.hdr nav{display:flex;flex-grow:1;border-left:1px solid var(--line)}
+.hdr nav button{flex:1 1 auto;white-space:nowrap;border:0;background:none;font-size:var(--m);padding:0 22px;transition:background .25s,color .25s;position:relative;color:var(--ink);font-weight:700}
+.hdr nav button.cur{background:var(--red);color:#fff;font-weight:700}
+
+.hdr .util{display:flex;border-left:1px solid var(--line)}
+.hdr .util button{white-space:nowrap;border:0;background:none;padding:0 30px;font-size:var(--m);font-weight:700;display:flex;align-items:center;gap:12px}
+.hdr .util .take{background:var(--red);color:#fff;padding:0 30px}
+
+/* ---------- topic screen: statement left, media right ---------- */
+.topic{position:absolute;top:112px;left:0;right:0;bottom:0;display:grid;grid-template-columns:700px 1fr}
+.lcol{padding:64px 64px 52px;display:flex;flex-direction:column;min-height:0;position:relative;z-index:2}
+.label{font-size:var(--m);font-weight:700;color:var(--red);line-height:1.3}
+.state{margin-top:16px;font-size:var(--h1);line-height:1.08;font-weight:700;letter-spacing:-.01em}
+.detail{margin-top:26px;font-size:var(--l);line-height:1.5;color:var(--gray)}
+.sub{margin-top:32px;display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.sub button{display:flex;align-items:center;gap:20px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;padding:17px 0;font-size:var(--m);color:var(--gray)}
+.sub button i{width:14px;height:14px;background:#CBC9C7;flex-shrink:0}
+.sub button.cur{color:var(--ink);font-weight:700}.sub button.cur i{background:var(--red)}
+.sub button .k{margin-left:auto;font-size:var(--s);font-weight:700;color:var(--gray);opacity:.8}
+/* Larger sub-menu (tiles), used on TPO Recover */
+.sub.menuA{border-top:0;gap:10px;margin-top:56px}
+.sub.menuA button{background:var(--bg);border:0;min-height:104px;padding:20px 28px;font-size:var(--l);line-height:1.2;font-weight:700;color:var(--ink);gap:16px;transition:background .2s,color .2s}
+.sub.menuA button i{display:none}
+.sub.menuA button:after{content:'';flex:none;margin-left:auto;width:14px;height:14px;border-top:3px solid currentColor;border-right:3px solid currentColor;transform:rotate(45deg);opacity:.55}
+.sub.menuA button .k{margin-left:auto;background:var(--red);color:#fff;opacity:1;padding:5px 10px}
+.sub.menuA button .k+*{display:none}.sub.menuA button .k~:after{display:none}
+.sub.menuA button.cur{background:var(--red);color:#fff}.sub.menuA button.cur:after{opacity:1}
+.sub.menuA button.cur .k{background:#fff;color:var(--red)}
+.sub.menuA button .k{margin-right:0}.sub.menuA button:has(.k):after{margin-left:0}
+.ctas{margin-top:auto;display:flex;gap:14px;padding-top:28px}
+.ctas button{height:84px;border:0;font-size:var(--m);font-weight:700;padding:0 32px}
+.ctas .talk{background:var(--ink);color:#fff;flex-grow:1}
+.ctas .tk{background:#fff;border:2px solid var(--ink);display:flex;align-items:center;gap:14px}
+.ctas .tk img{width:44px;height:44px}
+.ctas .tk{flex-grow:1;justify-content:center}sup.dag{font-size:.6em;vertical-align:super;line-height:0;margin-left:2px}
+.rcol{position:relative;background:var(--bg);overflow:hidden}
+.full{position:absolute;inset:0}.full img,.full video{width:100%;height:100%;object-fit:cover;display:block}
+.split{position:absolute;inset:0;display:grid;grid-template-rows:1fr auto}
+.split .m{position:relative;overflow:hidden}.split .m img,.split .m video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.split .t{background:#fff;padding:48px 64px 52px}
+.kicker{font-size:var(--h3);font-weight:700;line-height:1.2}
+.list{margin-top:22px;display:grid;gap:14px 48px}
+.list div{position:relative;padding-left:28px;font-size:var(--m);line-height:1.35}
+.list div:before{content:'';position:absolute;left:0;top:.42em;width:12px;height:12px;background:var(--red)}
+.vid{position:absolute;inset:0;background:#fff;display:flex;flex-direction:column;gap:0;padding:64px 56px 48px}
+.vid video{width:100%;aspect-ratio:16/9;object-fit:cover;background:#000;flex-shrink:0;border:1px solid var(--line);border-top:0}
+.vid .cap{order:-1;border:1px solid var(--line);border-bottom:0;background:var(--bg);padding:34px 40px 36px;color:var(--ink);font-size:var(--h2);line-height:1.12;font-weight:700;display:flex;justify-content:space-between;align-items:baseline;gap:40px}
+.vid .cap b{font:inherit}
+.vid .cap span{color:var(--gray);font-weight:400;font-size:var(--m);white-space:nowrap}
+.sheet{position:absolute;inset:0;padding:48px 64px;display:flex;gap:32px;align-items:center;justify-content:center}
+.sheet button{border:0;padding:0;background:#fff;box-shadow:0 10px 40px rgba(16,24,32,.14);height:100%;display:flex}
+.sheet img{height:100%;width:auto;display:block}
+.frame{position:absolute;border:solid #fff;pointer-events:none}
+.tag{display:inline-block;background:var(--red);color:#fff;font-size:var(--m);font-weight:700;padding:10px 16px}
+.slot{position:absolute;inset:0;background:var(--ink);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;text-align:center}
+.slot b{font-size:var(--h3)}.slot span{font-size:var(--m);color:#B1B3B3;max-width:640px;line-height:1.45}
+
+.dscroll{position:absolute;inset:0;overflow-y:auto;padding:56px 96px 120px;display:flex;flex-direction:column;gap:40px;scrollbar-width:thin}
+.dscroll img{width:100%;display:block;background:#fff;box-shadow:0 10px 40px rgba(16,24,32,.14)}
+.dhint{position:absolute;right:40px;bottom:32px;background:var(--ink);color:#fff;font-size:var(--s);font-weight:700;padding:12px 18px;pointer-events:none}
+.subhead{font-size:var(--h2);line-height:1.12;font-weight:700;letter-spacing:-.005em}
+.railwrap{position:absolute;inset:0;display:grid;grid-template-columns:1fr 460px}
+.rm{position:relative;overflow:hidden}.rm img,.rm video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rail{background:var(--bg);border-left:1px solid var(--line);padding:64px 44px 52px;display:flex;flex-direction:column;gap:30px;overflow:hidden}
+.rail img{mix-blend-mode:multiply}
+.callout2{position:relative;display:flex;flex-direction:column;align-items:flex-start;font-size:var(--m);line-height:1.2;font-weight:700;white-space:nowrap;z-index:1}.callout2 i{display:block;width:2px;background:var(--ink);margin-left:0;position:relative}.callout2 i:after{content:'';position:absolute;left:-5px;bottom:-6px;width:12px;height:12px;border-radius:50%;background:var(--ink)}.callout2 span{margin-bottom:10px}.callout2.up span{margin:10px 0 0}.callout2.up i:after{bottom:auto;top:-6px}
+.callout{position:absolute;display:flex;align-items:center;gap:14px;font-size:var(--m);line-height:1.2;font-weight:700;white-space:nowrap}.callout i{display:block;height:2px;background:currentColor;position:relative}.callout i:before{content:'';position:absolute;left:-6px;top:-5px;width:12px;height:12px;border-radius:50%;background:var(--ink)}
+.rail .kicker{font-size:var(--h3)}
+.rail .list{margin-top:0;grid-template-columns:1fr;gap:22px}.rail .list div{font-size:var(--m)}
+.rail .pull{font-size:var(--h2);line-height:1.12;font-weight:700}
+/* ---------- home ---------- */
+#home .hero{position:absolute;top:112px;left:0;right:0;height:300px;display:grid;grid-template-columns:780px 1fr}
+#home .hero .t{padding:52px 64px;display:flex;flex-direction:column;justify-content:center}
+#home .hero h1{font-size:var(--h1);line-height:1;font-weight:700;color:var(--red)}
+#home .hero p{margin-top:16px;font-size:var(--h3);font-weight:700}
+#home .hero .ph{position:relative;overflow:hidden}
+#home .hero .ph video{width:100%;height:100%;object-fit:cover;display:block}
+#home .grid{position:absolute;top:112px;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:1px;background:var(--line);border-top:1px solid var(--line)}
+.card{border:0;background:#fff;display:grid;grid-template-columns:250px 1fr;text-align:left;padding:0;overflow:hidden}
+.card .ph{position:relative;overflow:hidden}.card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card:active .ph img{transform:scale(1.04)}
+#home .card:nth-child(-n+3) .ph img{inset:0 0 12px 0;height:calc(100% - 12px)}#home .card:nth-child(n+4) .ph img{inset:12px 0 0 0;height:calc(100% - 12px)}
+.card .tx{padding:44px 40px 40px;display:flex;flex-direction:column}
+.card .p{font-size:var(--m);line-height:1.2;font-weight:700;color:var(--red)}
+.card h3{margin-top:16px;font-size:38px;line-height:1.12;font-weight:700}
+.card .go{margin-top:auto;font-size:var(--m);line-height:1.3;font-weight:700;display:flex;align-items:flex-start;gap:12px}
+.card .go:before{content:'';flex:none;width:12px;height:12px;background:var(--red);margin-top:.4em}
+.card .go b{font-weight:inherit;text-wrap:balance}
+.card .new{position:absolute;left:0;top:0;background:var(--red);color:#fff;font-size:var(--s);font-weight:700;padding:8px 14px;z-index:2}
+
+/* ---------- attract: copy beside video ---------- */
+#attract{background:var(--red);color:#fff}
+#attract .l{position:absolute;left:0;top:0;bottom:0;width:900px;padding:72px 88px;display:flex;flex-direction:column;background:var(--red);z-index:2;transition:width 1.1s cubic-bezier(.65,0,.25,1)}
+#attract .logo{position:absolute;left:88px;top:72px;height:114px;transition:all 1.1s cubic-bezier(.65,0,.25,1)}
+#attract .foot{transition:opacity .5s .9s}
+#attract.intro .foot{transition:none}
+#attract.intro .l,#attract.outro .l{width:1920px}
+#attract.outro .q,#attract.outro .a,#attract.outro .foot,#attract.outro .logo{opacity:0;transition:opacity .35s}
+#attract .logo.nt{transition:none}
+#attract .lead{position:absolute;left:332px;top:262px;font-size:132px;line-height:1;letter-spacing:-.01em;white-space:nowrap;font-weight:400;color:#fff;opacity:0;transform:translateY(24px);transition:opacity .3s,transform .3s;pointer-events:none}
+#attract.intro .lead{opacity:1;transform:none;transition:opacity .6s .6s,transform .8s .6s cubic-bezier(.2,.7,.2,1)}
+#attract.intro .logo{left:330px;top:470px;height:200px}
+#attract.intro .q,#attract.intro .a,#attract.intro .foot{opacity:0}
+#attract.intro .logo{animation:logoIn .9s cubic-bezier(.2,.7,.2,1) both}@keyframes logoIn{from{opacity:0;transform:translateX(220px)}to{opacity:1;transform:none}}
+#attract .lead{display:none}
+#attract .mq{position:absolute;left:0;top:476px;width:max-content;display:none;align-items:center;gap:44px;white-space:nowrap;font-size:132px;line-height:1;color:#fff;will-change:transform}
+#attract .mq img{height:188px;width:1386px;display:block;flex:none}#attract .mq span{flex:none}
+#attract.mqrun .mq{display:flex;animation:mq var(--mqd,3s) both,mqf var(--mqd,3s) linear both}
+/* fades up where the TPO logo does, travels until the whole GAF Commercial logo is in view, then picks up speed and fades as the TPO logo arrives */
+@keyframes mq{0%{transform:translateX(550px);animation-timing-function:linear}66%{transform:translateX(var(--mqa,-340px));animation-timing-function:cubic-bezier(.4,.14,.9,.6)}100%{transform:translateX(var(--mqx,-1500px))}}
+@keyframes mqf{0%{opacity:0}22%{opacity:1}68%{opacity:1}92%,100%{opacity:0}}
+#attract.mqon .logo{opacity:0;animation:none}
+#attract .q{width:724px;margin-top:194px;font-size:60px;line-height:1.08;font-weight:700}
+#attract .q span,#attract .a span{display:inline-block;opacity:0;transform:translateY(.45em);transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1)}
+#attract .in span{opacity:1;transform:none}
+#attract .a{width:724px;margin-top:36px;font-size:75px;line-height:1.1;font-weight:400}
+#attract .foot{position:absolute;left:88px;right:88px;bottom:72px;display:flex;align-items:center;justify-content:space-between}
+#attract .touch{display:flex;align-items:center;gap:18px;font-size:26px;font-weight:700}
+#attract .touch i{width:22px;height:22px;border:3px solid #fff;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{background:#fff}}
+#attract .ticks{display:flex;gap:10px}#attract .ticks span{width:96px;height:6px;background:rgba(255,255,255,.35);overflow:hidden}#attract .ticks b{display:block;height:100%;width:0;background:#fff}#attract .ticks .done b{width:100%}#attract .ticks .cur b{animation:fill var(--secs,11s) linear both}@keyframes fill{from{width:0}to{width:100%}}
+#attract .r{position:absolute;left:900px;right:0;top:0;bottom:0;background:#000;overflow:hidden}
+#attract .r .m{position:absolute;inset:0;opacity:0;transition:opacity .9s}#attract .r .m.on{opacity:1}
+#attract .r video,#attract .r img{width:100%;height:100%;object-fit:cover}
+#attract .r img.kb{animation:kb 11s linear both}@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.12)}}
+#attract .r .badge{position:absolute;right:48px;bottom:48px;background:#fff;color:var(--ink);font-size:20px;font-weight:700;padding:14px 20px}
+
+/* ---------- documents, map, modal ---------- */
+.docs{position:absolute;top:112px;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 600px}
+.docs .l{padding:64px}
+.dl{margin-top:36px;display:grid;grid-template-columns:1fr 1fr;gap:0 48px;border-top:1px solid var(--line)}
+.dl button{display:flex;align-items:center;gap:20px;border:0;border-bottom:1px solid var(--line);background:none;padding:22px 0;text-align:left}
+.dl i{width:40px;height:40px;border:3px solid #CBC9C7;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-weight:700}
+.dl .on i{background:var(--red);border-color:var(--red)}
+.dl b{display:block;font-size:var(--l);line-height:1.2}.dl small{display:block;margin-top:4px;font-size:var(--m);color:var(--gray)}
+.docs .r{background:var(--bg);padding:64px;display:flex;flex-direction:column;align-items:center;gap:28px;text-align:center}
+.docs .r img{width:360px;height:360px;padding:28px;background:#fff}
+#modal{position:absolute;inset:0;background:rgba(16,24,32,.6);display:none;align-items:center;justify-content:center;z-index:20}#modal.on{display:flex}
+#modal .box{width:1240px;background:#fff;padding:52px 56px;display:flex;flex-direction:column;gap:26px}
+#modal .em{height:86px;border:3px solid var(--ink);display:flex;align-items:center;padding:0 24px;font-size:var(--h3);font-weight:700}
+#modal .em.ph{color:#B1B3B3;font-weight:400}#modal .em i{width:3px;height:44px;background:var(--red);margin-left:4px;animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+#modal .chipb{height:60px;padding:0 24px;border:2px solid #CBC9C7;background:#fff;font-size:var(--m);font-weight:600}#modal .chipb.on{background:var(--ink);border-color:var(--ink);color:#fff}
+#modal .kb{display:flex;flex-direction:column;gap:8px;background:var(--bg);padding:14px}#modal .kb div{display:flex;gap:8px}
+#modal .kb button{flex:1;height:64px;border:0;background:#fff;font-size:var(--l);box-shadow:0 1px 0 #CBC9C7}#modal .kb button:active{background:var(--red);color:#fff}
+#modal .kb .w2{flex:2;font-size:var(--m);font-weight:700}#modal .kb .w3{flex:3;font-size:var(--m);font-weight:700}
+#modal input{display:block;width:100%;margin-top:8px;height:72px;border:2px solid #CBC9C7;font:inherit;font-size:var(--l);padding:0 20px}
+#modal label{font-size:var(--m);font-weight:700}
+#modal .row{display:flex;gap:14px;margin-top:12px}#modal .row button{height:80px;border:0;font-size:var(--m);font-weight:700;padding:0 36px}
+#lb{position:absolute;inset:0;background:rgba(16,24,32,.94);display:none;z-index:25;flex-direction:column;align-items:center;justify-content:center;gap:20px}#lb.on{display:flex}
+#lb .f{max-width:1760px;max-height:930px;overflow:auto;background:#fff}#lb img{display:block;max-width:1760px}
+#lb video{max-width:1700px;max-height:900px;display:none}
+#lb button{height:64px;padding:0 36px;border:0;background:#fff;font-size:var(--m);font-weight:700}
+
+sup.reg{font-size:.5em;line-height:0;vertical-align:.75em;margin-left:.03em}
+/* ---------- admin ---------- */
+#admin{position:absolute;inset:0;background:var(--bg);z-index:40;display:none;overflow:hidden}#admin.on{display:block}
+#admin .ah{height:112px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 48px}
+#admin .ah b{font-size:var(--h3)}#admin .ah button{height:64px;padding:0 32px;border:0;background:#fff;color:var(--ink);font-size:var(--m);font-weight:700}
+#admin .ab{display:grid;grid-template-columns:640px 1fr;gap:32px;padding:36px 48px;height:968px}
+#admin .card2{background:#fff;padding:28px 32px;display:flex;flex-direction:column;gap:14px}
+#admin h3{margin:0;font-size:var(--l)}#admin .row2{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#admin .opt{height:52px;padding:0 20px;border:2px solid #CBC9C7;background:#fff;font-size:var(--s);font-weight:700}#admin .opt.on{background:var(--ink);border-color:var(--ink);color:#fff}
+#admin input{height:52px;border:2px solid #CBC9C7;font:inherit;font-size:var(--m);padding:0 14px;width:100%}
+#review #idleBtn{white-space:nowrap}#admin .lbl{line-height:1.35;font-size:var(--s);color:var(--gray)}#admin .stat{display:flex;flex-direction:column}#admin .stat b{font-size:var(--h2);line-height:1}#admin .stat span{font-size:var(--s);color:var(--gray)}
+#admin .bars2 div{display:grid;grid-template-columns:260px 1fr 60px;gap:12px;align-items:center;font-size:var(--s);margin-bottom:8px}#admin .bars2 i{height:18px;background:var(--red);display:block}
+#admin .act{height:56px;padding:0 22px;border:0;background:var(--ink);color:#fff;font-size:var(--s);font-weight:700}#admin .act.ghost2{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+#admin .warn{color:var(--red);font-weight:700}
+#pin{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:24px}#pin .dots{display:flex;gap:18px}#pin .dots i{width:26px;height:26px;border:3px solid var(--ink)}#pin .dots i.f{background:var(--ink)}
+#pin .pad{display:grid;grid-template-columns:repeat(3,120px);gap:12px}#pin .pad button{height:100px;border:0;background:#fff;font-size:var(--h2);font-weight:700}
+/* ---------- review aids (not part of the kiosk) ---------- */
+.src{display:none;margin-top:18px;font-size:var(--s);line-height:1.4;color:#8A5A00;background:#FFF4D6;padding:8px 12px;align-self:flex-start}
+body.srcs .src{display:block}
+body.srcs .nw{background:#FFE9A8;box-shadow:0 0 0 4px #FFE9A8}
+body.srcs .card .src{position:absolute;right:16px;bottom:30px;margin:0}
+#review{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);display:flex;gap:4px;padding:6px;background:#101820;z-index:50;font:600 12px/1 system-ui,sans-serif;border-radius:4px}
+#review button{border:0;background:#2b2e33;color:#fff;padding:7px 9px;font:inherit;border-radius:3px;white-space:nowrap}
+body.cmopen #review{left:calc((100% - 380px) / 2)}
+#review button.on{background:#D71920}#review span{color:#B1B3B3;padding:7px 6px}
+/* ---------- review comments (review builds only) ---------- */
+#cm{position:absolute;inset:0;z-index:48;pointer-events:none;display:none}body.cmon #cm{display:block}
+body.cplace #cm{pointer-events:auto;cursor:crosshair;background:rgba(16,24,32,.06)}
+#cm .pin{position:absolute;width:52px;height:52px;margin:-52px 0 0 -4px;border:0;padding:0;background:none;pointer-events:auto;cursor:pointer}
+#cm .pin b{position:absolute;left:0;top:0;width:52px;height:52px;border-radius:50% 50% 50% 0;background:#D71920;color:#fff;font:700 24px/52px system-ui,sans-serif;text-align:center;box-shadow:0 3px 10px rgba(0,0,0,.35);border:3px solid #fff}
+#cm .pin.done b{background:#7a7f86}#cm .pin.draft b{background:#101820}#cm .pin.hi b{outline:5px solid #F5C400}
+#cmPanel{position:fixed;top:0;right:0;bottom:0;width:380px;background:#f6f6f5;border-left:1px solid #d8d8d6;z-index:60;display:none;flex-direction:column;font:14px/1.4 system-ui,sans-serif;color:#101820}
+body.cmopen #cmPanel{display:flex}
+#cmPanel header{padding:14px 16px;background:#101820;color:#fff;display:flex;align-items:center;justify-content:space-between}#cmPanel header b{font-size:15px}
+#cmPanel header button{background:none;border:0;color:#fff;font-size:20px;cursor:pointer}
+#cmPanel .body{flex:1;overflow:auto;padding:14px 16px;display:flex;flex-direction:column;gap:14px}
+#cmPanel h4{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#6b6f75}
+#cmPanel input,#cmPanel textarea{width:100%;box-sizing:border-box;border:1px solid #c9c9c6;border-radius:4px;padding:8px 10px;font:inherit;background:#fff}
+#cmPanel textarea{min-height:96px;resize:vertical}#cmPanel input.err{border-color:#D71920;box-shadow:0 0 0 2px rgba(215,25,32,.15)}#cmPanel .err-t{margin:6px 0 0;font-size:12px;color:#D71920}
+#cmPanel .btn{border:0;border-radius:4px;padding:8px 12px;font:600 13px system-ui,sans-serif;cursor:pointer;background:#101820;color:#fff}
+#cmPanel .btn.red{background:#D71920}#cmPanel .btn.ghost{background:#fff;color:#101820;border:1px solid #c9c9c6}
+#cmPanel .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#cmPanel .scrn{background:#fff;border:1px solid #e1e1de;border-radius:4px;padding:10px 12px;font-weight:600}
+#cmPanel .item{background:#fff;border:1px solid #e1e1de;border-left:4px solid #D71920;border-radius:4px;padding:10px 12px;cursor:pointer}
+#cmPanel .item.done{border-left-color:#7a7f86;opacity:.7}#cmPanel .item.hi{box-shadow:0 0 0 2px #F5C400}
+#cmPanel .item .meta{font-size:12px;color:#6b6f75;margin-top:6px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#cmPanel .item .meta a{color:#101820;text-decoration:underline;cursor:pointer}
+#cmPanel .item p{margin:0;white-space:pre-wrap}#cmPanel .item p.ctx{margin-top:8px;padding:8px 10px;background:#eef6f0;border-radius:4px;font-size:13px;color:#1c5a2e}#cmPanel .num{display:inline-block;min-width:22px;height:22px;border-radius:11px;background:#D71920;color:#fff;font-weight:700;font-size:12px;text-align:center;line-height:22px;margin-right:8px}
+#cmPanel .item.done .num{background:#7a7f86}
+#cmPanel .all a{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #e1e1de;color:#101820;text-decoration:none;cursor:pointer}#cmPanel .all a.cur{font-weight:700}
+#cmPanel footer{padding:12px 16px;border-top:1px solid #d8d8d6;display:flex;flex-direction:column;gap:8px}
+#cmPanel .hint{font-size:12px;color:#6b6f75}#cmPanel .note{font-size:12px;color:#1c7c3c}
+
+/* ---------- Series update, Nov 30: black top nav, larger left column ---------- */
+.hdr{background:#101820;border-bottom:0;padding-right:64px}
+.hdr .home{padding:0 36px 0 64px}
+.hdr nav{border-left:1px solid rgba(255,255,255,.16)}
+.hdr nav button{color:#fff;font-size:var(--l);padding:0 14px}
+.hdr nav button.cur{background:none;color:#E2262D}
+.hdr .util{border-left:1px solid rgba(255,255,255,.16)}
+.hdr .util button{color:#fff;font-size:var(--l);padding:0 0 0 36px}
+.hdr .util button.cur{color:#E2262D}
+.lcol .label{font-size:30px}
+.lcol .detail{font-size:30px;line-height:1.42}
+.lcol .sub{border-top:0;gap:12px;margin-top:36px}
+.lcol .sub button{border:2px solid var(--line);min-height:80px;padding:14px 24px;font-size:30px;line-height:1.2;color:var(--gray);gap:18px}
+.lcol .sub button i{display:none}
+.lcol .sub button.cur{border-color:var(--ink);color:var(--ink)}
+.lcol .ctas{margin-top:12px;padding-top:0}
+.lcol:not(:has(.sub)) .ctas{margin-top:36px}
+.lcol .ctas .tk{height:auto;min-height:80px;flex-grow:1;justify-content:flex-start;text-align:left;line-height:1.2;border:2px solid var(--line);padding:14px 24px;font-size:30px;gap:16px}
+.lcol .ctas .tk img{width:36px;height:36px;flex:none}
+/* four or more sub-menu items: slightly tighter buttons so the column still fits */
+.lcol:has(.sub button:nth-child(4)) .sub{gap:10px}
+.lcol:has(.sub button:nth-child(4)) .sub button,.lcol:has(.sub button:nth-child(4)) .ctas .tk{min-height:68px;padding-top:10px;padding-bottom:10px}
+.lcol:has(.sub button:nth-child(4)) .ctas{margin-top:10px}
+
+/* ---------- Series update, Dec 1: client review notes ---------- */
+/* top nav: regular weight, current page bold with a red bar; widths held so nothing shifts */
+.hdr nav button,.hdr .util button{font-weight:400;display:flex;justify-content:center;align-items:stretch}
+.hdr nav button span,.hdr .util button span{position:relative;display:inline-flex;flex-direction:column;justify-content:center;padding:0 10px}
+.hdr nav button span:before,.hdr .util button span:before{content:attr(data-t);font-weight:700;height:0;overflow:hidden;visibility:hidden}
+.hdr nav button.cur,.hdr .util button.cur{color:#fff;font-weight:700}
+.hdr nav button.cur span:after,.hdr .util button.cur span:after{content:'';position:absolute;left:0;right:0;bottom:0;height:6px;background:#E2262D}
+.hdr .util button{padding:0 0 0 26px}
+/* left menu: inactive tabs gray, active tab white with red edge, shadow and chevron; same size either way */
+.lcol .sub button{border:0;background:#EDEDEB;color:#77787A;position:relative;box-shadow:none}
+.lcol .sub button .chev{display:none;width:12px;height:20px;flex:none;color:var(--red)}
+.lcol .sub button .k{margin-left:auto}
+.lcol .sub button.cur{background:#fff;color:var(--ink);font-weight:700;box-shadow:inset 8px 0 0 var(--red),0 3px 14px rgba(16,24,32,.16)}
+.lcol .sub button.cur .chev{display:block;margin-left:auto}
+.lcol .sub button.cur .k~.chev{margin-left:0}
+/* the brochure / take-away button reads as an action: white, outlined, download mark, set apart */
+.lcol .sub+div+.ctas,.lcol .sub~.ctas{margin-top:32px}
+.lcol .ctas .tk{background:#fff;border:2px solid var(--line);box-shadow:0 3px 14px rgba(16,24,32,.10);font-weight:700}
+.lcol .ctas .tk span{flex:1 1 auto}
+.lcol .ctas .tk .dlic{width:30px;height:30px;flex:none;color:var(--ink)}
+.lcol:has(.sub button:nth-child(4)) .sub~.ctas{margin-top:16px}
+/* main menu: cards separated by a gutter on light gray */
+#home .grid{gap:20px;padding:20px;background:var(--bg);border-top:0}
+#home .card:nth-child(n) .ph img{inset:0;height:100%}
+.card .tx{padding:36px 36px 34px}
+.card .go:before{display:none}
+/* QuickSpray canister view: product copy sits on the right, above the canister */
+.rcopy{position:absolute;left:56px;right:40px;top:56px;font-size:30px;line-height:1.42;color:var(--gray);z-index:1}
+/* loop: answer takes the question's place */
+#attract .aonly .a{margin-top:194px}
+.lcol:has(.sub button:nth-child(4)) .sub button,.lcol:has(.sub button:nth-child(4)) .ctas .tk{min-height:64px}
+.lcol .ctas .tk{align-items:center}
+
+/* ---------- Main menu, Dec 1: each card lifts off the page; touch shows a red line across the top ---------- */
+#home .grid{gap:24px;padding:24px;background:#E9E9E7}
+#home .card{position:relative;background:#fff;box-shadow:0 1px 2px rgba(16,24,32,.08),0 8px 24px rgba(16,24,32,.12);transition:transform .12s ease,box-shadow .12s ease}
+#home .card:after{content:'';position:absolute;left:0;right:0;top:0;height:6px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .18s ease;z-index:2}
+#home .card:active{transform:translateY(2px);box-shadow:0 1px 2px rgba(16,24,32,.08),0 3px 10px rgba(16,24,32,.12)}
+#home .card:active:after{transform:scaleX(1)}
+
+/* ---------- Loop, Dec 1: product logo per segment; the TPO title logo fades in place instead of shrinking to the corner ---------- */
+#attract:not(.intro) .logo{left:330px;top:470px;height:200px;opacity:0;transition:opacity .6s ease}
+#attract .pl{position:absolute;left:88px;opacity:0;transform:translateX(70px);transition:opacity .45s ease,transform .6s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+#attract .pl.on{opacity:1;transform:none}
+#attract .pl.out{opacity:0;transform:translateX(-70px);transition:opacity .3s ease,transform .45s cubic-bezier(.6,0,.8,.3)}
+#attract.intro .pl{opacity:0}
+
+/* ---------- Dec 1: take-away card anchored at the bottom of the left column, distinct from the menu tabs ---------- */
+.lcol .ctas{margin-top:auto!important;padding-top:28px}
+.lcol .ctas .tk.qc{background:none;border:0;box-shadow:none;padding:0;min-height:0;height:auto;gap:20px;align-items:center;font-size:30px;font-weight:700}
+.lcol .ctas .tk.qc img,.lcol .ctas .tk.qc .qph{width:68px;height:68px;flex:none;border:2px solid var(--line);padding:5px;background:#fff;box-sizing:border-box}
+.lcol .ctas .tk.qc .qph{display:flex;align-items:center;justify-content:center;border-style:dashed;font-style:normal;font-size:16px;color:var(--gray);font-weight:700}
+.lcol .ctas .tk.qc span small{display:block;font-size:var(--m);font-weight:400;color:var(--gray);margin-top:8px}
+.lcol:has(.sub button:nth-child(4)) .ctas{padding-top:12px}
+.lcol:has(.sub button:nth-child(4)) .ctas .tk.qc img,.lcol:has(.sub button:nth-child(4)) .ctas .tk.qc .qph{width:68px;height:68px;padding:5px}
+.lcol.bigl .label{font-size:var(--h1)!important;line-height:1.08;letter-spacing:-.01em;margin-top:6px!important}
+.lcol.bigl .sub{margin-top:48px}
+
+/* ---------- Dec 1: QS15 copy sits lower and wraps around the spray gun and wand ---------- */
+.rcopy{top:60px;left:56px;right:auto;width:450px}
+.rcopy .rwrap{display:none;float:right;width:684px;height:560px;shape-outside:polygon(684px 0,684px 560px,0 560px,0 420px,440px 150px,440px 66px,684px 66px)}
+.qscan{clip-path:inset(0 0 0 0)}
+.rcopy .nw{white-space:normal}
+/* red product line on the left matches the headline size, all sections */
+.lcol .label{font-size:var(--h1)!important;line-height:1.08;letter-spacing:-.01em;margin-top:6px!important}
+.lcol .label+.detail{margin-top:20px!important}
+.rcopy .rlead{color:var(--red);font-weight:700}
+
+/* ---------- Dec 1: galleries page through, with a thumbnail strip to jump ---------- */
+#lb.set{justify-content:flex-start;padding:40px 0 0;gap:0}
+#lb.set .f{flex:1;min-height:0;max-height:none;width:1600px;max-width:1600px;overflow:hidden;background:none;display:flex!important;align-items:center;justify-content:center;touch-action:pan-y}
+#lb.set .f img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;user-select:none;-webkit-user-drag:none}
+#lb .nav,#lb .lbbar .cnt,#lb .lbbar .strip{display:none}
+#lb.set .nav{display:flex;position:absolute;top:calc(50% - 110px);width:88px;height:88px;padding:0;border-radius:50%;background:rgba(255,255,255,.92);color:var(--ink);align-items:center;justify-content:center}
+#lb.set .nav svg{width:36px;height:36px}#lb.set .prev{left:56px}#lb.set .next{right:56px}
+#lb .lbbar{display:flex;align-items:center;gap:24px}
+#lb.set .lbbar{width:100%;padding:24px 56px 32px;justify-content:space-between}
+#lb.set .lbbar .cnt{display:block;color:#fff;font-size:var(--l);font-weight:700;min-width:120px}
+#lb.set .lbbar .strip{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;max-width:1440px;padding:4px}
+#lb .strip button{flex:none;width:132px;height:88px;padding:0;border:0;background:#000;opacity:.45;outline:4px solid transparent;transition:opacity .2s}
+#lb .strip button img{width:100%;height:100%;object-fit:cover;display:block}
+#lb .strip button.cur{opacity:1;outline-color:#fff}
+#lb.set .lbbar>button{flex:none}
+
+/* documents: tap a page to read it full size (the old "Scroll to read" chip is gone) */
+.dscroll .dpage{position:relative;display:block;width:100%;border:0;padding:0;background:none;flex:none}
+.dscroll .dpage img{width:100%;display:block;background:#fff;box-shadow:0 10px 40px rgba(16,24,32,.14)}
+.dpage .zoom{position:absolute;right:16px;bottom:16px;width:64px;height:64px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(16,24,32,.25)}
+.dpage .zoom svg{width:30px;height:30px}
+#lb:not(.set) .f{max-height:960px}
+
+/* documents in the lightbox: fit to width, tap to zoom to 2x and drag around */
+#lb:not(.set) .f{width:1600px;max-width:1600px;max-height:940px;touch-action:pan-x pan-y}
+#lb:not(.set) .f img{width:100%;max-width:none}
+#lb.zoom .f img{width:200%;cursor:zoom-out}
+#lb .zhint{display:none;color:#fff;font-size:var(--m)}
+#lb.on:not(.set) .zhint{display:none}
+#lb:not(.set) .lbbar{gap:40px}
+
+/* ---------- Dec 1: aerosol line in four cards; narrower left column on this screen ---------- */
+.topic.narrow{grid-template-columns:600px 1fr}
+.ag{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:20px;padding:40px;background:var(--bg)}
+.ag .c{background:#fff;display:flex;flex-direction:column;padding:30px 24px 28px;box-shadow:0 1px 2px rgba(16,24,32,.06),0 6px 20px rgba(16,24,32,.08);min-height:0}
+.ag .cans{flex:none;height:470px;display:flex;justify-content:center;align-items:flex-end;gap:14px;margin-bottom:32px}
+.ag .cans img{height:100%;width:auto;max-width:48%;object-fit:contain}
+.ag .cans img:only-child{max-width:80%}
+.ag h4{font-size:var(--l);line-height:1.18;font-weight:700;min-height:3.6em}
+.ag p{font-size:var(--s);line-height:1.42;color:var(--gray);margin-top:14px}
+.ag p b{color:var(--ink)}
+
+/* Dec 1: generic Take it with you card removed; document-specific cards stay */
+.lcol .ctas:empty{display:none}
+/* ---------- Series update, Dec 1: product name as a red eyebrow above the headline; video tabs and videos ---------- */
+.lcol .label,.lcol.bigl .label{font-size:28px!important;line-height:1.25;letter-spacing:0;margin:0 0 18px!important;font-weight:700;color:var(--red)}
+.lcol .label+h1{margin-top:0}
+.lcol h1.state+.detail{margin-top:24px!important}
+.lcol .sub button .play{width:40px;height:40px;flex:none;margin-left:auto;color:var(--red)}
+.lcol .sub button:not(.cur) .play{color:var(--gray)}
+.vid{justify-content:center}
+.vid .cap{display:none}
+.vid video,.vid iframe{border-top:1px solid var(--line)}
+.vid iframe{width:100%;aspect-ratio:16/9;border:0;background:#000;flex-shrink:0}
+.vid .badge{position:absolute;right:56px;bottom:20px}
+.vph{width:100%;aspect-ratio:16/9;background:var(--bg);border:2px dashed var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:var(--gray)}
+.vph svg{width:96px;height:96px}.vph b{font-size:var(--h3);color:var(--ink)}.vph span{font-size:var(--m)}
+.dl3{display:flex;flex-direction:column;gap:14px;margin-top:24px}
+.dl3>span{position:relative;padding-left:30px;display:block}
+.dl3>span:before{content:'';position:absolute;left:0;top:.5em;width:12px;height:12px;background:var(--red)}
+.dl3 b{color:var(--ink)}
+.lcol.tight .detail{font-size:26px!important;line-height:1.36!important}
+.lcol.tight .dl3{gap:8px;margin-top:16px}
+.lcol.tight .sub{margin-top:24px;gap:10px}
+.lcol.tight .sub button{min-height:64px;padding-top:10px;padding-bottom:10px}
+
+/* ---------- Dec 1: Cover Tape as three steps ---------- */
+.steps{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:40px;background:var(--bg)}
+.steps .s{position:relative;background:transparent;display:flex;flex-direction:column}
+.steps .im{position:relative;flex:1;overflow:hidden;background:#E9E9E7;box-shadow:0 1px 2px rgba(16,24,32,.06),0 6px 20px rgba(16,24,32,.08)}
+.steps .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.steps .ph{position:absolute;inset:18px;border:2px dashed #C9C7C4;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--gray);font-size:var(--s);padding:20px}
+.steps .tx{padding:4px 0 20px;flex:none;display:block}
+.steps .n{font-size:var(--s);font-weight:700;color:var(--red);letter-spacing:.06em;text-transform:uppercase}
+.steps h4{font-size:44px;font-weight:700;line-height:1;margin:0;color:var(--red)}
+.steps .tx p:last-child{font-size:var(--s);line-height:1.4;color:var(--gray);margin-top:10px}
+
+/* ---------- Dec 2: aerosol cards are type + membrane banners over larger cans; no write-ups ---------- */
+.ag{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.35fr) minmax(0,1.35fr)}
+.ag .c{padding:0;justify-content:flex-start}
+.ag .bn{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#101820;color:#fff;padding:18px 22px}
+.ag .bn b{font-size:var(--l);font-weight:700}
+.ag .bn span{font-size:20px;font-weight:700;letter-spacing:.06em;padding:6px 12px;background:var(--red);color:#fff}
+.ag .bn span.pvc{background:#1E4DA1}
+.ag .cans{flex:1;height:auto;min-height:0;margin:0;padding:40px 18px 36px;align-items:flex-end}
+.ag .cans figure{margin:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:0}
+.ag .cans figure img{height:auto;max-height:100%;width:auto;max-width:100%;min-height:0;object-fit:contain;flex:1 1 auto}
+.ag .c:not(.two) .cans figure img{max-width:88%}
+.ag .cans figcaption{font-size:var(--s);font-weight:700;margin-top:14px;text-align:center;white-space:nowrap}
+.ag{grid-template-columns:minmax(0,200px) minmax(0,200px) minmax(0,1fr) minmax(0,1fr);gap:12px;padding:40px 24px}
+.ag .bn{padding:16px 14px;flex-wrap:wrap}
+.ag .bn b{font-size:30px}
+.ag .bn span{font-size:18px;padding:5px 9px}
+.ag .cans{padding:40px 12px 36px;gap:12px}
+.ag .cans figure{height:auto}
+.ag .cans figure img,.ag .c:not(.two) .cans figure img{height:600px;max-height:none;width:auto;max-width:none;flex:none}
+.ag .cans figure{flex:none}
+.ag .bn{flex-direction:column;align-items:flex-start;gap:10px}
+.ag .cans{padding-top:28px}
+.ag .cans figure img{max-width:none!important}
+
+/* ---------- Loop opening, Dec 10: the TPO logo drops in from huge and lands with a thud (even-scale bounce and screen shake; no ring) ---------- */
+#attract .logo{left:229px;top:430px;height:220px;width:1462px;transform-origin:50% 50%}
+#attract.intro .logo,#attract:not(.intro) .logo{left:229px;top:430px;height:220px}
+#attract.land .logo{animation:land 1.25s both}
+@keyframes land{
+ 0%{opacity:0;transform:scale(14);filter:blur(4px);animation-timing-function:cubic-bezier(.5,0,.95,.5)}
+ 12%{opacity:1}
+ 58%{transform:scale(.96);filter:blur(0);animation-timing-function:cubic-bezier(.2,.8,.3,1)}
+ 72%{transform:scale(1.015)}
+ 86%{transform:scale(.997)}
+ 100%{opacity:1;transform:scale(1);filter:blur(0)}}
+#attract.intro:not(.land) .logo{animation:none}
+#attract.land .l{animation:thud .5s .72s both}
+#attract.land .r{visibility:hidden}   /* the shake moves the red panel; keep the video area from peeking out at the top right */
+@keyframes thud{0%{transform:translateY(0)}15%{transform:translateY(18px)}32%{transform:translateY(-10px)}50%{transform:translate(4px,6px)}68%{transform:translate(-2px,-3px)}84%{transform:translateY(1px)}100%{transform:none}}
+
+/* Dec 10 (global): in a rail, the red line replaces the black heading above it, at the heading's size */
+.rail .subhead:has(+ p[style*="color:var(--red)"]){display:none}
+.rail .subhead + p[style*="color:var(--red)"]{font-size:var(--h2)!important;line-height:1.12;margin-top:0!important;letter-spacing:-.005em}
+
+/* Dec 10 (global): the enlarge cue is a labeled red pill, not a bare icon */
+.zoom{font-style:normal;position:absolute;right:24px;bottom:24px;width:auto!important;height:64px!important;padding:0 28px 0 22px;border-radius:32px!important;gap:12px;background:var(--red)!important;color:#fff!important;font-size:var(--m);font-weight:700;white-space:nowrap;box-shadow:0 6px 18px rgba(16,24,32,.28)!important;display:flex!important;align-items:center;pointer-events:none}
+.zoom svg{width:30px;height:30px;flex:none}
+.zoom.zfix{position:absolute;left:50%;right:auto!important;bottom:36px;top:auto;transform:translateX(-50%);z-index:4}
+.ag .c{background:transparent!important;box-shadow:none!important}
+.ag .bn{background:transparent!important;color:var(--red)!important;padding:0 0 18px!important;flex-direction:column!important;align-items:flex-start!important;flex-wrap:nowrap!important;justify-content:flex-start!important;gap:12px!important}
+.ag .bn b{font-size:44px!important;line-height:1;font-weight:700;color:var(--red)}
+.ag .bn span{font-size:var(--m)!important;padding:8px 14px!important;letter-spacing:.04em}
+.ag .cans{background:#fff;box-shadow:0 1px 2px rgba(16,24,32,.06),0 6px 20px rgba(16,24,32,.08)}
+.ag .cans figure:not(:has(figcaption))::after{content:'';display:block;flex:none;height:calc(var(--s) * 1.42 + 3px)}
+.rail .list.lg div{font-size:var(--l);line-height:1.36}
+.rail .list.lg{gap:20px}
+.msfeat{position:absolute;left:28px;bottom:36px;width:320px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;z-index:2}
+.msfeat img{position:static!important;width:260px!important;height:auto!important;object-fit:contain!important;flex:none;mix-blend-mode:normal;filter:drop-shadow(0 8px 14px rgba(16,24,32,.18))}
+.msfeat p{font-size:var(--l);line-height:1.25;font-weight:700;color:var(--ink)}
+
+/* ================= VERSION B: content and storytelling layouts (Dec 13) ================= */
+.topic.vb .lcol .detail{font-size:30px;line-height:1.36;margin-top:22px!important;color:var(--gray)}
+.topic.vb .lcol .detail b.big50{display:block;color:var(--red);font-size:44px;line-height:1.1}
+.topic.vb .lcol .detail b.psr{display:block;color:var(--red);font-size:44px;line-height:1.1}
+.pts{margin-top:30px;display:flex;flex-direction:column;gap:18px}
+.pts>div{display:flex;align-items:center;gap:20px;font-size:28px;line-height:1.2;font-weight:700}
+.pts .ic{width:52px;height:52px;flex:none;color:var(--red);padding:9px;background:#FBE8E8;border-radius:50%}
+.pts .ic.no{color:var(--ink);background:var(--bg)}
+.pts .ic.no path[stroke-width="2.4"]{color:var(--red);stroke:var(--red)}
+.topic.vb .lcol .sub{margin-top:36px}
+.topic.vb .lcol:has(.pts) .sub{margin-top:32px}
+.topic.vb.narrow .lcol .detail{font-size:26px}
+.fine{font-size:var(--s);line-height:1.4;color:var(--gray)}
+.tag{align-self:flex-start}
+
+/* Recover 1: three checks */
+.rr{position:absolute;inset:0;background:var(--bg);padding:44px 44px 36px;display:flex;flex-direction:column;gap:20px}
+.rr .cards{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;min-height:0}
+.rr .c{background:#fff;box-shadow:0 1px 2px rgba(16,24,32,.06),0 6px 20px rgba(16,24,32,.08);padding:34px 30px 32px;display:flex;flex-direction:column}
+.rr .c .art{flex:1;display:flex;align-items:center;min-height:0}.rr .c svg{width:100%;height:auto}
+.rr .c .n{width:48px;height:48px;background:var(--red);color:#fff;font-size:28px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:20px}
+.rr .c h4{margin:18px 0 0;font-size:var(--h3);line-height:1.12}
+.rr .c p{margin-top:12px;font-size:var(--m);line-height:1.38;color:var(--gray);min-height:2.76em}
+.rr .plus{background:#fff;display:flex;align-items:center;gap:24px;padding:22px 30px;border-left:8px solid var(--red)}
+.rr .plus .ic{width:64px;height:64px;color:var(--red);flex:none}
+.rr .plus b{display:block;font-size:var(--l)}.rr .plus span{display:block;margin-top:4px;font-size:var(--m);color:var(--gray)}
+
+/* Recover 2: Fleece-Back */
+.fbv{position:absolute;inset:0;display:grid;grid-template-columns:440px 1fr;background:var(--bg)}
+.fbv .ph{position:relative;overflow:hidden}.fbv .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.cmpw{padding:52px 48px 40px;display:flex;flex-direction:column;gap:22px}
+.cmpw .kick{font-size:var(--m);font-weight:700;color:var(--gray);text-transform:uppercase;letter-spacing:.06em}
+.stks{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:end}
+.stk p{font-size:var(--l);font-weight:700;line-height:1.2;margin-bottom:16px}
+.stk.r p{color:var(--red)}
+.stk .ly{height:124px;display:flex;align-items:center;padding:0 20px;font-size:var(--m);font-weight:700;background:#fff;border:2px solid var(--line);border-bottom:0;line-height:1.2}
+.stk .ly:last-child{border-bottom:2px solid var(--line)}
+.stk .ly.old{background:repeating-linear-gradient(135deg,#7A7C80 0 10px,#6E7074 10px 20px);color:#fff;border-color:#6E7074}
+.stk .ly.red{background:var(--red);color:#fff;border-color:var(--red);height:150px}
+.stk .ly.x{background:#fff;border:2px dashed #B9B8B5;border-bottom:0;color:var(--gray)}
+.spec{margin-top:auto;background:#fff;padding:22px 26px;display:flex;justify-content:space-between;align-items:baseline;gap:20px}
+.spec span{font-size:var(--m);color:var(--gray)}.spec b{font-size:var(--l)}
+
+/* Recover 3: TPO over TPO */
+.tot{position:absolute;inset:0;background:#fff;display:grid;grid-template-columns:1fr 360px}
+.tot .asm{position:relative;align-self:center;justify-self:center;width:760px;margin-top:10px}
+.tot .asm img{display:block;width:760px;height:auto;animation:asmIn .8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes asmIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.tot .cl{position:absolute;display:flex;flex-direction:column;font-size:var(--l);font-weight:700;white-space:nowrap}
+.tot .cl i{display:block;width:3px;background:var(--ink);position:relative}
+.tot .cl.new{left:52%;top:-70px;color:var(--red);animation:clDrop 1s .6s cubic-bezier(.2,.7,.2,1) both}
+.tot .cl.new span{transform:translateX(-50%)}
+.tot .cl.new i{height:142px;background:var(--red);margin-top:10px;transform-origin:top;animation:grow .6s 1s both}
+.tot .cl.new i:after{content:'';position:absolute;left:-7px;bottom:-8px;width:17px;height:17px;border-radius:50%;background:var(--red);animation:ping 2.4s 1.6s infinite}
+.tot .cl.old{left:34%;bottom:-6px;animation:fadeUp .7s 1.5s both}
+.tot .cl.old i{height:240px;margin-top:-236px;transform-origin:bottom;animation:grow .6s 1.6s both}
+.tot .cl.old i:before{content:'';position:absolute;left:-7px;top:-8px;width:17px;height:17px;border-radius:50%;background:var(--ink)}
+.tot .cl.old span{margin-top:10px}
+@keyframes clDrop{from{opacity:0;transform:translateY(-40px)}to{opacity:1;transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(215,25,32,.5)}70%{box-shadow:0 0 0 22px rgba(215,25,32,0)}100%{box-shadow:0 0 0 0 rgba(215,25,32,0)}}
+.totr{background:var(--bg);border-left:1px solid var(--line);padding:64px 36px;display:flex;flex-direction:column}
+.totr .pts{margin-top:36px;gap:28px}.totr .pts>div{font-size:var(--l);align-items:flex-start}.totr .pts span{padding-top:10px}
+
+/* QS15 */
+.qsv{position:absolute;inset:0;display:grid;grid-template-columns:1fr 400px;overflow:hidden}
+.qsv .ph{position:relative;background:#fff}
+.qsv .ph>img{position:absolute;left:-10px;top:24px;width:1240px;height:auto;max-width:none;pointer-events:none}
+.qsv .nums{display:grid;grid-template-rows:1fr 1fr;position:relative;z-index:1}
+.qsv .nums>div{padding:44px 48px;display:flex;flex-direction:column;justify-content:flex-end}
+.qsv .nums .e{background:var(--red);color:#fff}.qsv .nums .o{background:rgba(244,244,242,.9);color:var(--gray)}
+.qsv .v{font-size:240px;line-height:.78;font-weight:700;letter-spacing:-.03em}.qsv .t{margin-top:24px;font-size:var(--h3);font-weight:700}
+.calc{position:absolute;left:40px;right:40px;bottom:32px;background:#fff;border:2px solid var(--line);box-shadow:0 8px 28px rgba(16,24,32,.12);padding:24px 28px;display:flex;flex-direction:column;gap:14px;z-index:2}
+.calc .ct{font-size:var(--m);font-weight:700}
+.calc .srow{display:flex;align-items:center;gap:14px}
+.calc .srow>button{width:60px;height:60px;border:0;background:var(--ink);color:#fff;font-size:34px;font-weight:700;line-height:1}
+.calc .srow>b{font-size:44px;min-width:116px;text-align:center}.calc .srow>span{font-size:var(--m);color:var(--gray);margin-right:auto}
+.calc .pre{display:flex;gap:6px}.calc .pre button{height:48px;padding:0 14px;border:2px solid var(--line);background:#fff;font-size:var(--s);font-weight:700}
+.calc .pre button.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.calc .res{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.calc .res>div{background:var(--bg);padding:12px 16px;display:flex;flex-direction:column;gap:6px}
+.calc .res span{font-size:var(--s);color:var(--gray);line-height:1.25}.calc .res b{font-size:44px;line-height:1}
+.calc .res .e b{color:var(--red)}
+.calc .res .d{background:var(--red);flex-direction:column}.calc .res .d b,.calc .res .d span{color:#fff}
+.calc .fine{font-size:16px}
+
+/* Cover Tape */
+.ctv{position:absolute;inset:0;background:var(--bg);padding:36px 40px;display:flex;flex-direction:column;gap:22px}
+.proc{background:#fff;padding:24px 30px;display:flex;flex-direction:column;gap:18px;box-shadow:0 1px 2px rgba(16,24,32,.06),0 6px 20px rgba(16,24,32,.08)}
+.proc .row{display:flex;flex-direction:column;gap:10px}
+.proc .lb{font-size:var(--m);font-weight:700;color:var(--gray)}.proc .lb.r{color:var(--red)}
+.proc .fl{display:flex;align-items:center;gap:10px;flex-wrap:nowrap}
+.proc .st{padding:12px 18px;background:var(--bg);font-size:var(--m);font-weight:700;white-space:nowrap;border:2px solid transparent}
+.proc .st.x,.proc .st.x2{color:#A3A4A6;background:#fff;border:2px dashed #CFCDCA;text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:3px}
+.proc .st.x2{text-decoration:none;color:var(--ink);border-style:dashed;border-color:var(--red);background:#FDF3F3}
+.proc .st.g{background:var(--red);color:#fff}
+.proc .ar{font-style:normal;color:#A3A4A6;font-size:var(--m);font-weight:700}
+.proc .gone{margin-left:auto;font-size:var(--m);font-weight:700;color:var(--red);white-space:nowrap;padding-left:16px}
+.ts{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ts .s{display:flex;flex-direction:column;min-height:0}
+.ts .im{flex:1;position:relative;overflow:hidden;box-shadow:0 1px 2px rgba(16,24,32,.06),0 6px 20px rgba(16,24,32,.08)}
+.ts .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ts p,.sa3 p{display:flex;align-items:center;gap:14px;font-size:36px;font-weight:700;color:var(--ink);padding-top:14px}
+.ts p b,.sa3 p b{width:44px;height:44px;background:var(--red);color:#fff;font-size:24px;display:flex;align-items:center;justify-content:center;flex:none}
+
+/* MembraneShield 1 */
+.msd{position:absolute;inset:0;background:#000;overflow:hidden}
+.msd video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stages{position:absolute;left:32px;right:32px;bottom:32px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stg{background:rgba(255,255,255,.86);padding:22px 26px 24px;border-top:8px solid #B9B8B5;transition:background .35s,border-color .35s,transform .35s}
+.stg b{display:block;font-size:var(--h2);line-height:1;color:var(--gray);transition:color .35s}
+.stg p{margin-top:12px;font-size:var(--m);line-height:1.35;color:var(--gray)}
+.stg.on{background:#fff;border-top-color:var(--red);transform:translateY(-8px)}.stg.on b{color:var(--red)}.stg.on p{color:var(--ink)}
+.ovb{position:absolute;right:32px;top:32px;display:flex;align-items:center;gap:16px;border:0;background:#fff;padding:14px 26px 14px 16px;font-size:var(--m);font-weight:700;box-shadow:0 6px 18px rgba(16,24,32,.28);text-align:left}
+.ovb svg{width:56px;height:56px;color:var(--red);flex:none}.ovb small{display:block;font-weight:400;color:var(--gray);font-size:var(--s);margin-top:2px}
+.vid .back{position:absolute;left:56px;bottom:36px;height:64px;padding:0 28px;border:0;background:var(--ink);color:#fff;font-size:var(--m);font-weight:700}
+
+/* MembraneShield 2: options */
+.opts{position:absolute;inset:0;background:var(--bg);padding:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:1fr 1fr;gap:20px}
+.opts .o{background:#fff;padding:34px 32px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 1px 2px rgba(16,24,32,.06),0 6px 20px rgba(16,24,32,.08);border:0;text-align:left;position:relative;overflow:hidden}
+.opts .k{font-size:var(--l);font-weight:700;line-height:1.2}
+.opts .v{font-size:150px;line-height:.85;font-weight:700;color:var(--red);letter-spacing:-.03em}
+.opts .v em{font-style:normal;color:#CFCDCA;margin:0 .08em}.opts .v small{font-size:var(--h3);color:var(--ink);letter-spacing:0;margin-left:10px}
+.opts .v.sm{font-size:var(--h2);line-height:1.1;letter-spacing:0}
+.opts .s{font-size:var(--m);color:var(--gray)}
+.opts .im img{width:190px;height:auto;align-self:flex-end;filter:drop-shadow(0 8px 14px rgba(16,24,32,.18));margin:-10px -6px -10px 0}
+.opts .ds{padding:0;flex-direction:row;align-items:stretch}
+.opts .ds img{width:46%;object-fit:cover;object-position:top;display:block;border-right:1px solid var(--line)}
+.opts .ds span{padding:34px 26px;display:flex;flex-direction:column;justify-content:space-between}
+.opts .ds b{font-size:var(--l);line-height:1.2}.opts .ds small{font-size:var(--m);font-weight:700;color:var(--red)}
+
+/* SA TPO */
+.sa3{position:absolute;inset:0;background:var(--bg);padding:28px 40px 40px;display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:14px}
+.sa3 .s{display:grid;grid-template-columns:220px 1fr;align-items:stretch;min-height:0}
+.sa3 .s p{padding-top:0;align-self:center;font-size:44px}
+.sa3 .s p b{width:52px;height:52px;font-size:28px}
+.sa3 .im{position:relative;overflow:hidden;box-shadow:0 1px 2px rgba(16,24,32,.06),0 6px 20px rgba(16,24,32,.08)}
+.sa3 .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sa3 .ovb.in{top:auto;bottom:56px;right:56px}
+.sac{position:absolute;inset:0;background:var(--bg);padding:32px 40px 28px;display:flex;flex-direction:column;gap:18px}
+.sac video{width:100%;flex:1;min-height:0;object-fit:contain;background:#000}
+.sac .proc{flex:none;padding:18px 26px;gap:12px}
+.sac .proc .row{flex-direction:row;align-items:center;gap:20px}.sac .proc .lb{width:300px;flex:none}
+.sac .res{align-self:flex-start;display:flex;align-items:center;gap:14px;border:0;background:none;padding:0;font-size:var(--m);font-weight:700;color:var(--ink)}
+.sac .res svg{width:44px;height:44px;color:var(--ink)}.sac .res small{color:var(--gray);font-weight:400;margin-left:8px}
+
+/* Version B badge in the review bar */
+#review .vb{background:#D71920;color:#fff;border-radius:3px;padding:7px 9px;font-weight:700}
+
+/* process rows on a shared grid, so kept steps line up and dropped steps read as gaps */
+.proc .fl{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0 38px;align-items:stretch}
+.proc .st{position:relative;text-align:center;white-space:normal;line-height:1.2;display:flex;align-items:center;justify-content:center;min-height:58px}
+.proc .st:not(:last-child):after{content:'→';position:absolute;right:-31px;top:50%;transform:translateY(-50%);color:#A3A4A6;font-weight:700;text-decoration:none}
+.proc .st.skip{background:#fff;border:2px dashed var(--red);color:var(--red)}
+.sac .proc .fl{flex:1}
+.opts .v.two{font-size:112px}
+.stks{align-items:end}
+.rr .c h4{min-height:2.24em;display:flex;align-items:flex-end}
+.cmpw{justify-content:center}.cmpw .spec{margin-top:34px}
+.opts .v.two{font-size:96px}
+.rr .c h4{min-height:3.36em}
+#review .vb{white-space:nowrap}
+.rr .c h4{display:block}.rr .c p{min-height:4.14em;margin-top:6px}
+.rr .c h4{min-height:0}.rr .c p{min-height:6.6em}
+</style>
+</head>
+<body>
+<div id="stage">
+<section class="scr" id="attract" aria-label="Touch to start"></section>
+<section class="scr" id="home"></section>
+<section class="scr" id="topic"></section>
+<section class="scr" id="docs"></section>
+<section class="scr" id="map"></section>
+<div id="modal" role="dialog" aria-modal="true"><div class="box" id="m-box"></div></div>
+<div id="admin" role="dialog" aria-modal="true" aria-label="Kiosk admin"></div>
+<div id="cm" aria-hidden="true"></div>
+<div id="lb" role="dialog" aria-modal="true"><div class="f"><img id="lb-img" alt=""></div><video id="lb-vid" controls playsinline></video><button class="nav prev" data-act="lb-prev" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></button><button class="nav next" data-act="lb-next" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></button><div class="lbbar"><span class="cnt"></span><span class="zhint">Tap the page to zoom in</span><div class="strip"></div><button data-act="lb-close">Close</button></div></div>
+</div>
+<aside id="cmPanel" aria-label="Review comments"></aside>
+<div id="review"><span>Preview</span><span class="vb">Version B</span><button id="toA">Open Version A</button><button data-go="attract">Loop</button><button data-go="home">Menu</button>
+<button data-go="recover">Recover</button><button data-go="qs15">QS15</button><button data-go="aerosols">Aerosols</button><button data-go="tape">Tape</button><button data-go="shield">MembraneShield</button><button data-go="sa">SA TPO</button><button data-go="map">Map</button><button data-go="docs">Docs</button>
+<button id="cmBtn">Comments</button><button id="adminBtn">Admin</button><button id="idleBtn">Idle reset: off</button></div>
+<script>
+const $ = s => document.querySelector(s);
+const SRC = {
+  k: '2026 TPO kiosk',
+  rm: '2026 Repair & Maintenance kiosk',
+  loop: '2026 TPO attract loop',
+  g: 'GAF concept sketch (IRE kiosk)',
+  fb: 'GAF feedback, Nov 2026',
+  n: 'NEW: needs GAF approval'
+};
+const src = (...k) => `<p class="src">Copy: ${k.map(x => SRC[x] || x).join(' · ')}</p>`;
+const QR = 'img/qr.png';
+
+/* ================= VERSION B =================
+   Same menu, loop, header, admin and review tools as Version A.
+   Each sub-page now carries its own headline (h), support line (d) and points (pts), so it tells one story.
+   t.head, t.label, t.cta and t.card are the main-menu copy and are unchanged from Version A. */
+const IC = {
+  box: '<path d="M3 8l9-5 9 5v8l-9 5-9-5z M3 8l9 5 9-5 M12 13v8" />',
+  layers: '<path d="M12 3l9 5-9 5-9-5z M3 13l9 5 9-5" />',
+  fix: '<path d="M9 3h6l-1 4h-4z M12 7v13 M9.5 10.5l5 1.5 M9.5 14l5 1.5 M9.5 17.5l3 1" />',
+  swap: '<path d="M4 8h14l-4-4 M20 16H6l4 4" />',
+  can: '<path d="M7 7h10v13H7z M9 7V4h6v3 M10 11h4" />',
+  dolly: '<path d="M5 3l3 14h11 M9 12h8V5H8 M8 20a1.5 1.5 0 1 0 0.01 0 M18 20a1.5 1.5 0 1 0 0.01 0" />',
+  carry: '<path d="M6 9h12l-1 11H7z M9 9V6a3 3 0 0 1 6 0v3" />',
+  spray: '<path d="M8 9h7v12H8z M10 9V6h3v3 M13 4h2 M17 3l2-1 M17 5h3 M17 7l2 1" />',
+  clean: '<path d="M4 20l6-6 M10 14l6-10 4 3-6 9z M3 21h8" />',
+  tear: '<path d="M4 18h16 M6 14h12 M9 10l3-6 3 6" />',
+  crew: '<path d="M8 8a3 3 0 1 0 0.01 0 M16 8a3 3 0 1 0 0.01 0 M3 20c0-3 2-5 5-5s5 2 5 5 M11 20c0-3 2-5 5-5s5 2 5 5" />',
+  bldg: '<path d="M4 21V6l8-3 8 3v15z M9 21v-5h6v5 M8 9h2 M14 9h2 M8 12h2 M14 12h2" />',
+  bucket: '<path d="M5 7h14l-2 13H7z M5 7c0-2 14-2 14 0" />',
+  clock: '<path d="M12 4a8 8 0 1 0 0.01 0 M12 8v4l3 2" />',
+  brush: '<path d="M4 20c3 0 5-2 5-5l3-3 3 3-3 3c-3 0-5 2-8 2z M12 12l7-7 2 2-7 7" />',
+  sun: '<path d="M12 8a4 4 0 1 0 0.01 0 M12 2v3 M12 19v3 M2 12h3 M19 12h3 M4.9 4.9l2.1 2.1 M17 17l2.1 2.1 M4.9 19.1L7 17 M17 7l2.1-2.1" />',
+  check: '<path d="M4 12l5 5L20 6" />'
+};
+const ic = (k, no) => `<svg class="ic${no ? ' no' : ''}" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</g>${no ? '<path d="M3 21L21 3" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>' : ''}</svg>`;
+const pts = list => `<div class="pts">${list.map(([k, t, no]) => `<div>${ic(k, no)}<span>${t}</span></div>`).join('')}</div>`;
+const PLAYB = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="currentColor"/><path d="M16 12.5v15l12-7.5z" fill="#fff"/></svg>';
+const flow = (steps) => `<div class="fl" style="--n:${steps.length}">${steps.map(([s, c]) => `<span class="st ${c || ''}">${s}</span>`).join('')}</div>`;
+
+/* Recover, sub-page 1: simple line drawings, one per check (schematic, not product drawings) */
+const RR_ART = {
+  one: `<svg viewBox="0 0 320 210" aria-hidden="true"><g fill="none" stroke="#101820" stroke-width="3" stroke-linejoin="round">
+    <path d="M20 176l20-14 20 14 20-14 20 14 20-14 20 14 20-14 20 14 20-14 20 14 20-14 20 14 20-14 20 14" />
+    <rect x="20" y="124" width="280" height="38" fill="#EDEDEB"/><rect x="20" y="104" width="280" height="20" fill="#7A7C80"/></g>
+    <rect x="20" y="40" width="280" height="20" fill="none" stroke="#D71920" stroke-width="3" stroke-dasharray="10 8"/>
+    <path d="M160 66v26m-10-10l10 10 10-10" fill="none" stroke="#D71920" stroke-width="3"/>
+    <text x="20" y="28" font-size="17" font-weight="700" fill="#D71920">New roof</text><text x="304" y="118" font-size="17" font-weight="700" fill="#fff" text-anchor="end" dx="-10">1 existing roof</text></svg>`,
+  dry: `<svg viewBox="0 0 320 210" aria-hidden="true"><g fill="none" stroke="#101820" stroke-width="3" stroke-linejoin="round">
+    <path d="M20 176l20-14 20 14 20-14 20 14 20-14 20 14 20-14 20 14 20-14 20 14 20-14 20 14 20-14 20 14" />
+    <rect x="20" y="124" width="280" height="38" fill="#EDEDEB"/><rect x="20" y="104" width="280" height="20" fill="#7A7C80"/></g>
+    <path d="M160 18c-16 24-26 38-26 52a26 26 0 0 0 52 0c0-14-10-28-26-52z" fill="#fff" stroke="#101820" stroke-width="3"/>
+    <circle cx="160" cy="62" r="42" fill="none" stroke="#D71920" stroke-width="5"/><path d="M131 33l58 58" stroke="#D71920" stroke-width="5"/></svg>`,
+  sound: `<svg viewBox="0 0 320 210" aria-hidden="true"><g fill="none" stroke="#101820" stroke-width="3" stroke-linejoin="round">
+    <rect x="20" y="58" width="280" height="20" fill="#7A7C80"/><rect x="20" y="78" width="280" height="30" fill="#EDEDEB"/>
+    <path d="M20 122l20-14 20 14 20-14 20 14 20-14 20 14 20-14 20 14 20-14 20 14 20-14 20 14 20-14 20 14" />
+    <path d="M44 128h36M62 128v54M44 182h36 M142 128h36M160 128v54M142 182h36 M240 128h36M258 128v54M240 182h36" /></g>
+    <circle cx="282" cy="30" r="20" fill="#D71920"/><path d="M272 30l7 7 13-14" fill="none" stroke="#fff" stroke-width="4"/></svg>`
+};
+
+/* Fleece-Back: what the recover leaves out (schematic layer stacks) */
+const FB_STACK = (title, layers, red) => `<div class="stk${red ? ' r' : ''}"><p>${title}</p>${layers.map(([n, c]) => `<div class="ly ${c || ''}">${n}</div>`).join('')}</div>`;
+
+const BROCHURE_RECOVER = 'https://www.gaf.com/en-us/document-library/documents/brochures-&-literature/single-ply-recover-brochure-comeg528.pdf';
+const AERO = [
+  ['Cleaner', 'TPO', [5]],
+  ['Cleaner', 'PVC', [6]],
+  ['Primer', 'TPO', [3, 4]],
+  ['Adhesive', 'TPO', [1, 2], ['Standard', 'LV50 Low VOC']]
+];
+const QS = { now: 10, elite: 15 };   // squares per canister, from the supplied QS15 copy
+const qsCount = sq => ({ a: Math.ceil(sq / QS.now), b: Math.ceil(sq / QS.elite) });
+const TOPICS = [
+  { id: 'recover', cta: 'Explore Recover', nav: 'TPO Recover', label: 'Recover with GAF TPO', card: 'img/recover-photo.jpg',
+    head: 'Skip the tear-off and recover straight over the old roof',
+    srcs: ['n'], docs: [0, 1, 2, 3], brochure: { label: 'Get the recover brochure', title: 'Single-Ply Recover brochure', url: BROCHURE_RECOVER, qr: 'img/qr-recover-brochure.png' },
+    views: [
+      { id: 'ready', n: 'Identify the Opportunity', h: 'Is this roof ready for a recover?', d: 'Check three things before you plan a tear-off.',
+        r: () => `<div class="rr"><div class="cards">${[['one', 'One existing roof', 'Already recovered once? Tear off both roofs and reroof.'], ['dry', 'No significant moisture or deterioration', ''], ['sound', 'Structurally sound', '']].map(([k, h, p], i) => `<div class="c fade" style="animation-delay:${i * .08}s"><div class="art">${RR_ART[k]}</div><span class="n">${i + 1}</span><h4>${h}</h4>${p ? `<p>${p}</p>` : '<p></p>'}</div>`).join('')}</div>
+          <div class="plus fade" style="animation-delay:.3s">${ic('sun')}<div><b>Bonus: energy mitigation</b><span>A solar reflective TPO surface over a dark roof can help mitigate energy use.</span></div></div>
+          <p class="fine">Recover suitability depends on existing roof conditions, local building codes and GAF system requirements.</p></div>` },
+      { id: 'fb', n: 'Recover with Fleece-Back', h: 'Recover with fewer layers.', d: '',
+        lpts: [['box', 'Less material to order and handle'], ['layers', 'No separation sheet or cover board*'], ['fix', 'Mechanically attached or adhered with LRF adhesive']],
+        r: () => `<div class="fbv"><div class="ph fade"><img src="img/fleece-photo.jpg" alt="Crew walking a new EverGuard Fleece-Back TPO roof"></div>
+          <div class="cmpw fade" style="animation-delay:.1s"><p class="kick">Over modified bitumen</p><div class="stks">
+          ${FB_STACK('Conventional recover', [['New membrane'], ['Separation sheet or cover board', 'x'], ['Existing mod bit roof', 'old']])}
+          ${FB_STACK('EverGuard® TPO Fleece-Back', [['Fleece-Back TPO', 'red'], ['Existing mod bit roof', 'old']], true)}</div>
+          <p class="fine">*In applicable modified bitumen recover assemblies.</p>
+          <div class="spec"><span>Membrane thicknesses</span><b>60 · 80 · 100 · 115 · 135 mil</b></div></div></div>` },
+      { id: 'tot', n: 'Recover Directly over TPO', k: 'Industry Exclusive', h: 'New TPO. Existing roof.', d: 'Recover a structurally sound TPO roof directly, with new smooth EverGuard® TPO.',
+        r: () => `<div class="tot"><div class="asm">
+            <img src="img/tpo-over-tpo-assembly.jpg" alt="Roof assembly: new smooth EverGuard TPO adhered over the existing TPO roof">
+            <div class="cl new"><span>New smooth EverGuard® TPO</span><i></i></div>
+            <div class="cl old"><i></i><span>Existing TPO stays in place</span></div></div>
+          <aside class="totr"><span class="tag">Industry Exclusive</span>${pts([['tear', 'An alternative to tear-off'], ['crew', 'Labor-saving'], ['bldg', 'Less disruption to the building']])}</aside></div>` }
+    ] },
+  { id: 'qs15', cta: 'See specs', nav: 'Quick Spray Elite15™', noTake: true, label: 'GAF TPO Quick Spray Elite15™ Adhesive', card: 'img/card-qs15.jpg', isNew: true,
+    head: 'Same canister, more coverage',
+    srcs: ['n'], docs: [4],
+    views: [
+      { id: 'more', n: 'More Squares per Canister', k: 'New', h: 'Same canister, more coverage.', d: '<b class="big50">50% more coverage</b>',
+        lpts: [['can', 'Fewer canisters'], ['swap', 'Fewer changeovers'], ['dolly', 'Less material handling']],
+        bleed: true, r: () => `<div class="qsv">
+          <div class="ph"><img src="img/qs15-canister-15sq.jpg" alt="EverGuard TPO Quick Spray Elite 15 canister, 15 squares, with hose and spray gun" class="fade">
+            <div class="calc fade" style="animation-delay:.2s">${qsCalc()}</div></div>
+          <div class="nums"><div class="fade e"><p class="v">15</p><p class="t">squares per canister</p></div>
+          <div class="fade o" style="animation-delay:.15s"><p class="v">10</p><p class="t">the current canister</p></div></div></div>` },
+      { id: 'film', n: 'Spray Pattern Video', vid: true, h: 'See the spray pattern.', d: '',
+        r: () => `<div class="vid"><video src="vid/qs15-spray-pattern.mp4" poster="img/poster-qs15-spray.jpg" controls autoplay playsinline></video></div>` }
+    ] },
+  { id: 'aerosols', cta: 'View aerosols', nav: 'Aerosols', label: 'Aerosol Accessories', badge: 'Industry First', card: 'img/card-aerosol.jpg', narrow: true,
+    head: 'Less equipment, less cleanup and faster job completion!',
+    srcs: ['n'], docs: [5],
+    views: [
+      { id: 'line', n: 'The aerosol line', h: 'Big convenience for small jobs.', d: 'Portable aerosol cleaners, primers and adhesives for repairs and localized applications.',
+        lpts: [['carry', 'Easy to carry'], ['spray', 'Convenient to use'], ['brush', 'Less equipment cleanup']],
+        r: () => `<div class="ag">${AERO.map(([type, mem, cans, caps]) => `<div class="c${cans.length > 1 ? ' two' : ''}"><div class="bn"><b>${type}</b><span class="${mem.toLowerCase()}">${mem}</span></div><div class="cans">${cans.map((k, n) => `<figure><img src="img/can-${k}.jpg" alt="GAF ${mem} ${type.toLowerCase()} aerosol">${caps ? `<figcaption>${caps[n]}</figcaption>` : ''}</figure>`).join('')}</div></div>`).join('')}</div>` }
+    ] },
+  { id: 'tape', cta: 'Explore Cover Tape', nav: 'Cover Tape', label: 'Primerless Cover Tape', badge: 'Industry First', card: 'img/tape-photo.jpg',
+    head: 'Cures like traditional cover tape, without the primer!',
+    srcs: ['n'], docs: [6],
+    views: [
+      { id: 'tape', n: 'Skip the Primer', h: 'Skip the primer. Skip the wait.', d: 'Cures like traditional cover tape. Use it for stripping in edge metal.',
+        r: () => `<div class="ctv"><div class="proc fade">
+            <div class="row"><p class="lb">Conventional cover tape</p>${flow([['Clean'], ['Prime', 'x'], ['Flash off', 'x'], ['Apply'], ['Roll']])}</div>
+            <div class="row"><p class="lb r">Primerless Cover Tape</p>${flow([['Clean', 'g'], ['No primer', 'skip'], ['No flash-off', 'skip'], ['Peel and stick', 'g'], ['Roll', 'g']])}</div></div>
+          <div class="ts">${[['Clean', 'tape-step-clean', 'Wiping the membrane and edge metal clean'], ['Peel and stick', 'tape-step-peel', 'Peeling the release liner as the cover tape is applied'], ['Roll', 'tape-step-roll', 'Rolling the cover tape down with a hand roller']].map(([h, f, a], k) => `<div class="s fade" style="animation-delay:${.1 + k * .06}s"><div class="im"><img src="img/${f}.jpg" alt="${a}"></div><p><b>${k + 1}</b>${h}</p></div>`).join('')}</div></div>` },
+      { id: 'pull', n: 'See the Adhesion Performance', vid: true, h: 'How well does it hold without primer?', d: 'Watch the pull test.',
+        r: () => `<div class="vid"><div class="vph"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 12.5v15l12-7.5z" fill="currentColor"/></svg><b>Pull test video</b><span>Video to come from GAF</span></div></div>` },
+      { id: 'how', n: 'See How It Installs', vid: true, h: 'See how it installs.', d: '',
+        r: () => `<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/0FqR6CfYr68?rel=0&amp;modestbranding=1&amp;enablejsapi=1" onload="this.contentWindow.postMessage('{&quot;event&quot;:&quot;listening&quot;}', '*')" title="How to install EverGuard Primerless TPO Cover Tape" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><span class="badge src">Streaming from YouTube for review; the show build needs the video file</span></div>` }
+    ] },
+  { id: 'shield', cta: 'See how it works', nav: 'MembraneShield', label: 'EverGuard® TPO with MembraneShield Temporary Dirt-Blocking Film', card: 'img/card-ms.jpg',
+    head: 'Peel back the film and walk away from a&nbsp;spotless roof',
+    srcs: ['n'], docs: [7, 8],
+    views: [
+      { id: 'how', n: 'See How It Works', h: 'Install it. Peel it. Walk away.', d: 'Deliver a clean roof without a separate membrane cleaning step.',
+        r: () => S.msOv ? `<div class="vid"><video src="vid/ms-15s.mp4" poster="img/poster-ms-15s.jpg" controls autoplay playsinline data-end="ms-back"></video><button class="back" data-act="ms-back">← Back to the peel demo</button></div>`
+          : `<div class="msd"><video src="vid/loop-ms.mp4" poster="img/poster-ms-peel-loop.jpg" autoplay muted loop playsinline data-stages="1"></video>
+          <button class="ovb" data-act="ms-ov">${PLAYB}<span>Watch the overview<small>0:21</small></span></button>
+          <div class="stages">${[['Protect.', 'Factory-applied film helps keep the membrane clean during installation.'], ['Peel.', 'Remove the film when installation is complete, within the specified removal period.'], ['Reveal.', 'Reveal the clean membrane underneath.']].map(([h, p], i) => `<div class="stg${i ? '' : ' on'}" data-stg="${i}"><b>${h}</b><p>${p}</p></div>`).join('')}</div></div>` },
+      { id: 'opts', n: 'Product Options', h: 'Available on smooth and fleece-back TPO.', d: '',
+        r: () => `<div class="opts">
+          <div class="o fade"><p class="k">EverGuard® TPO Smooth</p><p class="v two">60<em>/</em>80<small>mil</small></p></div>
+          <div class="o fade" style="animation-delay:.05s"><p class="k">EverGuard® TPO Fleece-Back</p><p class="v">60<small>mil</small></p></div>
+          <div class="o fade im" style="animation-delay:.1s"><img src="img/ms-seam-film.png" alt="MembraneShield seam film roll"><p class="k">5″ Field-Applied Seam Film</p><p class="s">Protects new seams</p></div>
+          <div class="o fade" style="animation-delay:.15s"><p class="k">Seam film applicator</p><p class="v sm">Available</p></div>
+          <div class="o fade" style="animation-delay:.2s"><p class="k">Colors</p><p class="v sm">Ask about color options</p></div>
+          <button class="o fade ds" style="animation-delay:.25s" data-lb="img/ms-sellsheet.jpg"><img src="img/ms-sellsheet.jpg" alt="MembraneShield data sheet"><span><b>Full data sheet</b><small>Tap to read</small></span></button></div>` },
+      { id: 'rir', n: 'See How It Installs', vid: true, h: 'See how it installs.', d: 'Roofing It Right: full installation video.',
+        r: () => `<div class="vid"><video src="vid/ms-roofing-it-right.mp4" poster="img/poster-ms-roofing-it-right.jpg" controls playsinline></video></div>` }
+    ] },
+  { id: 'sa', cta: 'Explore SA TPO', nav: 'SA TPO', label: 'EverGuard® Self-Adhered TPO', card: 'img/card-sa-peel.jpg',
+    head: 'Peel, stick and&nbsp;roll.<br>No buckets, odors or wait times.',
+    srcs: ['n'], docs: [9],
+    views: [
+      { id: 'how', n: 'How Self-Adhered Works', h: 'The adhesive is already there.', d: '<b class="psr">Peel. Stick. Roll.</b>',
+        lpts: [['spray', 'No conventional bonding adhesive application', 1], ['bucket', 'No adhesive buckets', 1], ['clock', 'No adhesive flash-off wait', 1]],
+        r: () => S.saVid ? `<div class="vid"><video src="vid/sa-promo.mp4" poster="img/sa-poster-promo.jpg" controls autoplay playsinline data-end="sa-back"></video><button class="back" data-act="sa-back">← Back</button></div>`
+          : `<div class="sa3">${[['Peel.', 'sa-step-peel', 'Crew removing the release liner from Self-Adhered TPO'], ['Stick.', 'sa-step-stick', 'Crew applying the membrane to the substrate'], ['Roll.', 'sa-step-roll', 'Rolling the membrane with a weighted roller']].map(([h, f, a], k) => `<div class="s fade" style="animation-delay:${k * .08}s"><p><b>${k + 1}</b>${h}</p><div class="im"><img src="img/${f}.jpg" alt="${a}"></div></div>`).join('')}
+          <button class="ovb in" data-act="sa-vid">${PLAYB}<span>Watch the product video<small>0:55</small></span></button></div>` },
+      { id: 'cmp', n: 'Compare Installation Methods', vid: true, h: 'See the difference in installation.', d: 'Adhered TPO installed side by side, in timelapse.',
+        r: () => `<div class="sac"><video src="vid/sa-comparison.mp4" poster="img/sa-poster-comparison.jpg" controls autoplay muted playsinline></video>
+          <div class="proc">
+            <div class="row"><p class="lb">Conventional adhered TPO</p>${flow([['Apply bonding adhesive', 'x2'], ['Wait for flash-off', 'x2'], ['Lay membrane'], ['Roll']])}</div>
+            <div class="row"><p class="lb r">Self-Adhered TPO</p>${flow([['Peel liner', 'g'], ['No flash-off wait', 'skip'], ['Lay membrane', 'g'], ['Roll', 'g']])}</div></div>
+          <button class="res" data-lb="vid/sa-overview.mp4">${PLAYB}<span>Technical resource: Roofing It Right product overview <small>4:03</small></span></button></div>` }
+    ] }
+];
+function qsCalc() {
+  const sq = S.qsSq || 300, c = qsCount(sq);
+  return `<p class="ct">Estimate canisters for your roof</p>
+    <div class="srow"><button data-act="qs-step" data-d="-50" aria-label="Fewer squares">−</button><b data-qs="sq">${sq.toLocaleString()}</b><span>squares</span><button data-act="qs-step" data-d="50" aria-label="More squares">+</button>
+    <span class="pre">${[100, 300, 500, 1000].map(v => `<button data-act="qs-set" data-v="${v}" class="${v === sq ? 'on' : ''}">${v.toLocaleString()}</button>`).join('')}</span></div>
+    <div class="res"><div><b data-qs="a">${c.a}</b><span>Current 10-square canister</span></div><div class="e"><b data-qs="b">${c.b}</b><span>Quick Spray Elite15™ canisters</span></div><div class="d"><b data-qs="d">${c.a - c.b}</b><span>fewer canisters</span></div></div>
+    <p class="fine">Estimate at stated coverage, rounded up to whole canisters. Actual coverage may vary.</p>`;
+}
+const HAIL = ['Adhered EverGuard® TPO 60 mil Fleece-back Membrane over adhered 5/8” DEXcell FA VSH™ Glass Mat Roof Board', 'Adhered EverGuard® TPO 60 mil Fleece-back Membrane over adhered 5/8” DensDeck® StormX™ Prime Roof Board', 'Adhered EverGuard® TPO 60 mil Smooth Membrane over adhered 5/8” DEXcell FA VSH™ Glass Mat Roof Board', 'Adhered EverGuard® TPO 80 mil Fleece-back Membrane over simultaneously fastened 5/8” DEXcell FA VSH™ Glass Mat Roof Board', 'Adhered EverGuard® TPO 60 mil Fleece-back Membrane over simultaneously fastened 7/16” OSB', null];
+const ZOOM = '<i class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span>Tap to enlarge</span></i>';
+// Dec 10: one clear "Tap to enlarge" label pinned to the visible panel (the per-page icon scrolled out of view)
+const docScroll = (pages, alt) => `<div class="dscroll">${pages.map((f, i) => `<button class="dpage" data-lb="${f}" aria-label="Enlarge ${alt}${pages.length > 1 ? ', page ' + (i + 1) : ''}"><img src="${f}" alt="${alt}${pages.length > 1 ? ', page ' + (i + 1) : ''}"></button>`).join('')}</div>${ZOOM.replace('class="zoom"', 'class="zoom zfix"')}`;
+const BYID = Object.fromEntries(TOPICS.map(t => [t.id, t]));
+const DOCS = [['Data sheet', 'EverGuard® TPO Fleece-Back'], ['Brochure', 'Re-roof with Fleeceback'], ['Brochure', 'TPO over TPO'], ['Assemblies', 'GAF Hail Systems'], ['Data sheet', 'TPO Quick Spray Adhesive'], ['Product page', 'EverGuard® Aerosols'], ['Product page', 'Primerless TPO Cover Tape'], ['Data sheet', 'MembraneShield'], ['Video', 'Roofing it Right: MembraneShield'], ['Video', 'Roofing it Right: Self-Adhered TPO']];
+/* ---------- kiosk settings (admin), saved on this kiosk ---------- */
+const CFG_KEY = 'gafk-tpob-settings';
+const CFG = Object.assign({ kiosk: 'TPO-B-01', show: 'Show name', idle: 60, secs: 11, pin: '2026' }, (() => { try { return JSON.parse(localStorage.getItem(CFG_KEY)) || {}; } catch (e) { return {}; } })());
+function saveCfg() { try { localStorage.setItem(CFG_KEY, JSON.stringify(CFG)); } catch (e) {} }
+const LOOP_ALL = [   // client copy, Nov 30
+  { id: 'shield', go: 'shield', label: 'MembraneShield', q: 'Tired of scrubbing brand-new white TPO before handoff?', a: 'Install it. Peel it. Walk away. Factory-applied dirt-blocking film keeps roofs spotless up to 90&nbsp;days.', m: '<video src="vid/loop-ms.mp4" muted loop playsinline></video>', s: 'loop' },
+  { id: 'extreme', go: 'home', label: 'EverGuard Extreme', q: 'What kills standard TPO in extreme heat?', a: 'Heat aging. EverGuard Extreme® is built for high-temp, high-UV roofs where standard TPO taps out.', m: '<img class="kb" src="img/recover-photo.jpg" alt="">', s: 'n', badge: 'Placeholder: EverGuard Extreme footage needed' },
+  { id: 'recover', go: 'recover', label: 'TPO Recover', q: 'Why pay for a tear-off when the deck is dry?', a: 'Skip the dumpster. Recover directly over existing roofs to cut labor, landfill costs, and building disruption.', m: '<video src="vid/loop-recover.mp4" muted loop playsinline></video>', s: 'loop' },
+  { id: 'qs15', go: 'qs15', label: 'Quick Spray 15', q: 'Still burning crew hours with buckets and rollers?', a: 'Spray, flash, roll. QS15 cuts adhesive labor in half with fast, consistent spray coverage.', m: '<video src="vid/loop-qs15.mp4" muted loop playsinline></video>', s: 'n', badge: 'Placeholder: rough drone clip from the South Carolina shoot' }
+];
+if (!Array.isArray(CFG.loopOff)) CFG.loopOff = [];
+const LOOP = LOOP_ALL.filter(c => !CFG.loopOff.includes(c.id)).length ? LOOP_ALL.filter(c => !CFG.loopOff.includes(c.id)) : LOOP_ALL;
+document.documentElement.style.setProperty('--secs', CFG.secs + 's');
+
+const S = { view: {}, docs: [] };
+let cur = 'attract', curTopic = null;
+
+const header = active => `<header class="hdr"><button class="home" data-go="home" aria-label="Menu"><img src="img/everguard-tpo-reverse-ol.png" alt="GAF EverGuard TPO Single-Ply Roofing Systems"></button>
+  <nav>${TOPICS.map(t => `<button data-go="${t.id}" class="${active === t.id ? 'cur' : ''}"><span data-t="${t.nav}">${t.nav}</span></button>`).join('')}</nav>
+  <div class="util"><button data-go="map" class="${active === 'map' ? 'cur' : ''}"><span data-t="Plant map">Plant map</span></button></div></header>`;
+
+const DL = '<svg class="dlic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M6.5 9.5 12 15l5.5-5.5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>';
+const PLAY = '<svg class="play" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M16 12.5v15l12-7.5z" fill="currentColor"/></svg>';
+function rTopic(t) {
+  const v = t.views.find(x => x.id === S.view[t.id]) || t.views[0];
+  const h = v.h || t.head, d = v.d !== undefined ? v.d : (t.detail || '');
+  return header(t.id) + `<div class="topic vb${t.narrow ? ' narrow' : ''}"><div class="lcol fade">
+    <p class="label">${t.label.replace(/(\w+-\w+)/g, '<span style="white-space:nowrap">$1</span>')}</p><h1 class="state" style="margin-top:0">${h}</h1>${d ? `<p class="detail">${d}</p>` : ''}${v.lpts ? pts(v.lpts) : ''}
+    ${t.views.length > 1 ? `<div class="sub">${t.views.map(x => `<button data-view="${x.id}" class="${x === v ? 'cur' : ''}"><i></i><span>${x.n}</span>${x.vid ? PLAY : `${x.k ? `<span class="k">${x.k}</span>` : ''}<svg class="chev" viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3"/></svg>`}</button>`).join('')}</div>` : ''}
+    ${src(...t.srcs.map(s => s === 'n' ? 'Version B copy: needs GAF approval' : SRC[s]))}
+    ${t.noTake ? '' : `<div class="ctas">${t.brochure ? `<button class="tk qc" data-act="brochure" data-t="${t.id}">${t.brochure.qr ? `<img src="${t.brochure.qr}" alt="QR code for the ${t.brochure.title}">` : `<i class="qph">QR</i>`}<span>${t.brochure.label}<small>${t.brochure.qr ? 'Tap to scan with your phone' : 'Tap for details'}</small></span></button>` : ''}</div>`}</div>
+    <div class="rcol fade" style="animation-delay:.08s${v.bleed ? ';overflow:visible;background:#fff' : ''}">${v.r()}</div></div>`;
+}
+function rRight() { const t = curTopic; if (!t) return; const v = t.views.find(x => x.id === S.view[t.id]) || t.views[0]; const rc = $('#topic .rcol'); if (rc) { rc.innerHTML = v.r(); supReg(rc); msWire(); } }
+/* MembraneShield: the Protect / Peel / Reveal captions follow the looping peel video */
+function msWire() {
+  const vEl = document.querySelector('#topic video[data-stages]'); if (!vEl) return;
+  const cut = [0, 1.6, 3.9];   // seconds into loop-ms.mp4 where each stage starts (6.1 s loop)
+  vEl.addEventListener('timeupdate', () => { const t = vEl.currentTime, k = t >= cut[2] ? 2 : t >= cut[1] ? 1 : 0; document.querySelectorAll('#topic .stg').forEach((s, i) => s.classList.toggle('on', i === k)); });
+}
+document.addEventListener('ended', e => { const b = e.target.dataset && e.target.dataset.end; if (b) { if (b === 'ms-back') S.msOv = false; if (b === 'sa-back') S.saVid = false; rRight(); } }, true);
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-act]'); if (!a || !curTopic) return;
+  const k = a.dataset.act;
+  if (k === 'qs-step' || k === 'qs-set') {
+    S.qsSq = k === 'qs-set' ? +a.dataset.v : Math.min(5000, Math.max(50, (S.qsSq || 300) + +a.dataset.d));
+    const c = qsCount(S.qsSq), q = s => document.querySelector(`#topic [data-qs="${s}"]`);
+    q('sq').textContent = S.qsSq.toLocaleString(); q('a').textContent = c.a; q('b').textContent = c.b; q('d').textContent = c.a - c.b;
+    document.querySelectorAll('#topic .pre button').forEach(b => b.classList.toggle('on', +b.dataset.v === S.qsSq));
+    track('qs_calc', { value: S.qsSq });
+  }
+  if (k === 'ms-ov') { S.msOv = true; rRight(); }
+  if (k === 'ms-back') { S.msOv = false; rRight(); }
+  if (k === 'sa-vid') { S.saVid = true; rRight(); }
+  if (k === 'sa-back') { S.saVid = false; rRight(); }
+});
+function rHome() {
+  return header() + `
+    <div class="grid">${TOPICS.map((t, i) => `<button class="card fade" data-go="${t.id}" style="animation-delay:${i * .05}s;position:relative"><span class="ph">${t.isNew ? '<span class="new">New</span>' : t.badge ? `<span class="new">${t.badge}</span>` : ''}<img src="${t.card}" alt=""></span>
+    <span class="tx"><span class="p">${t.label.replace(/ Temporary Dirt-Blocking Film| Adhesive 15/, m => m === ' Adhesive 15' ? ' 15' : '').replace('Spray 15', 'Spray&nbsp;15')}</span><h3>${t.head.replace(/(\b\w{1,6}-\w{1,6}\b)/g, '<span style="white-space:nowrap">$1</span>')}</h3><span class="go"><b>${(t.cta || 'See how').replace(/ (\S+)$/, '&nbsp;$1')}&nbsp;→</b></span></span><p class="src">Headline: GAF feedback</p></button>`).join('')}</div>`;
+}
+function rDocs() {
+  const n = S.docs.length;
+  return header('docs') + `<div class="docs"><div class="l"><p class="label">Take it with you</p><h1 class="state" style="margin-top:12px">Tap what you want. Scan once.</h1>
+    <div class="dl">${DOCS.map(([k, t], i) => `<button data-doc="${i}" class="${S.docs.includes(i) ? 'on' : ''}"><i>${S.docs.includes(i) ? '✓' : ''}</i><span><b>${t}</b><small>${k}</small></span></button>`).join('')}</div></div>
+    <div class="r"><p style="font-size:var(--h2);font-weight:700;line-height:1.15">${n ? n + (n === 1 ? ' item' : ' items') + ' ready' : 'Pick what to take'}</p><img src="${QR}" alt="QR code" style="opacity:${n ? 1 : .2}">
+    <p style="font-size:var(--m);line-height:1.45;color:var(--gray)">Scan with your phone camera. Everything you picked opens on one page, with a way to reach your GAF rep.</p>
+    <p class="src">QR points to gaf.com for now; the landing page is still to build</p></div></div>`;
+}
+function rMap() {
+  return header('map') + `<div class="topic"><div class="lcol fade"><h1 class="state" style="margin-top:0">Five manufacturing locations. One nationwide TPO network.</h1>
+    <div class="list" style="margin-top:40px;font-size:var(--l)">${['Cedar City, UT', 'Mount Vernon, IN', 'Gainesville, TX', 'New Columbia, PA', 'Valdosta, GA'].map(x => `<div style="font-size:var(--h3)">${x}</div>`).join('')}</div>${src('k')}</div>
+    <div class="rcol" style="background:transparent;overflow:visible;z-index:2;pointer-events:none"><img class="fade" src="img/plant-map-us.png" alt="Map of EverGuard TPO plants" style="position:absolute;left:-150px;top:50%;width:1306px;height:auto;margin-top:-404px;mix-blend-mode:multiply"></div></div>`;
+}
+// product logos for the loop, Dec 1: each GAF square drawn at 84px, square tops aligned at 104px
+const PLOGO = {
+  shield:  { src: 'img/loop-logo-shield.png',  w: 721, h: 128, t: 69,  alt: 'GAF EverGuard MembraneShield' },
+  extreme: { src: 'img/loop-logo-extreme.png', w: 530, h: 123, t: 69,  alt: 'GAF EverGuard Extreme TPO' },
+  recover: { src: 'img/loop-logo-fb.png',      w: 634, h: 91,  t: 100, alt: 'GAF EverGuard TPO Fleece-Back Membrane' },
+  qs15:    { src: 'img/loop-logo-qs.png',      w: 721, h: 99,  t: 101, alt: 'GAF EverGuard TPO Quick Spray Adhesive' },
+};
+function rAttract() {
+  return `<div class="l"><img class="logo" src="img/everguard-tpo-reverse.svg" alt="GAF EverGuard TPO Single-Ply Roofing Systems">${LOOP.map(c => PLOGO[c.id] ? `<img class="pl" data-id="${c.id}" src="${PLOGO[c.id].src}" alt="${PLOGO[c.id].alt}" style="width:${PLOGO[c.id].w}px;height:${PLOGO[c.id].h}px;top:${PLOGO[c.id].t}px">` : '').join('')}<h1 class="q"></h1><p class="a"></p>
+    <div class="foot"><span class="touch"><i></i>Touch to start</span><span class="ticks">${LOOP.map(() => '<span><b></b></span>').join('')}</span></div></div>
+    <div class="r">${LOOP.map((c, i) => `<div class="m" data-i="${i}">${c.m}${c.badge ? `<span class="badge src">${c.badge}</span>` : ''}</div>`).join('')}</div>`;
+}
+
+/* loop: question, then answer beside the video; 4.5 s + 6.5 s per topic */
+let li = 0, lt = [];
+let BIG = 0;
+function bigSize(q) { // one size for the whole series: the largest that fits every question in the rail
+  if (BIG) return BIG; const keep = q.innerHTML; let fs = 150;
+  const fits = () => LOOP.every(c => { q.textContent = c.q; return q.scrollHeight <= 660 && q.scrollWidth <= q.clientWidth + 1; });
+  q.style.fontSize = fs + 'px'; while (fs > 60 && !fits()) { fs -= 2; q.style.fontSize = fs + 'px'; }
+  q.innerHTML = keep; return BIG = fs;
+}
+function shrinkQ(q) { // the large question shrinks toward the top left as it fades; the small version fades in word by word
+  const g = q.cloneNode(true); g.classList.add('ghost');
+  Object.assign(g.style, { position: 'absolute', left: q.offsetLeft + 'px', top: q.offsetTop + 'px', margin: 0, transformOrigin: '0 0', pointerEvents: 'none' });
+  q.parentNode.appendChild(g);
+  const ws = [...q.children]; ws.forEach(w => w.style.transitionProperty = 'none');
+  q.classList.remove('in'); q.style.fontSize = '60px'; void q.offsetWidth; ws.forEach(w => w.style.transitionProperty = '');
+  g.style.transition = 'transform .7s cubic-bezier(.65,0,.25,1), opacity .5s ease .05s'; void g.offsetWidth;
+  g.style.transform = 'scale(.6)'; g.style.opacity = 0;
+  lt.push(setTimeout(() => q.classList.add('in'), 280)); lt.push(setTimeout(() => g.remove(), 900));
+}
+function dropQ(q) { // the question fades out; the answer takes its place
+  q.style.transition = 'opacity .45s ease'; q.style.opacity = 0;
+  lt.push(setTimeout(() => { q.style.display = 'none'; q.style.opacity = ''; q.parentNode.classList.add('aonly'); q.style.transition = ''; }, 480));
+}
+function loopStep(i) {
+  lt.forEach(clearTimeout); lt = [];
+  const A = $('#attract'), c = LOOP[i];
+  A.querySelectorAll('.ghost').forEach(x => x.remove());
+  const words = (el, t) => { el.classList.remove('in'); el.innerHTML = t.split(' ').map((w, k) => `<span style="transition-delay:${k * 60}ms">${w}</span>`).join(' '); };
+  const q = A.querySelector('.q'), a = A.querySelector('.a'); q.style.display = ''; q.parentNode.classList.remove('aonly'); words(q, c.q); words(a, c.a);
+  supReg(q); supReg(a);
+  // start the question as large as the rail allows, then shrink it to 60px to make room for the answer
+  q.style.transition = 'none'; q.style.fontSize = bigSize(q) + 'px'; void A.offsetWidth; q.style.transition = '';
+  const pls = [...A.querySelectorAll('.pl')], nx = pls.find(x => x.dataset.id === c.id), was = pls.find(x => x.classList.contains('on'));
+  if (was && was !== nx) { was.classList.remove('on'); was.classList.add('out'); lt.push(setTimeout(() => was.classList.remove('out'), 700)); }
+  if (nx) lt.push(setTimeout(() => nx.classList.add('on'), was ? 350 : 0));
+  lt.push(setTimeout(() => q.classList.add('in'), nx ? 750 : 150));
+  lt.push(setTimeout(() => dropQ(q), 4100));   // client, Nov 30: answer screens show the answer only
+  A.querySelectorAll('.r .m').forEach((m, k) => { m.classList.toggle('on', k === i); const v = m.querySelector('video'); if (v) k === i ? (v.currentTime = 0, v.play().catch(() => {})) : v.pause(); const im = m.querySelector('img.kb'); if (im && k === i) { im.style.animation = 'none'; void im.offsetWidth; im.style.animation = ''; } });
+  [...A.querySelectorAll('.ticks span')].forEach((s, k) => { s.classList.remove('cur'); s.classList.toggle('done', k < i); }); void A.offsetWidth; A.querySelectorAll('.ticks span')[i].classList.add('cur');
+  lt.push(setTimeout(() => a.classList.add('in'), 5200));
+  lt.push(setTimeout(() => { li = (i + 1) % LOOP.length; li === 0 ? endLoop() : loopStep(li); }, CFG.secs * 1000));
+}
+function endLoop() {
+  lt.forEach(clearTimeout); lt = [];
+  const A = $('#attract'), lg = A.querySelector('.logo');
+  A.classList.add('outro'); A.querySelectorAll('.pl').forEach(x => x.classList.remove('on', 'out'));
+  lt.push(setTimeout(() => { lg.classList.add('nt'); A.classList.remove('outro'); A.classList.add('intro'); void lg.offsetWidth; lg.classList.remove('nt'); startLoop(true); }, 1250));
+}
+function startLoop(fromEnd) {
+  lt.forEach(clearTimeout); lt = []; li = 0;
+  const A = $('#attract'); A.classList.add('intro'); A.querySelector('.q').innerHTML = ''; A.querySelector('.a').innerHTML = '';
+  A.querySelectorAll('.ticks span').forEach(t => t.classList.remove('cur', 'done'));
+  A.querySelectorAll('.r .m').forEach((m, k) => { m.classList.toggle('on', k === 0); const v = m.querySelector('video'); if (v) { v.pause(); v.currentTime = 0; } });
+  // Dec 10: the EverGuard TPO logo lands: it starts huge, zooms out to the center, holds, then fades as the first question comes up
+  A.classList.remove('land'); void A.offsetWidth; A.classList.add('land');
+  lt.push(setTimeout(() => A.classList.remove('intro', 'land'), 4200));
+  lt.push(setTimeout(() => loopStep(0), 5000));
+}
+function supReg(root) {
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => n.nodeValue.includes('®') && !n.parentNode.closest('sup.reg') ? 1 : 2 }), list = [];
+  while (w.nextNode()) list.push(w.currentNode);
+  list.forEach(n => { const f = document.createDocumentFragment(); n.nodeValue.split('®').forEach((t, i) => { if (i) { const s = document.createElement('sup'); s.className = 'reg'; s.textContent = '®'; f.appendChild(s); } f.appendChild(document.createTextNode(t)); }); n.replaceWith(f); });
+}
+function stopLoop() { lt.forEach(clearTimeout); lt = []; document.querySelectorAll('#attract video').forEach(v => v.pause()); }
+
+function go(n) {
+  if (!['attract', 'home', 'docs', 'map'].includes(n) && !BYID[n]) n = 'attract';
+  stopLoop(); $('#modal').classList.remove('on'); closeLb(); S.msOv = S.saVid = false;
+  document.querySelectorAll('#stage video').forEach(v => v.pause());
+  const scr = BYID[n] ? 'topic' : n; cur = n; curTopic = BYID[n] || null;
+  document.querySelectorAll('.scr').forEach(s => s.classList.toggle('on', s.id === scr));
+  const el = $('#' + scr);
+  if (n === 'attract') { el.innerHTML = rAttract(); startLoop(); }
+  else el.innerHTML = n === 'home' ? rHome() : n === 'docs' ? rDocs() : n === 'map' ? rMap() : rTopic(curTopic);
+  supReg(el); msWire();
+  document.querySelectorAll('#review [data-go]').forEach(b => b.classList.toggle('on', b.dataset.go === n));
+  try { history.replaceState(null, '', '#' + n); } catch (e) {}
+  syncOrig();
+}
+function rerender() { if (curTopic) $('#topic').innerHTML = rTopic(curTopic); else if (cur === 'docs') $('#docs').innerHTML = rDocs(); supReg($('#' + (curTopic ? 'topic' : cur))); msWire(); syncOrig(); }
+function origFor() { if (cur === 'attract') return 'vid/tpo-attract-2026.mp4'; if (cur === 'map') return 'img/orig/plant-map.jpg'; if (!curTopic) return null; const v = curTopic.views.find(x => x.id === S.view[curTopic.id]) || curTopic.views[0]; return v.orig || null; }
+function syncOrig() {}
+/* Talk to GAF: email + reason, typed on an on-screen keyboard */
+const REASONS = ['Product questions', 'Pricing and availability', 'Specs and details', 'Training', 'Request a call'];
+const KEYS = [['1','2','3','4','5','6','7','8','9','0'],['q','w','e','r','t','y','u','i','o','p'],['a','s','d','f','g','h','j','k','l','@'],['z','x','c','v','b','n','m','.','-','_']];
+const T = { email: '', why: [] };
+function openBrochure(id) {
+  const t = BYID[id || (curTopic && curTopic.id)] || BYID.recover, b = t.brochure;
+  MODAL = 'brochure';
+  const body = b.url ? `<img src="${b.qr}" alt="QR code for the ${b.title}" style="width:300px;height:300px;flex:none;border:1px solid var(--line)">
+    <div><p style="font-size:var(--l);line-height:1.45">Scan with your phone camera to open the brochure as a PDF.</p>
+    <a href="${b.url}" target="_blank" rel="noopener" style="display:inline-block;margin-top:28px;font-size:var(--m);font-weight:700;color:var(--red)">Open the brochure ↗</a></div>`
+    : `<div style="width:300px;height:300px;flex:none;border:2px dashed #CBC9C7;display:flex;align-items:center;justify-content:center;text-align:center;font-size:var(--s);color:var(--gray);padding:24px">QR code</div>
+    <div><p style="font-size:var(--l);line-height:1.45">Scan with your phone camera to open the brochure as a PDF.</p><p class="src" style="display:block;margin-top:18px;font-size:var(--s);color:var(--gray)">Brochure link to come from GAF</p></div>`;
+  $('#m-box').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:40px"><div><p class="label">${b.title}</p><h2 style="margin-top:10px;font-size:var(--h2);line-height:1.1">${b.label}</h2></div><button data-act="close" aria-label="Close" style="width:72px;height:72px;border:0;background:var(--bg);font-size:36px;flex:none">×</button></div>
+    <div style="display:flex;gap:48px;align-items:center;margin-top:36px">${body}</div>`;
+  $('#modal').classList.add('on');
+}
+let MODAL = '';
+function openTalk() { MODAL = 'talk'; T.email = ''; T.why = []; drawTalk(); $('#modal').classList.add('on'); }
+function okEmail(e) { return /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(e); }
+function drawTalk() {
+  const ok = okEmail(T.email);
+  $('#m-box').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:40px"><div><p class="label">Talk to GAF</p><h2 style="margin-top:10px;font-size:var(--h2);line-height:1.1">Leave your email and GAF will follow up</h2></div><button data-act="close" aria-label="Close" style="border:0;background:var(--bg);width:72px;height:72px;font-size:var(--h3);flex-shrink:0">×</button></div>
+  <div class="em ${T.email ? '' : 'ph'}" aria-label="Email address">${T.email || 'you@company.com'}<i></i></div>
+  <div><p style="font-size:var(--m);font-weight:700;margin-bottom:12px">What would you like to hear about? <span style="font-weight:400;color:var(--gray)">Optional</span></p>
+  <div style="display:flex;flex-wrap:wrap;gap:10px">${REASONS.map((r, k) => `<button class="chipb ${T.why.includes(k) ? 'on' : ''}" data-why="${k}">${r}</button>`).join('')}</div></div>
+  <div class="kb">${KEYS.map(r => `<div>${r.map(k => `<button data-key="${k}">${k}</button>`).join('')}</div>`).join('')}
+  <div><button data-key=".com" class="w2">.com</button><button data-key="@gmail.com" class="w3">@gmail.com</button><button data-key="clear" class="w2">Clear</button><button data-key="del" class="w2">⌫ Delete</button></div></div>
+  <button data-act="send" ${ok ? '' : 'disabled'} style="height:84px;border:0;font-size:var(--l);font-weight:700;background:${ok ? 'var(--red)' : '#E2E1DE'};color:${ok ? '#fff' : 'var(--gray)'}">Send to GAF</button>`;
+}
+document.addEventListener('click', e => {
+  const k = e.target.closest('[data-key]'), w = e.target.closest('[data-why]'), sd = e.target.closest('[data-act="send"]');
+  if (k) { const v = k.dataset.key; T.email = v === 'del' ? T.email.slice(0, -1) : v === 'clear' ? '' : (T.email + v).slice(0, 60); drawTalk(); }
+  else if (w) { const n = +w.dataset.why; T.why = T.why.includes(n) ? T.why.filter(x => x !== n) : T.why.concat(n); drawTalk(); }
+  else if (sd && okEmail(T.email)) $('#m-box').innerHTML = `<p class="label">Talk to GAF</p><h2 style="font-size:var(--h2);line-height:1.1">Thanks. GAF will be in touch.</h2><p style="font-size:var(--l);line-height:1.45;color:var(--gray)">We’ll email <b style="color:var(--ink)">${T.email}</b>${T.why.length ? ' about ' + T.why.map(n => REASONS[n].toLowerCase()).join(', ') : ''}${curTopic ? ' and ' + curTopic.nav : ''}.</p><p class="src" style="display:block">Preview: nothing was sent</p><button data-act="close" style="height:84px;border:0;background:var(--ink);color:#fff;font-size:var(--l);font-weight:700">Done</button>`;
+});
+document.addEventListener('keydown', e => { if (!$('#modal').classList.contains('on') || !$('#m-box .kb')) return; if (e.key === 'Backspace') T.email = T.email.slice(0, -1); else if (e.key.length === 1 && /[\w@.\-+]/.test(e.key)) T.email = (T.email + e.key.toLowerCase()).slice(0, 60); else return; e.preventDefault(); drawTalk(); });
+let LBS = [], LBI = 0;   // the photo set the lightbox pages through
+function lightbox(src, set) {
+  const v = /\.mp4$/.test(src); LBS = !v && set && set.length > 1 && set.includes(src) ? set : []; LBI = Math.max(0, LBS.indexOf(src));
+  const L = $('#lb'); L.classList.toggle('set', LBS.length > 1);
+  $('#lb .f').style.display = v ? 'none' : 'block'; const lv = $('#lb-vid'); lv.style.display = v ? 'block' : 'none';
+  if (v) { lv.src = src; lv.play().catch(() => {}); } else $('#lb-img').src = src;
+  L.querySelector('.strip').innerHTML = LBS.map((f, k) => `<button data-lbi="${k}" aria-label="Photo ${k + 1}"><img src="${f}" alt=""></button>`).join('');
+  lbShow(); L.classList.add('on');
+}
+function lbZoom(e) {   // documents: tap to zoom in to the spot you tapped, tap again to fit
+  const L = $('#lb'), f = $('#lb .f'), img = $('#lb-img'); if (L.classList.contains('set') || !L.classList.contains('on')) return;
+  const r = img.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height, z = !L.classList.contains('zoom');
+  L.classList.toggle('zoom', z); L.querySelector('.zhint').textContent = z ? 'Drag to move around · tap to zoom out' : 'Tap the page to zoom in';
+  if (z) requestAnimationFrame(() => { f.scrollLeft = fx * img.offsetWidth - f.clientWidth / 2; f.scrollTop = fy * img.offsetHeight - f.clientHeight / 2; });
+}
+function lbShow() {
+  if (!LBS.length) return; const L = $('#lb'); $('#lb-img').src = LBS[LBI];
+  L.querySelector('.cnt').textContent = `${LBI + 1} / ${LBS.length}`;
+  L.querySelectorAll('.strip button').forEach((b, k) => b.classList.toggle('cur', k === LBI));
+  const c = L.querySelector('.strip .cur'); if (c) c.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+}
+function lbGo(d) { if (LBS.length) { LBI = (LBI + d + LBS.length) % LBS.length; lbShow(); } }
+function lbSet(el) {   // every photo in the same gallery, or the full project set when the button names one
+  if (el.dataset.set) { const [g, n] = el.dataset.set.split('|'); return Array.from({ length: +n }, (_, k) => `img/gal/${g}${k + 1}.jpg`); }
+  const box = el.closest('.thumbs, .gg, [data-lbset]'); return box ? [...box.querySelectorAll('[data-lb]')].map(x => x.dataset.lb).filter(f => /\.(jpe?g|png|webp)$/i.test(f) && x0(f, box)) : [];
+}
+function x0(f, box) { const b = box.querySelector(`[data-lb="${f}"]`); return b && !b.classList.contains('more'); }
+(() => {   // swipe to page
+  let sx = null; const F = () => $('#lb .f');
+  document.addEventListener('pointerdown', e => { if (LBS.length && e.target.closest('#lb .f')) sx = e.clientX; });
+  document.addEventListener('pointerup', e => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 60) lbGo(dx < 0 ? 1 : -1); });
+  document.addEventListener('keydown', e => { if (!$('#lb').classList.contains('on')) return; if (e.key === 'ArrowRight') lbGo(1); if (e.key === 'ArrowLeft') lbGo(-1); if (e.key === 'Escape') closeLb(); });
+})();
+function closeLb() { $('#lb').classList.remove('zoom');  $('#lb-vid').pause(); $('#lb').classList.remove('on'); }
+
+document.addEventListener('click', e => {
+  bump();
+  if (cur === 'attract' && e.target.closest('#attract')) { go('home'); return; }   // any tap on the loop opens the main menu
+  if (e.target.closest('video')) return;
+  const g = e.target.closest('[data-go]'); if (g) { go(g.dataset.go); return; }
+  const v = e.target.closest('[data-view]'); if (v) { S.view[curTopic.id] = v.dataset.view; S.msOv = S.saVid = false; rerender(); return; }
+  const lbi = e.target.closest('[data-lbi]'); if (lbi) { LBI = +lbi.dataset.lbi; lbShow(); return; }
+  const l = e.target.closest('[data-lb]'); if (l) { lightbox(l.dataset.lb, lbSet(l)); return; }
+  const d = e.target.closest('[data-doc]'); if (d) { const i = +d.dataset.doc; S.docs = S.docs.includes(i) ? S.docs.filter(x => x !== i) : S.docs.concat(i); rerender(); return; }
+  const a = e.target.closest('[data-act]'); if (!a) { if (e.target.id === 'modal') $('#modal').classList.remove('on'); return; }
+  if (a.dataset.act === 'talk') openTalk();
+  if (a.dataset.act === 'brochure') openBrochure(a.dataset.t);
+  if (a.dataset.act === 'close') $('#modal').classList.remove('on');
+  if (a.dataset.act === 'lb-prev') { lbGo(-1); return; }
+  if (a.dataset.act === 'lb-next') { lbGo(1); return; }
+  if (a.dataset.act === 'lb-close') closeLb();
+  if (a.dataset.act === 'take') { S.docs = [...new Set(S.docs.concat(BYID[a.dataset.t].docs))]; go('docs'); }
+});
+$('#review').addEventListener('click', e => e.stopPropagation());
+document.querySelectorAll('#review [data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
+$('#toA').onclick = () => { location.href = '../tpo/' + location.hash; };
+if (0) $('#origBtn').onclick = () => { const o = origFor(); if (o) { stopLoop(); lightbox(o); } };
+
+let it;
+// A playing video (not the loop, not a background loop) holds off the idle reset; the timer restarts when it ends.
+let ytPlay = false;
+window.addEventListener('message', e => { if (!/youtube/.test(e.origin)) return; try { const d = JSON.parse(e.data); if (d.info && d.info.playerState !== undefined) { ytPlay = d.info.playerState === 1 || d.info.playerState === 3; if (d.info.playerState === 0) bump(); } } catch (x) {} });
+function vidPlaying() { return (ytPlay && !!document.querySelector('iframe[src*="youtube"]')) || [...document.querySelectorAll('video')].some(v => !v.closest('#attract') && !v.loop && !v.paused && !v.ended); }
+document.addEventListener('ended', e => { if (e.target.tagName === 'VIDEO') bump(); }, true);
+function bump() { clearTimeout(it); if (CFG.idle && cur !== 'attract' && !$('#admin').classList.contains('on') && !document.body.classList.contains('cmopen')) it = setTimeout(() => { if (vidPlaying()) return bump(); track('idle_reset'); S.view = {}; S.docs = []; S.qsSq = 300; go('attract'); }, CFG.idle * 1000); }
+function idleLabel() { $('#idleBtn').textContent = 'Idle reset: ' + (CFG.idle ? CFG.idle + ' s' : 'off'); $('#idleBtn').classList.toggle('on', !!CFG.idle); }
+$('#idleBtn').onclick = () => { CFG.idle = CFG.idle ? 0 : 60; saveCfg(); idleLabel(); bump(); }; idleLabel();
+function fit() { const pw = document.body.classList.contains('cmopen') ? 380 : 0, s = Math.min((innerWidth - pw) / 1920, (innerHeight - 44) / 1080); $('#stage').style.transform = `translate(${-960 * s - pw / 2}px,${-540 * s - 18}px) scale(${s})`; }
+addEventListener('resize', fit); fit();
+addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h && h !== cur) go(h); });
+
+/* ================= Interaction log: saved locally, written to a folder automatically ================= */
+const EV_KEY = 'gafk-tpob-events', LD_KEY = 'gafk-tpob-leads';
+const load = k => { try { return JSON.parse(localStorage.getItem(k)) || []; } catch (e) { return []; } };
+let EV = load(EV_KEY), LD = load(LD_KEY), sess = null, sessStart = 0, dirty = false;
+function persist() { try { localStorage.setItem(EV_KEY, JSON.stringify(EV.slice(-60000))); localStorage.setItem(LD_KEY, JSON.stringify(LD)); } catch (e) {} dirty = true; }
+function track(event, o = {}) {
+  if (!sess && event !== 'session_end') { sess = Date.now().toString(36); sessStart = Date.now(); EV.push(row('session_start', {})); }
+  if (!sess) return; EV.push(row(event, o)); persist();
+}
+function row(event, o) { return { t: new Date().toISOString(), kiosk: CFG.kiosk, show: CFG.show, session: sess, event, topic: o.topic || (curTopic ? curTopic.id : cur), view: o.view || '', detail: o.detail || '', value: o.value ?? '' }; }
+function endSession() { if (!sess) return; EV.push(row('session_end', { value: Math.round((Date.now() - sessStart) / 1000) })); sess = null; persist(); writeFiles(); }
+// hook navigation
+const _go = go; go = function (n) { if (n === 'attract') endSession(); else if (n !== cur) track('screen', { topic: n }); return _go(n); };
+document.addEventListener('click', e => {
+  if (e.target.closest('#review,#admin,#cm,#cmPanel')) return;
+  const v = e.target.closest('[data-view]'); if (v && curTopic) track('subview', { view: v.dataset.view });
+  const d = e.target.closest('[data-doc]'); if (d) track(S.docs.includes(+d.dataset.doc) ? 'doc_unpick' : 'doc_pick', { detail: DOCS[+d.dataset.doc][1] });
+  const a = e.target.closest('[data-act]');
+  if (a && a.dataset.act === 'take') track('take_it_with_you');
+  if (a && a.dataset.act === 'talk') track('talk_open');
+  if (a && a.dataset.act === 'brochure') track('brochure_qr', { detail: (BYID[a.dataset.t] || {}).brochure ? BYID[a.dataset.t].brochure.title : '' });
+  if (a && a.dataset.act === 'send' && okEmail(T.email)) { track('talk_submit', { detail: T.why.map(n => REASONS[n]).join('; ') }); LD.push({ t: new Date().toISOString(), kiosk: CFG.kiosk, show: CFG.show, session: sess, email: T.email, reasons: T.why.map(n => REASONS[n]).join('; '), topic: curTopic ? curTopic.nav : cur }); persist(); writeFiles(); }
+  if (cur === 'attract' && e.target.closest('#attract')) track('loop_touch', { topic: LOOP[li] && LOOP[li].id });
+}, true);
+// video plays and how far people watch (25/50/75/100%)
+document.addEventListener('play', e => { if (e.target.closest && e.target.closest('#attract')) return; e.target._m = 0; track('video_play', { detail: (e.target.getAttribute('src') || '').split('/').pop() }); }, true);
+document.addEventListener('timeupdate', e => { const v = e.target; if (!v.duration || v.closest('#attract')) return; const p = Math.floor(v.currentTime / v.duration * 4) * 25; if (p > (v._m || 0)) { v._m = p; track('video_progress', { detail: (v.getAttribute('src') || '').split('/').pop(), value: p }); } }, true);
+
+/* ---- CSV + automatic folder writes (Chrome's File System Access; the folder is picked once in Admin) ---- */
+const csvCell = x => /[",\n]/.test(String(x)) ? '"' + String(x).replace(/"/g, '""') + '"' : String(x);
+const toCSV = (rows, cols) => [cols.join(',')].concat(rows.map(r => cols.map(c => csvCell(r[c] ?? '')).join(','))).join('\n');
+const files = () => { const base = (CFG.kiosk + '_' + CFG.show).replace(/[^\w-]+/g, '-'); return [[base + '_interactions.csv', toCSV(EV, ['t', 'kiosk', 'show', 'session', 'event', 'topic', 'view', 'detail', 'value'])], [base + '_leads.csv', toCSV(LD, ['t', 'kiosk', 'show', 'session', 'email', 'reasons', 'topic'])], [base + '_summary.json', JSON.stringify(summary(), null, 2)]]; };
+let DIR = null, lastWrite = null, writeErr = '';
+const idb = (mode, fn) => new Promise((res, rej) => { const r = indexedDB.open('gafk', 1); r.onupgradeneeded = () => r.result.createObjectStore('h'); r.onsuccess = () => { const tx = r.result.transaction('h', mode); const q = fn(tx.objectStore('h')); tx.oncomplete = () => res(q && q.result); tx.onerror = () => rej(tx.error); }; r.onerror = () => rej(r.error); });
+async function loadDir() { try { DIR = await idb('readonly', st => st.get('dir')) || null; } catch (e) { DIR = null; } }
+async function pickDir() { try { DIR = await window.showDirectoryPicker({ mode: 'readwrite', id: 'gafk' }); await idb('readwrite', st => st.put(DIR, 'dir')); writeErr = ''; await writeFiles(true); } catch (e) { writeErr = e.name === 'AbortError' ? '' : 'Folder access isn’t available here. Run the kiosk in Chrome on the kiosk PC.'; } drawAdmin(); }
+async function writeFiles(force) {
+  if (!DIR || (!dirty && !force)) return;
+  try { if ((await DIR.queryPermission({ mode: 'readwrite' })) !== 'granted') { writeErr = 'Folder permission needs renewing: open Admin and tap Reconnect.'; return; }
+    for (const [name, text] of files()) { const fh = await DIR.getFileHandle(name, { create: true }); const w = await fh.createWritable(); await w.write(text); await w.close(); }
+    lastWrite = new Date(); dirty = false; writeErr = ''; } catch (e) { writeErr = 'Write failed: ' + e.message; }
+}
+setInterval(() => writeFiles(), 60000);
+addEventListener('pagehide', () => { endSession(); });
+function download(name, text) { cmDownload(name, text, 'text/csv'); }
+
+/* ---- summary for the admin dashboard ---- */
+function summary() {
+  const ends = EV.filter(e => e.event === 'session_end'), by = (f, k) => EV.filter(f).reduce((m, e) => (m[e[k]] = (m[e[k]] || 0) + 1, m), {});
+  return { kiosk: CFG.kiosk, show: CFG.show, generated: new Date().toISOString(), sessions: ends.length + (sess ? 1 : 0), avg_session_seconds: ends.length ? Math.round(ends.reduce((a, e) => a + (+e.value || 0), 0) / ends.length) : 0,
+    topic_visits: by(e => e.event === 'screen', 'topic'), loop_touches: by(e => e.event === 'loop_touch', 'topic'), video_plays: by(e => e.event === 'video_play', 'detail'),
+    video_completes: by(e => e.event === 'video_progress' && +e.value === 100, 'detail'), docs_picked: by(e => e.event === 'doc_pick', 'detail'), leads: LD.length };
+}
+
+/* ---- admin screen: hold the top-left logo 3 s, then PIN ---- */
+let pinIn = '', adminOk = false, holdT = null, eatClick = false;
+document.addEventListener('pointerdown', e => { if (e.target.closest('.hdr .home img, #attract .logo')) holdT = setTimeout(() => { eatClick = true; openAdmin(); }, 3000); }, true);
+['pointerup', 'pointercancel'].forEach(t => document.addEventListener(t, () => clearTimeout(holdT), true));
+document.addEventListener('click', e => { if (eatClick) { eatClick = false; e.stopImmediatePropagation(); e.preventDefault(); } }, true);
+$('#adminBtn').onclick = () => openAdmin();
+
+function openAdmin() { stopLoop(); pinIn = ''; adminOk = false; $('#admin').classList.add('on'); drawAdmin(); }
+function closeAdmin() { $('#admin').classList.remove('on'); if (cur === 'attract') go('attract'); bump(); }
+function drawAdmin() {
+  const A = $('#admin');
+  if (!adminOk) { A.innerHTML = `<div class="ah"><b>Kiosk admin</b><button data-ad="close">Cancel</button></div><div id="pin"><p style="font-size:var(--l);font-weight:700">Enter PIN</p><div class="dots">${[0, 1, 2, 3].map(k => `<i class="${k < pinIn.length ? 'f' : ''}"></i>`).join('')}</div><div class="pad">${['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', '⌫'].map(k => k ? `<button data-pin="${k}">${k}</button>` : '<span></span>').join('')}</div></div>`; return; }
+  const sm = summary(), tv = Object.entries(sm.topic_visits).filter(([k]) => BYID[k]).sort((a, b) => b[1] - a[1]), mx = Math.max(1, ...tv.map(x => x[1]));
+  const st = !DIR ? '<span class="warn">No folder chosen. Data is saved on this kiosk only.</span>' : writeErr ? `<span class="warn">${writeErr}</span>` : `Writing to <b>${DIR.name}</b>${lastWrite ? ' · last write ' + lastWrite.toLocaleTimeString() : ''}`;
+  A.innerHTML = `<div class="ah"><b>Kiosk admin · ${CFG.kiosk}</b><button data-ad="close">Close</button></div><div class="ab">
+  <div style="display:flex;flex-direction:column;gap:16px">
+    <div class="card2"><h3>This kiosk</h3><div class="row2" style="flex-wrap:nowrap"><label style="flex:1"><span class="lbl">Kiosk ID</span><input data-cfg="kiosk" value="${CFG.kiosk}"></label><label style="flex:2"><span class="lbl">Show</span><input data-cfg="show" value="${CFG.show}"></label></div></div>
+    <div class="card2"><h3>Idle reset</h3><div class="row2">${[0, 30, 60, 90, 120].map(v => `<button class="opt ${CFG.idle === v ? 'on' : ''}" data-set-idle="${v}">${v ? v + ' s' : 'Off'}</button>`).join('')}</div><span class="lbl">Returns to the loop and clears choices after this long without a touch.</span></div>
+    <div class="card2"><h3>Loop</h3><div class="row2">${LOOP_ALL.map(c => `<button class="opt ${CFG.loopOff.includes(c.id) ? '' : 'on'}" data-loop="${c.id}">${c.label}</button>`).join('')}</div>
+      <div class="row2"><span class="lbl" style="margin-right:8px">Seconds per topic</span>${[8, 11, 15].map(v => `<button class="opt ${CFG.secs === v ? 'on' : ''}" data-secs="${v}">${v}</button>`).join('')}</div><span class="lbl">Loop changes apply when you close Admin.</span></div>
+    <div class="card2"><h3>Data files</h3><p style="margin:0;font-size:var(--s);line-height:1.4">${st}</p>
+      <div class="row2"><button class="act" data-ad="pick">${DIR ? 'Change folder' : 'Choose folder'}</button>${DIR ? '<button class="act ghost2" data-ad="reconnect">Reconnect</button><button class="act ghost2" data-ad="write">Write now</button>' : ''}</div>
+      <span class="lbl">Files update after every visitor and every minute: interactions, leads and a summary.</span></div>
+  </div>
+  <div class="card2" style="overflow:auto"><h3>${CFG.show} · ${sm.sessions} visitors</h3>
+    <div class="row2" style="gap:40px;margin:6px 0 10px"><div class="stat"><b>${sm.sessions}</b><span>visitors</span></div><div class="stat"><b>${sm.avg_session_seconds}s</b><span>average visit</span></div><div class="stat"><b>${Object.values(sm.video_plays).reduce((a, b) => a + b, 0)}</b><span>video plays</span></div><div class="stat"><b>${Object.values(sm.docs_picked).reduce((a, b) => a + b, 0)}</b><span>documents picked</span></div><div class="stat"><b>${sm.leads}</b><span>emails</span></div></div>
+    <p class="lbl" style="margin:0">Topic visits</p><div class="bars2">${tv.length ? tv.map(([k, n]) => `<div><span>${BYID[k].nav}</span><i style="width:${n / mx * 100}%"></i><b>${n}</b></div>`).join('') : '<p class="lbl">No visits yet.</p>'}</div>
+    <div class="row2" style="margin-top:auto"><button class="act" data-ad="csv">Export interactions CSV</button><button class="act" data-ad="leads">Export leads CSV</button>${CFG._clr ? '<span class="warn" style="font-size:var(--s)">Clear everything on this kiosk?</span><button class="act" style="background:var(--red)" data-ad="clear-yes">Yes, clear</button><button class="act ghost2" data-ad="clear-no">Keep</button>' : '<button class="act ghost2" data-ad="clear">Clear data…</button>'}</div></div>
+  </div>`;
+}
+$('#admin').addEventListener('click', async e => {
+  e.stopPropagation(); const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.pin) { pinIn = b.dataset.pin === '⌫' ? pinIn.slice(0, -1) : (pinIn + b.dataset.pin).slice(0, 4); if (pinIn.length === 4) { adminOk = pinIn === CFG.pin; if (!adminOk) pinIn = ''; } drawAdmin(); return; }
+  if (b.dataset.setIdle) { CFG.idle = +b.dataset.setIdle; saveCfg(); idleLabel(); }
+  if (b.dataset.loop) { const g = b.dataset.loop; CFG.loopOff = CFG.loopOff.includes(g) ? CFG.loopOff.filter(x => x !== g) : CFG.loopOff.concat(g); if (CFG.loopOff.length >= LOOP_ALL.length) CFG.loopOff = CFG.loopOff.filter(x => x !== g); saveCfg(); CFG._reload = true; }
+  if (b.dataset.secs) { CFG.secs = +b.dataset.secs; saveCfg(); CFG._reload = true; }
+  const ad = b.dataset.ad;
+  if (ad === 'close') { if (CFG._reload) { delete CFG._reload; location.hash = 'attract'; location.reload(); return; } closeAdmin(); return; }
+  if (ad === 'pick') await pickDir();
+  if (ad === 'reconnect' && DIR) { try { await DIR.requestPermission({ mode: 'readwrite' }); await writeFiles(true); } catch (er) { writeErr = 'Reconnect failed: ' + er.message; } }
+  if (ad === 'write') await writeFiles(true);
+  if (ad === 'csv') download(files()[0][0], files()[0][1]);
+  if (ad === 'leads') download(files()[1][0], files()[1][1]);
+  if (ad === 'clear') { CFG._clr = true; }
+  if (ad === 'clear-yes') { EV = []; LD = []; persist(); delete CFG._clr; await writeFiles(true); }
+  if (ad === 'clear-no') delete CFG._clr;
+  drawAdmin();
+});
+$('#admin').addEventListener('change', e => { const k = e.target.dataset.cfg; if (k) { CFG[k] = e.target.value.trim() || CFG[k]; saveCfg(); dirty = true; drawAdmin(); } });
+loadDir().then(() => writeFiles(true));
+
+/* ================= Review comments =================
+   Review builds only. Set COMMENTS to false (or delete this block, #cm, #cmPanel and #cmBtn) for show kiosks.
+   Comments are kept in this browser; Export saves a file to send back, Import loads someone else's file. */
+const COMMENTS = true;
+const CM_KEY = 'gafk-tpob-comments', CM_NAME = 'gafk-tpob-reviewer';
+let CM = (() => { try { return JSON.parse(localStorage.getItem(CM_KEY)) || []; } catch (e) { return []; } })();
+let cmDraft = null, cmHi = null, cmLastKey = '', cmMsg = '', cmPending = [], cmNeedName = false;
+/* Shared mode: on the hosted review site, comments live on the server (/api/comments) so every reviewer sees them.
+   Anywhere else (offline copy, Claude preview) they stay in this browser. review-resolved.json holds Context's notes on what was changed. */
+const CM_KIOSK = 'tpo-b'; let CM_SHARED = false, CTX = {};
+const cmDone = c => !!(c.resolved || (CTX[c.id] && !c.reopen));
+async function cmApi(method, body, qs = '') {
+  const r = await fetch('/api/comments?kiosk=' + CM_KIOSK + qs, { method, cache: 'no-store', headers: body ? { 'content-type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined });
+  if (!r.ok) throw new Error('HTTP ' + r.status); return r.json();
+}
+function cmLocal() { try { return JSON.parse(localStorage.getItem(CM_KEY)) || []; } catch (e) { return []; } }
+async function cmLoad(quiet) {
+  if (!/^https?:$/.test(location.protocol)) return;
+  try {
+    const j = await cmApi('GET'); if (!Array.isArray(j.comments)) return;
+    const del = new Set(CM.filter(c => c.del).map(c => c.id)), first = !CM_SHARED;
+    CM_SHARED = true; CM = j.comments.map(c => del.has(c.id) ? { ...c, del: true } : c);
+    if (first) cmPending = cmLocal().filter(c => !CM.some(x => x.id === c.id));
+    cmPins(); if (!(quiet && (cmDraft || $('#cmPanel').contains(document.activeElement)))) cmPanel();
+  } catch (e) {}
+}
+async function cmLoadCtx() { try { const r = await fetch('review-resolved.json', { cache: 'no-store' }); if (r.ok) { const j = await r.json(); CTX = j.resolved || {}; cmRefresh(); } } catch (e) {} }
+async function cmPut(list) {
+  list = [].concat(list).map(({ del, ...c }) => c);
+  if (!CM_SHARED) return cmSave();
+  try { await cmApi('POST', { comments: list }); } catch (e) { cmMsg = 'Couldn’t reach the comment server. Check your connection and try again.'; }
+}
+async function cmRemove(id) {
+  if (!CM_SHARED) return cmSave();
+  try { await cmApi('DELETE', null, '&id=' + encodeURIComponent(id)); } catch (e) { cmMsg = 'Couldn’t reach the comment server. Check your connection and try again.'; }
+}
+const cmEsc = x => String(x ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function cmSave() { try { localStorage.setItem(CM_KEY, JSON.stringify(CM)); } catch (e) {} }
+function cmName() { try { return localStorage.getItem(CM_NAME) || ''; } catch (e) { return ''; } }
+// Which screen is showing: the screen, plus the sub-menu view, plus Talk to GAF when it's open
+function cmScreen() {
+  let key = cur, label = cur === 'attract' ? 'Loop' : cur === 'home' ? 'Menu' : cur === 'map' ? 'Plant map' : cur === 'docs' ? 'Take it with you' : '';
+  if (curTopic) { const v = curTopic.views.find(x => x.id === S.view[curTopic.id]) || curTopic.views[0]; key = curTopic.id + ':' + v.id; label = curTopic.nav + ' › ' + v.n; }
+  if ($('#modal').classList.contains('on')) { const b = MODAL === 'brochure'; key += b ? '+brochure' : '+talk'; label += b ? ' › Recover brochure' : ' › Talk to GAF'; }
+  return { key, label: label.replace(/®/g, '') };
+}
+function cmOrder(key) { return CM.filter(c => c.screen === key).sort((a, b) => a.t < b.t ? -1 : 1); }
+function cmPins() {
+  const { key } = cmScreen(), list = cmOrder(key);
+  $('#cm').innerHTML = list.map((c, i) => `<button class="pin ${cmDone(c) ? 'done' : ''} ${cmHi === c.id ? 'hi' : ''}" data-cm-pin="${c.id}" style="left:${c.x}px;top:${c.y}px" title="${cmEsc(c.text)}"><b>${i + 1}</b></button>`).join('')
+    + (cmDraft && cmDraft.screen === key ? `<span class="pin draft" style="left:${cmDraft.x}px;top:${cmDraft.y}px"><b>+</b></span>` : '');
+}
+function cmPanel() {
+  if (!document.body.classList.contains('cmopen')) return;
+  const sc = cmScreen(), list = cmOrder(sc.key), name = cmName();
+  const screens = {}; CM.forEach(c => { (screens[c.screen] = screens[c.screen] || { label: c.label, n: 0, open: 0 }).n++; if (!cmDone(c)) screens[c.screen].open++; });
+  const placing = document.body.classList.contains('cplace');
+  $('#cmPanel').innerHTML = `<header><b>Review comments</b><button data-cm="close" aria-label="Close comments">×</button></header>
+  <div class="body">
+    <div><h4>Your name <span style="color:#D71920">*</span></h4><input data-cm-name class="${cmNeedName && !name ? 'err' : ''}" value="${cmEsc(name)}" placeholder="Required, so everyone knows who commented">${cmNeedName && !name ? '<p class="err-t">Enter your name to add a comment.</p>' : ''}</div>
+    <div><h4>This screen</h4><div class="scrn">${cmEsc(sc.label)}</div></div>
+    ${cmDraft ? `<div><h4>New comment</h4><textarea data-cm-text placeholder="What should change here?"></textarea><div class="row" style="margin-top:8px"><button class="btn red" data-cm="post">Save comment</button><button class="btn ghost" data-cm="cancel">Cancel</button></div></div>`
+      : `<div class="row"><button class="btn red" data-cm="place">${placing ? 'Click a spot on the screen…' : '+ Add a comment'}</button>${placing ? '<button class="btn ghost" data-cm="cancel">Cancel</button>' : ''}</div>
+         <p class="hint" style="margin:-6px 0 0">${placing ? 'Click where your comment applies. A numbered pin marks the spot.' : 'Use the kiosk as normal to reach any screen, then add a comment.'}</p>`}
+    ${list.length ? `<div style="display:flex;flex-direction:column;gap:8px">${list.map((c, i) => `<div class="item ${cmDone(c) ? 'done' : ''} ${cmHi === c.id ? 'hi' : ''}" data-cm-item="${c.id}"><p><span class="num">${i + 1}</span>${cmEsc(c.text)}</p>${CTX[c.id] ? `<p class="ctx"><b>Context Digital:</b> ${cmEsc(CTX[c.id])}</p>` : ''}
+      <div class="meta"><span>${cmEsc(c.author || 'Anonymous')} · ${new Date(c.t).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}</span><a data-cm-res="${c.id}">${cmDone(c) ? 'Reopen' : 'Resolve'}</a>${c.del ? `<a data-cm-del2="${c.id}" style="color:#D71920">Delete it</a><a data-cm-keep="${c.id}">Keep</a>` : `<a data-cm-del="${c.id}">Delete</a>`}</div></div>`).join('')}</div>` : (cmDraft ? '' : '<p class="hint" style="margin:0">No comments on this screen yet.</p>')}
+    <div class="all"><h4>All screens (${CM.length} comment${CM.length === 1 ? '' : 's'})</h4>${Object.keys(screens).length ? Object.entries(screens).sort((a, b) => a[1].label < b[1].label ? -1 : 1).map(([k, v]) => `<a data-cm-go="${cmEsc(k)}" class="${k === sc.key ? 'cur' : ''}"><span>${cmEsc(v.label)}</span><span>${v.open} open${v.n > v.open ? ` · ${v.n - v.open} resolved` : ''}</span></a>`).join('') : '<p class="hint" style="margin:0">None yet.</p>'}</div>
+  </div>
+  <footer><div class="row"><button class="btn" data-cm="export">Export comments</button><button class="btn ghost" data-cm="import">Import…</button><button class="btn ghost" data-cm="text">Save as text</button></div>
+    ${cmPending.length ? `<button class="btn red" data-cm="share-local">Share ${cmPending.length} comment${cmPending.length === 1 ? '' : 's'} saved in this browser</button>` : ''}
+    ${cmMsg ? `<span class="note">${cmEsc(cmMsg)}</span>` : CM_SHARED ? '<span class="hint"><b>Shared:</b> everyone with this link sees these comments as soon as they’re saved. Export is only needed for your own copy.</span>' : '<span class="hint">Saved in this browser only. Export saves a file of every comment to email to Context Digital. Import loads a file someone sent you.</span>'}
+    <input type="file" accept=".json,application/json" data-cm-file hidden></footer>`;
+  const ta = $('#cmPanel [data-cm-text]'); if (ta) ta.focus();
+}
+function cmRefresh() { cmPins(); cmPanel(); }
+function cmOpen(on) { if (on && CM_SHARED) cmLoad(); document.body.classList.toggle('cmopen', on); document.body.classList.toggle('cmon', on); if (!on) { document.body.classList.remove('cplace'); cmDraft = null; } $('#cmBtn').classList.toggle('on', on); fit(); cmRefresh(); bump(); }
+function cmGo(key) {
+  const k = key.replace(/\+(talk|brochure)$/, ''), [t, v] = k.split(':');
+  go(t); if (v && curTopic) { S.view[curTopic.id] = v; rerender(); }
+  if (key.endsWith('+talk')) openTalk();
+  if (key.endsWith('+brochure')) openBrochure();
+  cmRefresh();
+}
+async function cmDownload(name, text, type) {
+  try { if (window.claude && claude.use) { const d = await claude.use('downloads'); if (d) { await d.save({ filename: name, data: text }); return true; } } } catch (e) {}
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); return true;
+}
+const cmStamp = () => new Date().toISOString().slice(0, 10);
+const cmFileName = ext => `GAF-TPO-B-kiosk-comments_${(cmName() || 'reviewer').replace(/[^\w-]+/g, '-')}_${cmStamp()}.${ext}`;
+function cmText() {
+  const by = {}; CM.forEach(c => (by[c.label] = by[c.label] || []).push(c));
+  return `GAF EverGuard TPO kiosk, Version B: review comments\nExported ${new Date().toLocaleString()}\n\n` + Object.keys(by).sort().map(l => `${l}\n` + by[l].sort((a, b) => a.t < b.t ? -1 : 1).map((c, i) => `  ${i + 1}. ${c.text.replace(/\n/g, '\n     ')}\n     ${c.author || 'Anonymous'}, ${new Date(c.t).toLocaleString()}${cmDone(c) ? ' (resolved)' : ''}${CTX[c.id] ? `\n     Context Digital: ${CTX[c.id]}` : ''}`).join('\n')).join('\n\n') + '\n';
+}
+if (COMMENTS) {
+  $('#cmBtn').onclick = () => cmOpen(!document.body.classList.contains('cmopen'));
+  // placing a pin: the layer catches the click so the kiosk doesn't react
+  $('#cm').addEventListener('click', e => {
+    const pin = e.target.closest('[data-cm-pin]');
+    if (pin) { e.stopPropagation(); cmHi = pin.dataset.cmPin; if (!document.body.classList.contains('cmopen')) cmOpen(true); cmRefresh(); return; }
+    if (!document.body.classList.contains('cplace')) return;
+    e.stopPropagation(); e.preventDefault();
+    const r = $('#stage').getBoundingClientRect(), k = r.width / 1920, sc = cmScreen();
+    cmDraft = { x: Math.round((e.clientX - r.left) / k), y: Math.round((e.clientY - r.top) / k), screen: sc.key, label: sc.label };
+    document.body.classList.remove('cplace'); cmRefresh();
+  });
+  $('#cmPanel').addEventListener('click', async e => {
+    const a = e.target.closest('[data-cm],[data-cm-res],[data-cm-del],[data-cm-del2],[data-cm-keep],[data-cm-go],[data-cm-item]'); if (!a) return;
+    const d = a.dataset; cmMsg = '';
+    if (d.cm === 'close') return cmOpen(false);
+    if ((d.cm === 'place' || d.cm === 'post') && !cmName()) { cmMsg = ''; cmNeedName = true; cmPanel(); const n = $('#cmPanel [data-cm-name]'); n.focus(); return; }
+    if (d.cm === 'place') { cmDraft = null; document.body.classList.add('cplace'); }
+    if (d.cm === 'cancel') { cmDraft = null; document.body.classList.remove('cplace'); }
+    let changed = false;
+    if (d.cm === 'post') { const t = ($('#cmPanel [data-cm-text]').value || '').trim(); if (!t) return; const c = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), ...cmDraft, text: t, author: cmName(), t: new Date().toISOString(), resolved: false }; CM.push(c); cmDraft = null; await cmPut(c); changed = true; }
+    if (d.cmRes) { const c = CM.find(x => x.id === d.cmRes); if (c) { if (cmDone(c)) { c.resolved = false; if (CTX[c.id]) c.reopen = true; } else { c.resolved = true; c.reopen = false; } await cmPut(c); changed = true; } }
+    if (d.cmDel) { const c = CM.find(x => x.id === d.cmDel); if (c) c.del = true; }
+    if (d.cmKeep) { const c = CM.find(x => x.id === d.cmKeep); if (c) delete c.del; }
+    if (d.cmDel2) { CM = CM.filter(x => x.id !== d.cmDel2); await cmRemove(d.cmDel2); changed = true; }
+    if (d.cm === 'share-local') { await cmPut(cmPending); if (!cmMsg) { cmMsg = `Shared ${cmPending.length} comments.`; cmPending = []; try { localStorage.removeItem(CM_KEY); } catch (er) {} } changed = true; }
+    if (d.cmGo) return cmGo(d.cmGo);
+    if (d.cmItem && !d.cmRes && !e.target.closest('a')) cmHi = cmHi === d.cmItem ? null : d.cmItem;
+    if (d.cm === 'export') { await cmDownload(cmFileName('json'), JSON.stringify({ kiosk: 'GAF EverGuard TPO, Version B', exported: new Date().toISOString(), comments: CM.map(({ del, ...c }) => c) }, null, 2), 'application/json'); cmMsg = 'Exported ' + CM.length + ' comments.'; }
+    if (d.cm === 'text') { await cmDownload(cmFileName('txt'), cmText(), 'text/plain'); cmMsg = 'Saved as text.'; }
+    if (d.cm === 'import') return $('#cmPanel [data-cm-file]').click();
+    if (changed && CM_SHARED) { const m = cmMsg; await cmLoad(); cmMsg = m; }
+    cmRefresh();
+  });
+  $('#cmPanel').addEventListener('change', async e => {
+    if (e.target.matches('[data-cm-name]')) { try { localStorage.setItem(CM_NAME, e.target.value.trim()); } catch (er) {} if (e.target.value.trim()) { cmNeedName = false; e.target.classList.remove('err'); $('#cmPanel .err-t')?.remove(); } return; }
+    if (e.target.matches('[data-cm-file]') && e.target.files[0]) {
+      try { const j = JSON.parse(await e.target.files[0].text()), inc = (j.comments || j).filter(c => c && c.id && c.screen && c.text); let n = 0;
+        inc.forEach(c => { const i = CM.findIndex(x => x.id === c.id); if (i < 0) { CM.push(c); n++; } else CM[i] = { ...CM[i], ...c }; });
+        await cmPut(inc); if (!cmMsg) cmMsg = `Imported ${inc.length} comments (${n} new).`; if (CM_SHARED) { const m = cmMsg; await cmLoad(); cmMsg = m; } } catch (er) { cmMsg = 'That file could not be read.'; }
+      cmRefresh();
+    }
+  });
+  $('#cmPanel').addEventListener('input', e => { if (e.target.matches('[data-cm-name]')) { try { localStorage.setItem(CM_NAME, e.target.value.trim()); } catch (er) {} if (e.target.value.trim() && cmNeedName) { cmNeedName = false; e.target.classList.remove('err'); $('#cmPanel .err-t')?.remove(); } } });
+  $('#cmPanel').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey) && e.target.matches('[data-cm-text]')) $('#cmPanel [data-cm="post"]').click(); e.stopPropagation(); });
+  // follow the reviewer around the kiosk: redraw pins when the screen changes
+  cmLoad(); cmLoadCtx();
+  setInterval(() => { if (CM_SHARED && document.body.classList.contains('cmopen') && !document.hidden) cmLoad(true); }, 15000);
+  setInterval(() => { const k = cmScreen().key; if (k !== cmLastKey) { cmLastKey = k; if (cmDraft && cmDraft.screen !== k) cmDraft = null; cmHi = null; cmRefresh(); } }, 250);
+} else { $('#cmBtn').remove(); $('#cm').remove(); $('#cmPanel').remove(); }
+document.fonts.ready.then(() => go(location.hash.slice(1) || 'attract'));
+</script>
+</body>
+</html>
