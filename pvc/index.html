@@ -415,6 +415,7 @@ body.cmopen #review{left:calc((100% - 380px) / 2)}
 .pgal{position:absolute;inset:0;overflow:hidden;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:8px;padding:8px;background:var(--bg)}
 .pgal button{border:0;padding:0;background:#000;overflow:hidden;position:relative}.pgal img{width:100%;height:100%;object-fit:cover;display:block;mix-blend-mode:normal}
 .lx{margin-top:34px}
+.topic.lw .lcol{padding:56px 48px 44px}.topic.lw h1.state{font-size:var(--h2);line-height:1.08}.topic.lw .lt{margin-top:20px;grid-template-columns:104px 1fr;gap:18px}.topic.lw .lt .mcb{width:104px}.topic.lw .lt p{font-size:20px}.topic.lw .sub{margin-top:24px}
 .lt{margin-top:26px;display:grid;grid-template-columns:150px 1fr;gap:26px;align-items:center}.lt .mcb{width:150px;margin:0}.lt p{font-size:var(--m);line-height:1.36;color:var(--gray)}
 .lx .mcb{width:190px;margin:0}
 .logos{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 26px;margin-top:28px;align-items:center;justify-items:center}
@@ -596,7 +597,7 @@ const TOPICS = [
     views: [{ id: 'g', n: 'Focused Guarantee', brochure: { label: 'Get the data center brochure', title: 'GAF data center brochure', url: 'https://www.gaf.com/en-us/document-library/documents/brochures-&-literature/data-center-brochure-comeg456.pdf', qr: 'img/qr-datacenter-brochure.png' },  orig: 'img/orig/pvcDataCenter.jpg', railW: 720,
       r: () => `<img src="img/datacenter-photo.jpg" alt="Aerial view of a data center roof">`,
       rail: () => `<div><p class="subhead">Data Center Focused Guarantees</p>${lead('Edge to Edge protection.')}${para('The <b style="color:var(--ink)">25-Year GAF Mission Critical Data Center Single-Ply Guarantee</b> covers leaks from defects, wear and workmanship, and includes specific hail, puncture and wind coverage.')}${blist(['<b>Scheduled inspections.</b> Built into the guarantee.', '<b>No dollar limit.</b> On covered repairs.', '<b>Mission-critical training.</b> Data center-focused training for durable, high-performance TPO, PVC and PVC KEE roofs.'])}</div>` },
-      { id: 'sys', n: 'Solutions for Data Center Challenges', brochure: { label: 'Get the data center brochure', title: 'GAF data center brochure', url: 'https://www.gaf.com/en-us/document-library/documents/brochures-&-literature/data-center-brochure-comeg456.pdf', qr: 'img/qr-datacenter-brochure.png' }, orig: 'img/orig/pvcDataCenter.jpg', r: () => sysAll() }] },
+      { id: 'sys', n: 'Solutions for Data Center Challenges', brochure: { label: 'Get the data center brochure', title: 'GAF data center brochure', url: 'https://www.gaf.com/en-us/document-library/documents/brochures-&-literature/data-center-brochure-comeg456.pdf', qr: 'img/qr-datacenter-brochure.png' }, orig: 'img/orig/pvcDataCenter.jpg', lw: 520, r: () => sysAll() }] },
   { id: 'savannah', cta: 'See the project', nav: 'Project Profile', label: 'Project Profile', card: 'img/gal/savannah1.jpg', cardP: 'Project profile:<br>Savannah, Georgia',
     head: 'Savannah Convention Center', cardHead: 'Built for complex roofs. Proven in Savannah.', detail: '', docs: [7],
     views: [
@@ -642,7 +643,7 @@ const DL = '<svg class="dlic" viewBox="0 0 24 24" aria-hidden="true"><path d="M1
 const PLAY = '<svg class="play" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M16 12.5v15l12-7.5z" fill="currentColor"/></svg>';
 function rTopic(t) {
   const v = t.views.find(x => x.id === S.view[t.id]) || t.views[0];
-  return header(t.id) + `<div class="topic"><div class="lcol fade">
+  return header(t.id) + `<div class="topic${v.lw ? ' lw' : ''}"${v.lw ? ` style="grid-template-columns:${v.lw}px 1fr"` : ''}><div class="lcol fade">
     <p class="label">${t.label.replace(/(\w+-\w+)/g, '<span style="white-space:nowrap">$1</span>')}</p><h1 class="state" style="margin-top:0">${t.head}</h1>${t.detail ? `<p class="detail" style="margin-top:10px">${t.detail}</p>` : ''}${t.leftTop ? `<div class="lt">${t.leftTop}</div>` : ''}
     ${t.views.length > 1 ? `<div class="sub">${t.views.map(x => `<button data-view="${x.id}" class="${x === v ? 'cur' : ''}"><i></i><span>${x.n}</span>${x.vid ? PLAY : `${x.k ? `<span class="k">${x.k}</span>` : ''}<svg class="chev" viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3"/></svg>`}</button>`).join('')}</div>` : ''}${t.left ? `<div class="lx">${t.left}</div>` : ''}
     ${t.noTake ? '' : `<div class="ctas">${v.brochure ? `<button class="tk qc" data-act="brochure" data-t="${t.id}">${v.brochure.qr ? `<img src="${v.brochure.qr}" alt="QR code for the ${v.brochure.title}">` : `<i class="qph">QR</i>`}<span>${v.brochure.label}<small>${v.brochure.qr ? 'Tap to scan with your phone' : 'Tap for details'}</small></span></button>` : ''}</div>`}</div>

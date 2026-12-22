@@ -22,6 +22,8 @@
   "mxi6eack4mkp": "Mission Critical logo moved to the left column, under the menu.",
   "mxi6ffey24a0": "QR now links to the data center brochure PDF.",
   "mxi6hzhbozfu": "Menu added: Focused Guarantee and System Solutions. System Solutions has the four challenges from the gaf.com chart (recommended system, layers, guarantee term).",
-  "mxjdsqomxicg": "Removed \"and is the only PVC line west of the Mississippi.\" Cedar City now reads: \"the most modern PVC line in the US.\""
+  "mxjdsqomxicg": "Removed \"and is the only PVC line west of the Mississippi.\" Cedar City now reads: \"the most modern PVC line in the US.\"",
+  "mxjckwqr99th": "Widened: the left column narrows on this screen only (700 to 520 px, smaller headline and badge), so each column gains about 45 px and every product name now sits on one line with its thickness.",
+  "mxjc7a0ghj8f": "Confirmed with GAF: the fire rating is still Class A, so the disclaimer stays as is. No change."
  }
 }
