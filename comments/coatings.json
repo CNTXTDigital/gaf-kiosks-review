@@ -1,6 +1,6 @@
 {
   "kiosk": "coatings",
-  "updated": "2026-12-27T01:03:44.628Z",
+  "updated": "2026-12-27T01:04:32.474Z",
   "comments": [
     {
       "id": "my54dz4r5m8w",
@@ -222,6 +222,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-27T01:03:01.265Z"
+    },
+    {
+      "id": "my55bfrbpxc6",
+      "screen": "home",
+      "label": "Menu",
+      "x": 498,
+      "y": 338,
+      "text": "I would like this to cover \"Roof Repair\" in the eye brow header and then have different header since this will cover RepairPro & Mastic as well",
+      "author": "Kate",
+      "t": "2026-12-27T01:04:32.135Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-27T01:04:32.230Z"
     }
   ]
 }
