@@ -1,6 +1,6 @@
 {
   "kiosk": "coatings",
-  "updated": "2026-12-27T00:45:27.372Z",
+  "updated": "2026-12-27T00:45:53.074Z",
   "comments": [
     {
       "id": "my54bfgjtlxs",
@@ -157,6 +157,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-27T00:45:27.195Z"
+    },
+    {
+      "id": "my54ng4d5c8d",
+      "screen": "home",
+      "label": "Menu",
+      "x": 1712,
+      "y": 678,
+      "text": "Change to \"Coatings Product Lineup\"",
+      "author": "Kate",
+      "t": "2026-12-27T00:45:52.861Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-27T00:45:52.945Z"
     }
   ]
 }
