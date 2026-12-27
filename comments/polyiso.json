@@ -1,6 +1,6 @@
 {
   "kiosk": "polyiso",
-  "updated": "2026-12-27T00:31:00.634Z",
+  "updated": "2026-12-27T00:31:53.727Z",
   "comments": [
     {
       "id": "mxi6xximqyxo",
@@ -326,6 +326,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-27T00:31:00.436Z"
+    },
+    {
+      "id": "my545gchqn5e",
+      "screen": "boards:hdma",
+      "label": "Cover Boards › Spotlight: HD-MA",
+      "x": 298,
+      "y": 569,
+      "text": "Switch these two so Spotlight on HD-MA is first",
+      "author": "Kate",
+      "t": "2026-12-27T00:31:53.345Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-27T00:31:53.457Z"
     }
   ]
 }
