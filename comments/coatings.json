@@ -1,6 +1,6 @@
 {
   "kiosk": "coatings",
-  "updated": "2026-12-27T00:44:34.269Z",
+  "updated": "2026-12-27T00:45:04.093Z",
   "comments": [
     {
       "id": "my54bfgjtlxs",
@@ -131,6 +131,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-27T00:44:34.104Z"
+    },
+    {
+      "id": "my54mealt3rg",
+      "screen": "home",
+      "label": "Menu",
+      "x": 1089,
+      "y": 816,
+      "text": "Chnage to: \nEyebrow: Restoration Guides\n\nHeadline: 5-step restoration\n\nCTA: See guides →",
+      "author": "Kate",
+      "t": "2026-12-27T00:45:03.837Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-27T00:45:03.928Z"
     }
   ]
 }
