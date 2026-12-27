@@ -1,6 +1,6 @@
 {
   "kiosk": "polyiso",
-  "updated": "2026-12-27T00:29:41.950Z",
+  "updated": "2026-12-27T00:31:00.634Z",
   "comments": [
     {
       "id": "mxi6xximqyxo",
@@ -313,6 +313,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-27T00:29:41.694Z"
+    },
+    {
+      "id": "my544bgcg77k",
+      "screen": "save:install",
+      "label": "Save Time › Install: Two Methods",
+      "x": 1195,
+      "y": 655,
+      "text": "Could these videos show a different snippet from the video",
+      "author": "Kate",
+      "t": "2026-12-27T00:31:00.348Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-27T00:31:00.436Z"
     }
   ]
 }
