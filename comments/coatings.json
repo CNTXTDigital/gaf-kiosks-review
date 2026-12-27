@@ -1,6 +1,6 @@
 {
   "kiosk": "coatings",
-  "updated": "2026-12-27T00:41:28.179Z",
+  "updated": "2026-12-27T00:42:29.757Z",
   "comments": [
     {
       "id": "my54bfgjtlxs",
@@ -79,6 +79,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-27T00:41:28.016Z"
+    },
+    {
+      "id": "my54j36lciwz",
+      "screen": "home",
+      "label": "Menu",
+      "x": 1755,
+      "y": 1015,
+      "text": "Change to \"View lineup\"",
+      "author": "Kate",
+      "t": "2026-12-27T00:42:29.469Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-27T00:42:29.611Z"
     }
   ]
 }
