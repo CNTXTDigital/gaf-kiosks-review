@@ -1,6 +1,6 @@
 {
   "kiosk": "coatings",
-  "updated": "2026-12-27T00:48:52.785Z",
+  "updated": "2026-12-27T00:49:41.300Z",
   "comments": [
     {
       "id": "my54bfgjtlxs",
@@ -222,6 +222,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-27T00:48:52.626Z"
+    },
+    {
+      "id": "my54sc5v2ahv",
+      "screen": "lineup:l",
+      "label": "Product Lineup › GAF Roof Coatings Product Lineup",
+      "x": 1246,
+      "y": 365,
+      "text": "Create a menu with each category, and show only relevant category",
+      "author": "Kate",
+      "t": "2026-12-27T00:49:41.011Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-27T00:49:41.104Z"
     }
   ]
 }
