@@ -1,6 +1,6 @@
 {
   "kiosk": "coatings",
-  "updated": "2026-12-27T01:04:32.474Z",
+  "updated": "2026-12-27T01:05:13.834Z",
   "comments": [
     {
       "id": "my54dz4r5m8w",
@@ -235,6 +235,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-27T01:04:32.230Z"
+    },
+    {
+      "id": "my55cbonnk15",
+      "screen": "clear:p",
+      "label": "Ultra Clear › GAF Ultra Clear SEBS Roof Sealant",
+      "x": 102,
+      "y": 749,
+      "text": "Please have here menu for Ultra Clear, Repair Pro, and Mastic - you can pull content from 2025 kiosk as well",
+      "author": "Kate",
+      "t": "2026-12-27T01:05:13.511Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-27T01:05:13.608Z"
     }
   ]
 }
