@@ -1,6 +1,6 @@
 {
   "kiosk": "coatings",
-  "updated": "2026-12-27T00:47:58.667Z",
+  "updated": "2026-12-27T00:48:52.785Z",
   "comments": [
     {
       "id": "my54bfgjtlxs",
@@ -209,6 +209,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-27T00:47:58.468Z"
+    },
+    {
+      "id": "my54rargff6w",
+      "screen": "restore:en",
+      "label": "Restoration › 5-Step Roof Restoration Guides",
+      "x": 251,
+      "y": 988,
+      "text": "Please change this to the Coatings Brochure https://www.gaf.com/en-us/document-library/documents/brochures-&-literature/coatings-product-catalog-comco644.pdf?srsltid=AY6E961PiLSSWpJVKwIb7vhekIaSih1WG5rbgjhmSxdeDAlG11--6D4w",
+      "author": "Kate",
+      "t": "2026-12-27T00:48:52.540Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-27T00:48:52.626Z"
     }
   ]
 }
