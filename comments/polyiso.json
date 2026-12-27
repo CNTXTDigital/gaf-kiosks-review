@@ -1,6 +1,6 @@
 {
   "kiosk": "polyiso",
-  "updated": "2026-12-27T00:24:48.903Z",
+  "updated": "2026-12-27T00:25:11.102Z",
   "comments": [
     {
       "id": "mxi6xximqyxo",
@@ -248,6 +248,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-27T00:24:48.760Z"
+    },
+    {
+      "id": "my53wtpz7zs6",
+      "screen": "nh:proof",
+      "label": "NH Polyiso › Proof: Verified, Not Claimed",
+      "x": 854,
+      "y": 514,
+      "text": "Remove the duplicate name of the certificates and keep logos only",
+      "author": "Kate",
+      "t": "2026-12-27T00:25:10.775Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-27T00:25:10.860Z"
     }
   ]
 }
