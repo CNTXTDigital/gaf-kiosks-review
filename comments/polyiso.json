@@ -1,6 +1,6 @@
 {
   "kiosk": "polyiso",
-  "updated": "2026-12-11T03:15:35.079Z",
+  "updated": "2026-12-27T00:14:11.525Z",
   "comments": [
     {
       "id": "mxi6xximqyxo",
@@ -170,6 +170,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-11T03:15:34.864Z"
+    },
+    {
+      "id": "my53ioscbaf9",
+      "screen": "home",
+      "label": "Menu",
+      "x": 1724,
+      "y": 561,
+      "text": "Change to \"explore\"",
+      "author": "Kate",
+      "t": "2026-12-27T00:14:11.196Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-27T00:14:11.289Z"
     }
   ]
 }
