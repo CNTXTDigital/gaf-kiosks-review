@@ -1,6 +1,6 @@
 {
   "kiosk": "polyiso",
-  "updated": "2026-12-27T00:26:39.792Z",
+  "updated": "2026-12-27T00:27:47.677Z",
   "comments": [
     {
       "id": "mxi6xximqyxo",
@@ -274,6 +274,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-27T00:26:39.602Z"
+    },
+    {
+      "id": "my5406kp5mfa",
+      "screen": "nh:spec",
+      "label": "NH Polyiso › Specify It: Credits It Earns",
+      "x": 345,
+      "y": 628,
+      "text": "Change to \"Credits & Specs\"",
+      "author": "Kate",
+      "t": "2026-12-27T00:27:47.401Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-27T00:27:47.485Z"
     }
   ]
 }
