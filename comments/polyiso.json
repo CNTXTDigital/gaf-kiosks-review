@@ -1,6 +1,6 @@
 {
   "kiosk": "polyiso",
-  "updated": "2026-12-27T00:25:11.102Z",
+  "updated": "2026-12-27T00:26:39.792Z",
   "comments": [
     {
       "id": "mxi6xximqyxo",
@@ -261,6 +261,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-27T00:25:10.860Z"
+    },
+    {
+      "id": "my53yq6xcu3r",
+      "screen": "nh:proof",
+      "label": "NH Polyiso › Proof: Verified, Not Claimed",
+      "x": 502,
+      "y": 577,
+      "text": "Change to \"Third-party verified\"",
+      "author": "Kate",
+      "t": "2026-12-27T00:26:39.513Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-27T00:26:39.602Z"
     }
   ]
 }
