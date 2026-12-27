@@ -1,6 +1,6 @@
 {
   "kiosk": "polyiso",
-  "updated": "2026-12-27T00:17:33.066Z",
+  "updated": "2026-12-27T00:20:11.550Z",
   "comments": [
     {
       "id": "mxi6xximqyxo",
@@ -222,6 +222,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-27T00:17:32.848Z"
+    },
+    {
+      "id": "my53qekiyi0z",
+      "screen": "nh:what",
+      "label": "NH Polyiso › What Changed: No TCPP",
+      "x": 521,
+      "y": 475,
+      "text": "Change to \"Features and Benefits\"",
+      "author": "Kate",
+      "t": "2026-12-27T00:20:11.202Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-27T00:20:11.302Z"
     }
   ]
 }
