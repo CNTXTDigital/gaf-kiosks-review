@@ -1,6 +1,6 @@
 {
   "kiosk": "polyiso",
-  "updated": "2026-12-27T00:14:11.525Z",
+  "updated": "2026-12-27T00:16:12.365Z",
   "comments": [
     {
       "id": "mxi6xximqyxo",
@@ -183,6 +183,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-27T00:14:11.289Z"
+    },
+    {
+      "id": "my53la1ewuqx",
+      "screen": "home",
+      "label": "Menu",
+      "x": 560,
+      "y": 992,
+      "text": "Change to \"Compare board\"",
+      "author": "Kate",
+      "t": "2026-12-27T00:16:12.050Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-27T00:16:12.127Z"
     }
   ]
 }
