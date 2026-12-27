@@ -1,0 +1,19 @@
+{
+  "kiosk": "coatings",
+  "updated": "2026-12-27T00:36:32.347Z",
+  "comments": [
+    {
+      "id": "my54bfgjtlxs",
+      "screen": "home",
+      "label": "Menu",
+      "x": 682,
+      "y": 146,
+      "text": "Remove new",
+      "author": "Kate",
+      "t": "2026-12-27T00:36:32.131Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-27T00:36:32.215Z"
+    }
+  ]
+}
