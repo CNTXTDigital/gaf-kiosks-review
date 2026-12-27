@@ -1,6 +1,6 @@
 {
   "kiosk": "coatings",
-  "updated": "2026-12-27T00:38:12.310Z",
+  "updated": "2026-12-27T00:38:31.206Z",
   "comments": [
     {
       "id": "my54bfgjtlxs",
@@ -27,6 +27,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-27T00:38:12.160Z"
+    },
+    {
+      "id": "my54dz4r5m8w",
+      "screen": "home",
+      "label": "Menu",
+      "x": 541,
+      "y": 1015,
+      "text": "Chnage to \"See projects\"",
+      "author": "Kate",
+      "t": "2026-12-27T00:38:30.939Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-27T00:38:31.017Z"
     }
   ]
 }
