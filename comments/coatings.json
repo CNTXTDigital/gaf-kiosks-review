@@ -1,6 +1,6 @@
 {
   "kiosk": "coatings",
-  "updated": "2026-12-27T01:00:11.905Z",
+  "updated": "2026-12-27T01:00:31.005Z",
   "comments": [
     {
       "id": "my54bfgjtlxs",
@@ -222,6 +222,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-27T00:49:59.402Z"
+    },
+    {
+      "id": "my5569g29duv",
+      "screen": "home",
+      "label": "Menu",
+      "x": 1078,
+      "y": 330,
+      "text": "Let's replace this one with \"Well Roof Guarantee\" and pull from here: https://www.gaf.com/en-us/document-library/documents/brochures-&-literature/wellroof-property-owners-coatings-sell-sheet-comgn497.pdf",
+      "author": "Kate",
+      "t": "2026-12-27T01:00:30.674Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-27T01:00:30.765Z"
     }
   ]
 }
