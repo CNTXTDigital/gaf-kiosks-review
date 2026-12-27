@@ -1,6 +1,6 @@
 {
   "kiosk": "polyiso",
-  "updated": "2026-12-27T00:27:47.677Z",
+  "updated": "2026-12-27T00:28:54.871Z",
   "comments": [
     {
       "id": "mxi6xximqyxo",
@@ -287,6 +287,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-27T00:27:47.485Z"
+    },
+    {
+      "id": "my541men5vzd",
+      "screen": "tapered:team",
+      "label": "Tapered Design › Your Team",
+      "x": 1520,
+      "y": 784,
+      "text": "Can we try another solution for this? It is a lot going on. Maybe a sub-menu for each region coudl work here",
+      "author": "Kate",
+      "t": "2026-12-27T00:28:54.575Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-27T00:28:54.679Z"
     }
   ]
 }
