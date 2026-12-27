@@ -1,6 +1,6 @@
 {
   "kiosk": "coatings",
-  "updated": "2026-12-27T00:39:20.235Z",
+  "updated": "2026-12-27T00:40:39.439Z",
   "comments": [
     {
       "id": "my54bfgjtlxs",
@@ -53,6 +53,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-27T00:39:20.072Z"
+    },
+    {
+      "id": "my54gq4473g4",
+      "screen": "home",
+      "label": "Menu",
+      "x": 415,
+      "y": 200,
+      "text": "Change to: Clear roof repairs",
+      "author": "Kate",
+      "t": "2026-12-27T00:40:39.220Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-27T00:40:39.308Z"
     }
   ]
 }
