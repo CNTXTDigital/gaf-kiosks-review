@@ -1,6 +1,6 @@
 {
   "kiosk": "polyiso",
-  "updated": "2026-12-27T00:17:13.470Z",
+  "updated": "2026-12-27T00:17:33.066Z",
   "comments": [
     {
       "id": "mxi6xximqyxo",
@@ -209,6 +209,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-27T00:17:13.230Z"
+    },
+    {
+      "id": "my53n0b9151o",
+      "screen": "home",
+      "label": "Menu",
+      "x": 1654,
+      "y": 800,
+      "text": "Change to \"5 U.S. plants — newest in Peru, IL\"",
+      "author": "Kate",
+      "t": "2026-12-27T00:17:32.757Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-27T00:17:32.848Z"
     }
   ]
 }
