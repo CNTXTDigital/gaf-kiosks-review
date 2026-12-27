@@ -1,6 +1,6 @@
 {
   "kiosk": "polyiso",
-  "updated": "2026-12-27T00:28:54.871Z",
+  "updated": "2026-12-27T00:29:41.950Z",
   "comments": [
     {
       "id": "mxi6xximqyxo",
@@ -300,6 +300,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-27T00:28:54.679Z"
+    },
+    {
+      "id": "my542moujdu8",
+      "screen": "tapered:video",
+      "label": "Tapered Design › Tapered Design Basics Video",
+      "x": 431,
+      "y": 671,
+      "text": "Remove \"Basics Video\"",
+      "author": "Kate",
+      "t": "2026-12-27T00:29:41.598Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-27T00:29:41.694Z"
     }
   ]
 }
