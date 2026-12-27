@@ -1,6 +1,6 @@
 {
   "kiosk": "coatings",
-  "updated": "2026-12-27T00:42:29.757Z",
+  "updated": "2026-12-27T00:43:34.620Z",
   "comments": [
     {
       "id": "my54bfgjtlxs",
@@ -92,6 +92,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-27T00:42:29.611Z"
+    },
+    {
+      "id": "my54kh8yc913",
+      "screen": "home",
+      "label": "Menu",
+      "x": 1121,
+      "y": 173,
+      "text": "Chnage to \"Kymax Coating\"",
+      "author": "Kate",
+      "t": "2026-12-27T00:43:34.354Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-27T00:43:34.470Z"
     }
   ]
 }
