@@ -1,6 +1,6 @@
 {
   "kiosk": "coatings",
-  "updated": "2026-12-27T01:00:45.416Z",
+  "updated": "2026-12-27T01:03:01.480Z",
   "comments": [
     {
       "id": "my54dz4r5m8w",
@@ -222,6 +222,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-27T01:00:30.765Z"
+    },
+    {
+      "id": "my559hktc0q1",
+      "screen": "home",
+      "label": "Menu",
+      "x": 1148,
+      "y": 424,
+      "text": "Or you can pull content for this from teh 2025 kiosks, we had it covered under Repair & Mainteannce",
+      "author": "Kate",
+      "t": "2026-12-27T01:03:01.181Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-27T01:03:01.265Z"
     }
   ]
 }
