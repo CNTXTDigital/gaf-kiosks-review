@@ -1,6 +1,6 @@
 {
   "kiosk": "polyiso",
-  "updated": "2026-12-27T00:16:12.365Z",
+  "updated": "2026-12-27T00:17:13.470Z",
   "comments": [
     {
       "id": "mxi6xximqyxo",
@@ -196,6 +196,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-27T00:16:12.127Z"
+    },
+    {
+      "id": "my53ml5snqyt",
+      "screen": "home",
+      "label": "Menu",
+      "x": 1089,
+      "y": 287,
+      "text": "Change to \"Faster layouts, shipping & install\"",
+      "author": "Kate",
+      "t": "2026-12-27T00:17:13.120Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-27T00:17:13.230Z"
     }
   ]
 }
