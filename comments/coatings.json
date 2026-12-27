@@ -1,6 +1,6 @@
 {
   "kiosk": "coatings",
-  "updated": "2026-12-27T01:06:35.547Z",
+  "updated": "2026-12-27T01:06:43.190Z",
   "comments": [
     {
       "id": "my54dz4r5m8w",
@@ -40,19 +40,6 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-27T00:42:29.611Z"
-    },
-    {
-      "id": "my54l4oi0h2w",
-      "screen": "home",
-      "label": "Menu",
-      "x": 1599,
-      "y": 181,
-      "text": "Remove \"GAF\"",
-      "author": "Kate",
-      "t": "2026-12-27T00:44:04.722Z",
-      "resolved": false,
-      "reopen": false,
-      "updated": "2026-12-27T00:44:04.800Z"
     },
     {
       "id": "my54lcycjvta",
