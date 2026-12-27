@@ -1,6 +1,6 @@
 {
   "kiosk": "coatings",
-  "updated": "2026-12-27T00:49:41.300Z",
+  "updated": "2026-12-27T00:49:59.569Z",
   "comments": [
     {
       "id": "my54bfgjtlxs",
@@ -235,6 +235,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-27T00:49:41.104Z"
+    },
+    {
+      "id": "my54sq9uhoct",
+      "screen": "lineup:l",
+      "label": "Product Lineup › GAF Roof Coatings Product Lineup",
+      "x": 227,
+      "y": 933,
+      "text": "Include QR code to take the brochure with them: https://www.gaf.com/en-us/document-library/documents/brochures-&-literature/coatings-product-catalog-comco644.pdf?srsltid=AY6E961PiLSSWpJVKwIb7vhekIaSih1WG5rbgjhmSxdeDAlG11--6D4w",
+      "author": "Kate",
+      "t": "2026-12-27T00:49:59.298Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-27T00:49:59.402Z"
     }
   ]
 }
