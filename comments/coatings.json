@@ -1,6 +1,6 @@
 {
   "kiosk": "coatings",
-  "updated": "2026-12-27T00:49:59.569Z",
+  "updated": "2026-12-27T01:00:01.528Z",
   "comments": [
     {
       "id": "my54bfgjtlxs",
@@ -53,19 +53,6 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-27T00:40:39.308Z"
-    },
-    {
-      "id": "my54hrp6gevp",
-      "screen": "home",
-      "label": "Menu",
-      "x": 1113,
-      "y": 275,
-      "text": "Change to \"Bold color, built to last\"",
-      "author": "Kate",
-      "t": "2026-12-27T00:41:27.930Z",
-      "resolved": false,
-      "reopen": false,
-      "updated": "2026-12-27T00:41:28.016Z"
     },
     {
       "id": "my54j36lciwz",
