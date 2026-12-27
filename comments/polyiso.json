@@ -1,6 +1,6 @@
 {
   "kiosk": "polyiso",
-  "updated": "2026-12-27T00:20:11.550Z",
+  "updated": "2026-12-27T00:24:48.903Z",
   "comments": [
     {
       "id": "mxi6xximqyxo",
@@ -235,6 +235,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-27T00:20:11.302Z"
+    },
+    {
+      "id": "my53wcnr0fqf",
+      "screen": "nh:proof",
+      "label": "NH Polyiso › Proof: Verified, Not Claimed",
+      "x": 1223,
+      "y": 436,
+      "text": "Can we center those logos in each box, make them bigger",
+      "author": "Kate",
+      "t": "2026-12-27T00:24:48.663Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-27T00:24:48.760Z"
     }
   ]
 }
