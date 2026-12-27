@@ -1,6 +1,6 @@
 {
   "kiosk": "coatings",
-  "updated": "2026-12-27T01:06:57.354Z",
+  "updated": "2026-12-27T01:07:05.607Z",
   "comments": [
     {
       "id": "my54dz4r5m8w",
@@ -40,19 +40,6 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-27T00:42:29.611Z"
-    },
-    {
-      "id": "my54lr9x0be7",
-      "screen": "home",
-      "label": "Menu",
-      "x": 1614,
-      "y": 530,
-      "text": "Keep \"Learn More\" only",
-      "author": "Kate",
-      "t": "2026-12-27T00:44:34.005Z",
-      "resolved": false,
-      "reopen": false,
-      "updated": "2026-12-27T00:44:34.104Z"
     },
     {
       "id": "my54mealt3rg",
