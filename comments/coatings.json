@@ -1,6 +1,6 @@
 {
   "kiosk": "coatings",
-  "updated": "2026-12-27T01:05:13.834Z",
+  "updated": "2026-12-27T01:06:35.547Z",
   "comments": [
     {
       "id": "my54dz4r5m8w",
@@ -248,6 +248,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-27T01:05:13.608Z"
+    },
+    {
+      "id": "my55e2punk8w",
+      "screen": "home",
+      "label": "Menu",
+      "x": 1799,
+      "y": 373,
+      "text": "Chnage this one to Sprayable Mastic and pull exact content from the labor saving wall",
+      "author": "Kate",
+      "t": "2026-12-27T01:06:35.202Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-27T01:06:35.289Z"
     }
   ]
 }
