@@ -1,6 +1,6 @@
 {
   "kiosk": "coatings",
-  "updated": "2026-12-27T00:46:46.922Z",
+  "updated": "2026-12-27T00:47:25.539Z",
   "comments": [
     {
       "id": "my54bfgjtlxs",
@@ -183,6 +183,19 @@
       "resolved": false,
       "reopen": false,
       "updated": "2026-12-27T00:46:46.704Z"
+    },
+    {
+      "id": "my54pfegbim3",
+      "screen": "restore:asm",
+      "label": "Restoration › Common Roof Coatings Assemblies",
+      "x": 153,
+      "y": 624,
+      "text": "Remove \"common\"",
+      "author": "Kate",
+      "t": "2026-12-27T00:47:25.240Z",
+      "resolved": false,
+      "reopen": false,
+      "updated": "2026-12-27T00:47:25.333Z"
     }
   ]
 }
