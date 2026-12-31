@@ -159,6 +159,11 @@ h1,h2,h3,p{margin:0}
 .dl .on i{background:var(--red);border-color:var(--red)}
 .dl b{display:block;font-size:var(--l);line-height:1.2}.dl small{display:block;margin-top:4px;font-size:var(--m);color:var(--gray)}
 .docs .r{background:var(--bg);padding:64px;display:flex;flex-direction:column;align-items:center;gap:28px;text-align:center}
+.needup{position:absolute;left:32px;top:32px;z-index:5;background:var(--red);color:#fff;font-size:24px;line-height:1.2;font-weight:700;padding:14px 20px;box-shadow:0 0 0 3px #fff}
+.rail.tr{padding-top:44px;padding-bottom:28px}.rail.tr .tag{margin-bottom:18px}.rail.tr .list.lg{gap:14px;margin-top:18px!important}.rail.tr .list.lg div{font-size:24px;line-height:1.3}.rail.tr .fine{margin-top:18px!important}
+.fine{font-size:var(--s);line-height:1.4;color:var(--gray)}
+#attract .fn{position:absolute;left:88px;width:724px;bottom:136px;font-size:20px;line-height:1.35;opacity:0;transition:opacity .5s}#attract .fn.on{opacity:1}
+.docs .r .noqr{width:360px;height:360px;border:2px dashed #CBC9C7}
 .docs .r img{width:360px;height:360px;padding:28px;background:#fff}
 #modal{position:absolute;inset:0;background:rgba(16,24,32,.6);display:none;align-items:center;justify-content:center;z-index:20}#modal.on{display:flex}
 #modal .box{width:1240px;background:#fff;padding:52px 56px;display:flex;flex-direction:column;gap:26px}
@@ -486,7 +491,20 @@ const SRC = {
   n: 'NEW: needs GAF approval'
 };
 const src = (...k) => `<p class="src">Copy: ${k.map(x => SRC[x] || x).join(' · ')}</p>`;
-const QR = 'img/qr.png';
+/* Dec 31: every document carries its own link and QR code */
+const DOCS = [
+  ['Data sheet', 'EverGuard® TPO Fleece-Back', 'https://www.gaf.com/en-us/document-library/documents/data-sheets/everguard-tpo-fleece-back-membranes-100-135mil-comeg857.pdf', 'img/qr-doc-fleeceback.png'],
+  ['Brochure', 'Recover with Fleece-Back', 'https://www.gaf.com/en-us/document-library/documents/brochures-&-literature/single-ply-recover-brochure-comeg528.pdf', 'img/qr-doc-recover.png'],
+  ['Brochure', 'TPO over TPO', 'https://www.gaf.com/en-us/document-library/documents/brochures-&-literature/everguard-tpo-over-tpo-recover-brochure-comeg468.pdf', 'img/qr-doc-tpo-over-tpo.png'],
+  ['Assemblies', 'GAF Hail Systems', 'https://www.gaf.com/en-us/document-library/documents/brochures-&-literature/very_severe_hail_rated_everguard_tpo_assemblies.pdf', 'img/qr-doc-hail.png'],
+  ['Data sheet', 'TPO Quick Spray Adhesive', 'https://www.gaf.com/en-us/document-library/documents/data-sheets/everguard-tpo-quick-spray-adhesive-data-sheet-comeg835.pdf', 'img/qr-doc-quick-spray.png'],
+  ['Video series', 'EverGuard® Aerosols', 'https://www.youtube.com/playlist?list=PL57CUjbCtZ62pZHZElo8e9dtW3FTWdcrS', 'img/qr-doc-aerosols.png'],
+  ['Data sheet', 'Primerless TPO Cover Tape', 'https://www.gaf.com/en-us/document-library/documents/data-sheets/everguard-tpo-primerless-6-cover-tape-data-sheet-comeg536.pdf', 'img/qr-doc-cover-tape.png'],
+  ['Data sheet', 'MembraneShield', 'https://www.gaf.com/en-us/document-library/documents/data-sheets/membraneshield-sell-sheet-comeg435.pdf', 'img/qr-doc-membraneshield.png'],
+  ['Video series', 'Roofing it Right: MembraneShield', 'https://www.youtube.com/playlist?list=PL57CUjbCtZ62chn7ym_3aUA6a5nxveuIP', 'img/qr-doc-rir-membraneshield.png'],
+  ['Video series', 'Roofing it Right: Self-Adhered TPO', 'https://www.youtube.com/playlist?list=PL57CUjbCtZ6262iBCKgj9vKH5myT5CNi7', 'img/qr-doc-rir-sa-tpo.png']
+];
+const PH = '<span class="needup">Placeholder: need update</span>';   // Dec 31: GAF to supply these images
 
 /* Topics, in the order GAF gave. head = GAF's new menu headline. Everything else is lifted from the source named. */
 const BROCHURE_RECOVER = 'https://www.gaf.com/en-us/document-library/documents/brochures-&-literature/single-ply-recover-brochure-comeg528.pdf';
@@ -504,19 +522,19 @@ const TOPICS = [
     srcs: ['fb', 'k'], docs: [0, 1, 2, 3], brochure: { label: 'Get the recover brochure', title: 'Single-Ply Recover brochure', url: BROCHURE_RECOVER, qr: 'img/qr-recover-brochure.png' },   // client edits Nov 30
     views: [
       { id: 'why', n: 'Signs of a Roof Recover Opportunity', orig: 'img/orig/fb_tpo4.jpg',
-        r: () => `<video src="vid/loop-recover.mp4" poster="img/loop-recover.jpg" autoplay muted loop playsinline></video>`,
-        rail: () => `<p class="subhead">Signs of a Roof Recover Opportunity</p><p style="color:var(--red);font-weight:700">Is this roof ready for a recover?</p><div class="list lg"><div><b>Only one roof present.</b> If the roof has already been recovered once, you will need to tear off both roofs and completely reroof.</div><div><b>Structurally sound.</b> No significant moisture or deterioration issues.</div><div><b>Energy mitigation.</b> Adding a solar reflective TPO or PVC surface to a dark roof is desired to help mitigate energy consumption.<sup class="dag">†</sup></div></div>` },
+        r: () => `<video src="vid/loop-recover.mp4" poster="img/loop-recover.jpg" autoplay muted loop playsinline></video>${PH}`,
+        rail: () => `<p class="subhead">Signs of a Roof Recover Opportunity</p><p style="color:var(--red);font-weight:700">Is this roof ready for a recover?</p><div class="list lg"><div><b>Only one roof present.</b> If the roof has already been recovered once, you will need to tear off both roofs and completely reroof.</div><div><b>Structurally sound.</b> No significant moisture or deterioration issues.</div><div><b>Energy mitigation.</b> Adding a solar reflective TPO or PVC surface to a dark roof is desired to help mitigate energy consumption.<sup class="dag">†</sup></div></div><p class="fine">† Energy savings are not guaranteed and vary by climate, utility rates, insulation levels and other factors.</p>` },
       { id: 'fb', n: 'Fleece-Back TPO Recover', orig: 'img/orig/fb_tpo1.jpg', railW: 640,
         r: () => `<img src="img/fleece-photo.jpg" alt="Crew walking a new EverGuard Fleece-Back TPO roof" style="object-position:center 30%">`,
-        rail: () => `<div><p class="subhead">EverGuard® TPO Fleece-Back</p><p style="color:var(--red);font-weight:700">One membrane for recovers and new roofs.</p><div class="list lg" style="margin-top:26px">${['<b>Simplified installation.</b> Faster systems, with less material to order and handle.', '<b>Great for recovers.</b> Mechanically attach or adhere with LRF over mod bit, with no separation sheet or cover board needed.', '<b>Great for new roofs.</b> With 2-part canister LRF adhesive, installs substantially faster than traditional bucket adhesives.', '<b>Thicknesses.</b> 60, 80, 100, 115 and 135 mil.'].map(x => `<div>${x}</div>`).join('')}</div></div>` },
-      { id: 'tot', n: 'TPO over TPO Recover', k: 'Industry Exclusive', railW: 540,
+        rail: () => `<div><p class="subhead">EverGuard® TPO Fleece-Back</p><p style="color:var(--red);font-weight:700">The alternative to a full reroof.</p><div class="list lg" style="margin-top:26px">${['<b>Provides separation.</b> Keeps the existing mod bit or BUR cap layer apart from the new membrane, preventing potential bleed-through and staining.', '<b>Less to install and handle.</b> No cover board or slip sheet needed.', '<b>Increased puncture resistance.</b><sup class="dag">‡</sup> Compared to standard membrane of the same type.', '<b>Easy to apply.</b> Works on a variety of substrates with spatter, bead or full-spray LRF, or mechanically attached.', '<b>Thicknesses.</b> 60, 80, 100, 115 and 135 mil.'].map(x => `<div>${x}</div>`).join('')}</div><p class="fine" style="margin-top:26px">‡ GAF warranties and guarantees do not cover hail or puncture, except where additional puncture coverage is purchased on eligible jobs. See gaf.com.</p></div>` },
+      { id: 'tot', tightRail: true, brochure: { label: 'Get the TPO over TPO brochure', title: 'TPO over TPO Recover brochure', url: DOCS[2][2], qr: DOCS[2][3] }, n: 'TPO over TPO Recover', k: 'Industry Exclusive', railW: 540,
         r: () => `<div style="position:absolute;inset:0;background:#fff;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:40px 0 40px 8px">
           <div class="fade" style="position:relative;width:640px;animation-delay:.1s">
             <div class="callout2" style="width:calc(52% + 1px);align-items:flex-end"><span style="color:var(--red)">New smooth EverGuard® TPO</span><i style="height:64px"></i></div>
             <img src="img/tpo-over-tpo-assembly.jpg" alt="Roof assembly: new smooth EverGuard TPO adhered over the existing TPO roof" style="position:relative;inset:auto;width:640px;height:auto;display:block">
             <div class="callout2 up" style="margin-left:34%"><i style="height:312px;margin-top:-252px"></i><span>Existing TPO stays in place</span></div>
-          </div></div>`,
-        rail: () => `<div><span class="tag">Industry Exclusive</span><p class="subhead" style="margin-top:22px">TPO Smooth over TPO</p><p style="margin-top:14px;font-size:var(--l);font-weight:700;color:var(--red)">Labor&#8209;saving. Cost&#8209;effective.</p><p style="margin-top:16px;font-size:var(--l);line-height:1.36;color:var(--gray)">Rather than replace a structurally sound low-slope roof, recover it. This industry-first membrane is made for direct TPO-over-TPO recover, a durable GAF system that extends roof life and helps you win more jobs.</p><div class="list lg" style="margin-top:26px"><div>Extend the life of your roof and guarantee</div><div>Minimize disruption</div><div>Alternative to tear-off</div><div>Confidence</div></div></div>${src('g')}` }
+          </div></div>${PH}`,
+        rail: () => `<div><span class="tag">Industry Exclusive</span><p class="subhead" style="margin-top:22px">TPO Smooth over TPO</p><p style="margin-top:14px;font-size:var(--l);font-weight:700;color:var(--red)">Labor&#8209;saving. Cost&#8209;effective.</p><p style="margin-top:16px;font-size:var(--l);line-height:1.36;color:var(--gray)">Instead of a complete tear-off of your existing TPO roof, recover it. New smooth EverGuard® TPO adheres directly over the old membrane.</p><div class="list lg" style="margin-top:26px"><div><b>Guarantees up to 20 years.</b>*</div><div><b>Minimize disruption and labor.</b> Delay the noise, time and waste of a full tear-off.</div><div><b>Works over any manufacturer’s TPO.</b> Adhered, mechanically attached or induction welded.</div><div><b>Is your roof eligible?</b> At least 5 years old,** structurally sound, and pre-inspected by GAF.</div></div><p class="fine" style="margin-top:26px">* For qualified systems only. Additional requirements apply. See gaf.com for complete coverage and restrictions.<br>** Newer roofs are reviewed project by project.</p></div>${src('g')}` }
     ] },
   { id: 'qs15', cta: 'See specs', nav: 'Quick Spray Elite15™', noTake: true, label: 'GAF TPO Quick Spray Elite15™ Adhesive', card: 'img/card-qs15.jpg', isNew: true,
     head: 'Same canister, more coverage', copyRight: true,
@@ -575,16 +593,15 @@ const ZOOM = '<i class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circl
 // Dec 10: one clear "Tap to enlarge" label pinned to the visible panel (the per-page icon scrolled out of view)
 const docScroll = (pages, alt) => `<div class="dscroll">${pages.map((f, i) => `<button class="dpage" data-lb="${f}" aria-label="Enlarge ${alt}${pages.length > 1 ? ', page ' + (i + 1) : ''}"><img src="${f}" alt="${alt}${pages.length > 1 ? ', page ' + (i + 1) : ''}"></button>`).join('')}</div>${ZOOM.replace('class="zoom"', 'class="zoom zfix"')}`;
 const BYID = Object.fromEntries(TOPICS.map(t => [t.id, t]));
-const DOCS = [['Data sheet', 'EverGuard® TPO Fleece-Back'], ['Brochure', 'Re-roof with Fleeceback'], ['Brochure', 'TPO over TPO'], ['Assemblies', 'GAF Hail Systems'], ['Data sheet', 'TPO Quick Spray Adhesive'], ['Product page', 'EverGuard® Aerosols'], ['Product page', 'Primerless TPO Cover Tape'], ['Data sheet', 'MembraneShield'], ['Video', 'Roofing it Right: MembraneShield'], ['Video', 'Roofing it Right: Self-Adhered TPO']];
 /* ---------- kiosk settings (admin), saved on this kiosk ---------- */
 const CFG_KEY = 'gafk-tpo-settings';
 const CFG = Object.assign({ kiosk: 'TPO-01', show: 'Show name', idle: 60, secs: 11, pin: '2026' }, (() => { try { return JSON.parse(localStorage.getItem(CFG_KEY)) || {}; } catch (e) { return {}; } })());
 function saveCfg() { try { localStorage.setItem(CFG_KEY, JSON.stringify(CFG)); } catch (e) {} }
-const LOOP_ALL = [   // client copy, Nov 30
-  { id: 'shield', go: 'shield', label: 'MembraneShield', q: 'Tired of scrubbing brand-new white TPO before handoff?', a: 'Install it. Peel it. Walk away. Factory-applied dirt-blocking film keeps roofs spotless up to 90&nbsp;days.', m: '<video src="vid/loop-ms.mp4" muted loop playsinline></video>', s: 'loop' },
-  { id: 'extreme', go: 'home', label: 'EverGuard Extreme', q: 'What kills standard TPO in extreme heat?', a: 'Heat aging. EverGuard Extreme® is built for high-temp, high-UV roofs where standard TPO taps out.', m: '<img class="kb" src="img/recover-photo.jpg" alt="">', s: 'n', badge: 'Placeholder: EverGuard Extreme footage needed' },
-  { id: 'recover', go: 'recover', label: 'TPO Recover', q: 'Why pay for a tear-off when the deck is dry?', a: 'Skip the dumpster. Recover directly over existing roofs to cut labor, landfill costs, and building disruption.', m: '<video src="vid/loop-recover.mp4" muted loop playsinline></video>', s: 'loop' },
-  { id: 'qs15', go: 'qs15', label: 'Quick Spray 15', q: 'Still burning crew hours with buckets and rollers?', a: 'Spray, flash, roll. QS15 cuts adhesive labor in half with fast, consistent spray coverage.', m: '<video src="vid/loop-qs15.mp4" muted loop playsinline></video>', s: 'n', badge: 'Placeholder: rough drone clip from the South Carolina shoot' }
+const LOOP_ALL = [   // shortened Dec 31: read at a glance
+  { id: 'shield', go: 'shield', label: 'MembraneShield', q: 'Want to keep the TPO clean during installation?', a: 'Temporary film helps block dirt through construction. Then peel it off.', m: '<video src="vid/loop-ms.mp4" muted loop playsinline></video>', s: 'loop' },
+  { id: 'extreme', go: 'home', label: 'EverGuard Extreme', q: 'Want the best long-term performance from your TPO?', a: 'Up to a 35-year guarantee.* The longest of any TPO.', fn: '*For qualified systems only. See gaf.com for complete coverage and restrictions.', m: '<img class="kb" src="img/recover-photo.jpg" alt="">' + PH, s: 'n' },
+  { id: 'recover', go: 'recover', label: 'TPO Recover', q: 'Why pay for a tear-off when the deck is dry?', a: 'Skip the dumpster. Recover directly over existing roofs to cut labor, landfill costs, and building disruption.', m: '<video src="vid/loop-recover.mp4" muted loop playsinline></video>' + PH, s: 'loop' },
+  { id: 'qs15', go: 'qs15', label: 'Quick Spray 15', q: 'Want more coverage from the same canister?', a: 'Get 15 squares, up from 10. That means fewer canisters to haul and fewer changeovers.', m: '<video src="vid/loop-qs15.mp4" muted loop playsinline></video>' + PH, s: 'n' }
 ];
 if (!Array.isArray(CFG.loopOff)) CFG.loopOff = [];
 const LOOP = LOOP_ALL.filter(c => !CFG.loopOff.includes(c.id)).length ? LOOP_ALL.filter(c => !CFG.loopOff.includes(c.id)) : LOOP_ALL;
@@ -601,12 +618,13 @@ const DL = '<svg class="dlic" viewBox="0 0 24 24" aria-hidden="true"><path d="M1
 const PLAY = '<svg class="play" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M16 12.5v15l12-7.5z" fill="currentColor"/></svg>';
 function rTopic(t) {
   const v = t.views.find(x => x.id === S.view[t.id]) || t.views[0];
+  const bro = v.brochure || t.brochure;
   return header(t.id) + `<div class="topic${t.narrow ? ' narrow' : ''}"><div class="lcol fade${t.tight ? ' tight' : ''}${t.lcolBig ? ' big' : ''}${t.bigLabel ? ' bigl' : ''}">
     ${t.hideIntro ? '' : `<p class="label">${t.label.replace(/(\w+-\w+)/g, '<span style="white-space:nowrap">$1</span>')}</p>`}<h1 class="state" style="margin-top:0">${t.head}</h1>${t.hideIntro ? '' : `${t.detail && !t.bigLabel && !(t.copyRight && v.copyR) ? `<p class="detail" style="margin-top:10px">${t.detail}</p>` : ''}`}
     ${t.views.length > 1 ? `<div class="sub ${t.subStyle || ''}">${t.views.map(x => `<button data-view="${x.id}" class="${x === v ? 'cur' : ''}"><i></i><span>${x.n}</span>${x.vid ? PLAY : `${x.k ? `<span class="k">${x.k}</span>` : ''}<svg class="chev" viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3"/></svg>`}</button>`).join('')}</div>` : ''}
     ${src(...t.srcs.map(s => s === 'fb' ? 'Headline: ' + SRC.fb : s === 'n' ? SRC.n : 'Body: ' + SRC[s]))}
-    ${t.noTake ? '' : `<div class="ctas">${t.brochure ? `<button class="tk qc" data-act="brochure" data-t="${t.id}">${t.brochure.qr ? `<img src="${t.brochure.qr}" alt="QR code for the ${t.brochure.title}">` : `<i class="qph">QR</i>`}<span>${t.brochure.label}<small>${t.brochure.qr ? 'Tap to scan with your phone' : 'Tap for details'}</small></span></button>` : ''}</div>`}</div>
-    <div class="rcol fade" style="animation-delay:.08s${v.bleed ? ';overflow:visible;background:#fff' : ''}">${v.rail ? `<div class="railwrap"${v.railW ? ` style="grid-template-columns:1fr ${v.railW}px"` : ''}><div class="rm">${v.r()}</div><aside class="rail">${v.rail()}</aside></div>` : v.r()}</div></div>`;
+    ${t.noTake ? '' : `<div class="ctas">${bro ? `<button class="tk qc" data-act="brochure" data-t="${t.id}">${bro.qr ? `<img src="${bro.qr}" alt="QR code for the ${bro.title}">` : `<i class="qph">QR</i>`}<span>${bro.label}<small>${bro.qr ? 'Tap to scan with your phone' : 'Tap for details'}</small></span></button>` : ''}</div>`}</div>
+    <div class="rcol fade" style="animation-delay:.08s${v.bleed ? ';overflow:visible;background:#fff' : ''}">${v.rail ? `<div class="railwrap"${v.railW ? ` style="grid-template-columns:1fr ${v.railW}px"` : ''}><div class="rm">${v.r()}</div><aside class="rail${v.tightRail ? ' tr' : ''}">${v.rail()}</aside></div>` : v.r()}</div></div>`;
 }
 function rHome() {
   return header() + `
@@ -614,12 +632,11 @@ function rHome() {
     <span class="tx"><span class="p">${t.label.replace(/ Temporary Dirt-Blocking Film| Adhesive 15/, m => m === ' Adhesive 15' ? ' 15' : '').replace('Spray 15', 'Spray&nbsp;15')}</span><h3>${t.head.replace(/(\b\w{1,6}-\w{1,6}\b)/g, '<span style="white-space:nowrap">$1</span>')}</h3><span class="go"><b>${(t.cta || 'See how').replace(/ (\S+)$/, '&nbsp;$1')}&nbsp;→</b></span></span><p class="src">Headline: GAF feedback</p></button>`).join('')}</div>`;
 }
 function rDocs() {
-  const n = S.docs.length;
-  return header('docs') + `<div class="docs"><div class="l"><p class="label">Take it with you</p><h1 class="state" style="margin-top:12px">Tap what you want. Scan once.</h1>
+  const d = DOCS[S.docs[0]];
+  return header('docs') + `<div class="docs"><div class="l"><p class="label">Take it with you</p><h1 class="state" style="margin-top:12px">Tap a document. Scan its code.</h1>
     <div class="dl">${DOCS.map(([k, t], i) => `<button data-doc="${i}" class="${S.docs.includes(i) ? 'on' : ''}"><i>${S.docs.includes(i) ? '✓' : ''}</i><span><b>${t}</b><small>${k}</small></span></button>`).join('')}</div></div>
-    <div class="r"><p style="font-size:var(--h2);font-weight:700;line-height:1.15">${n ? n + (n === 1 ? ' item' : ' items') + ' ready' : 'Pick what to take'}</p><img src="${QR}" alt="QR code" style="opacity:${n ? 1 : .2}">
-    <p style="font-size:var(--m);line-height:1.45;color:var(--gray)">Scan with your phone camera. Everything you picked opens on one page, with a way to reach your GAF rep.</p>
-    <p class="src">QR points to gaf.com for now; the landing page is still to build</p></div></div>`;
+    <div class="r"><p style="font-size:var(--h2);font-weight:700;line-height:1.15">${d ? d[1].replace('Self-Adhered', '<span style="white-space:nowrap">Self-Adhered</span>') : 'Pick a document'}</p>${d ? `<img src="${d[3]}" alt="QR code for ${d[1]}">` : '<div class="noqr"></div>'}
+    <p style="font-size:var(--m);line-height:1.45;color:var(--gray)">${d ? `Scan with your phone camera to open this ${d[0].toLowerCase()}.` : 'Its QR code will appear here.'}</p></div></div>`;
 }
 function rMap() {
   return header('map') + `<div class="topic"><div class="lcol fade"><h1 class="state" style="margin-top:0">EverGuard® TPO Manufacturing Locations</h1>
@@ -634,7 +651,7 @@ const PLOGO = {
   qs15:    { src: 'img/loop-logo-qs.png',      w: 721, h: 99,  t: 101, alt: 'GAF EverGuard TPO Quick Spray Adhesive' },
 };
 function rAttract() {
-  return `<div class="l"><img class="logo" src="img/everguard-tpo-reverse.svg" alt="GAF EverGuard TPO Single-Ply Roofing Systems">${LOOP.map(c => PLOGO[c.id] ? `<img class="pl" data-id="${c.id}" src="${PLOGO[c.id].src}" alt="${PLOGO[c.id].alt}" style="width:${PLOGO[c.id].w}px;height:${PLOGO[c.id].h}px;top:${PLOGO[c.id].t}px">` : '').join('')}<h1 class="q"></h1><p class="a"></p>
+  return `<div class="l"><img class="logo" src="img/everguard-tpo-reverse.svg" alt="GAF EverGuard TPO Single-Ply Roofing Systems">${LOOP.map(c => PLOGO[c.id] ? `<img class="pl" data-id="${c.id}" src="${PLOGO[c.id].src}" alt="${PLOGO[c.id].alt}" style="width:${PLOGO[c.id].w}px;height:${PLOGO[c.id].h}px;top:${PLOGO[c.id].t}px">` : '').join('')}<h1 class="q"></h1><p class="a"></p><p class="fn"></p>
     <div class="foot"><span class="touch"><i></i>Touch to start</span><span class="ticks">${LOOP.map(() => '<span><b></b></span>').join('')}</span></div></div>
     <div class="r">${LOOP.map((c, i) => `<div class="m" data-i="${i}">${c.m}${c.badge ? `<span class="badge src">${c.badge}</span>` : ''}</div>`).join('')}</div>`;
 }
@@ -668,6 +685,7 @@ function loopStep(i) {
   A.querySelectorAll('.ghost').forEach(x => x.remove());
   const words = (el, t) => { el.classList.remove('in'); el.innerHTML = t.split(' ').map((w, k) => `<span style="transition-delay:${k * 60}ms">${w}</span>`).join(' '); };
   const q = A.querySelector('.q'), a = A.querySelector('.a'); q.style.display = ''; q.parentNode.classList.remove('aonly'); words(q, c.q); words(a, c.a);
+  const fn = A.querySelector('.fn'); fn.classList.remove('on'); fn.textContent = c.fn || '';
   supReg(q); supReg(a);
   // start the question as large as the rail allows, then shrink it to 60px to make room for the answer
   q.style.transition = 'none'; q.style.fontSize = bigSize(q) + 'px'; void A.offsetWidth; q.style.transition = '';
@@ -678,13 +696,13 @@ function loopStep(i) {
   lt.push(setTimeout(() => dropQ(q), 4100));   // client, Nov 30: answer screens show the answer only
   A.querySelectorAll('.r .m').forEach((m, k) => { m.classList.toggle('on', k === i); const v = m.querySelector('video'); if (v) k === i ? (v.currentTime = 0, v.play().catch(() => {})) : v.pause(); const im = m.querySelector('img.kb'); if (im && k === i) { im.style.animation = 'none'; void im.offsetWidth; im.style.animation = ''; } });
   [...A.querySelectorAll('.ticks span')].forEach((s, k) => { s.classList.remove('cur'); s.classList.toggle('done', k < i); }); void A.offsetWidth; A.querySelectorAll('.ticks span')[i].classList.add('cur');
-  lt.push(setTimeout(() => a.classList.add('in'), 5200));
+  lt.push(setTimeout(() => { a.classList.add('in'); if (c.fn) fn.classList.add('on'); }, 5200));
   lt.push(setTimeout(() => { li = (i + 1) % LOOP.length; li === 0 ? endLoop() : loopStep(li); }, CFG.secs * 1000));
 }
 function endLoop() {
   lt.forEach(clearTimeout); lt = [];
   const A = $('#attract'), lg = A.querySelector('.logo');
-  A.classList.add('outro'); A.querySelectorAll('.pl').forEach(x => x.classList.remove('on', 'out'));
+  A.classList.add('outro'); A.querySelector('.fn').classList.remove('on'); A.querySelectorAll('.pl').forEach(x => x.classList.remove('on', 'out'));
   lt.push(setTimeout(() => { lg.classList.add('nt'); A.classList.remove('outro'); A.classList.add('intro'); void lg.offsetWidth; lg.classList.remove('nt'); startLoop(true); }, 1250));
 }
 function startLoop(fromEnd) {
@@ -726,7 +744,7 @@ const REASONS = ['Product questions', 'Pricing and availability', 'Specs and det
 const KEYS = [['1','2','3','4','5','6','7','8','9','0'],['q','w','e','r','t','y','u','i','o','p'],['a','s','d','f','g','h','j','k','l','@'],['z','x','c','v','b','n','m','.','-','_']];
 const T = { email: '', why: [] };
 function openBrochure(id) {
-  const t = BYID[id || (curTopic && curTopic.id)] || BYID.recover, b = t.brochure;
+  const t = BYID[id || (curTopic && curTopic.id)] || BYID.recover, vw = t.views.find(x => x.id === S.view[t.id]) || t.views[0], b = vw.brochure || t.brochure;
   MODAL = 'brochure';
   const body = b.url ? `<img src="${b.qr}" alt="QR code for the ${b.title}" style="width:300px;height:300px;flex:none;border:1px solid var(--line)">
     <div><p style="font-size:var(--l);line-height:1.45">Scan with your phone camera to open the brochure as a PDF.</p>
@@ -800,7 +818,7 @@ document.addEventListener('click', e => {
   const v = e.target.closest('[data-view]'); if (v) { S.view[curTopic.id] = v.dataset.view; rerender(); return; }
   const lbi = e.target.closest('[data-lbi]'); if (lbi) { LBI = +lbi.dataset.lbi; lbShow(); return; }
   const l = e.target.closest('[data-lb]'); if (l) { lightbox(l.dataset.lb, lbSet(l)); return; }
-  const d = e.target.closest('[data-doc]'); if (d) { const i = +d.dataset.doc; S.docs = S.docs.includes(i) ? S.docs.filter(x => x !== i) : S.docs.concat(i); rerender(); return; }
+  const d = e.target.closest('[data-doc]'); if (d) { const i = +d.dataset.doc; S.docs = S.docs.includes(i) ? [] : [i]; rerender(); return; }
   const a = e.target.closest('[data-act]'); if (!a) { if (e.target.id === 'modal') $('#modal').classList.remove('on'); return; }
   if (a.dataset.act === 'talk') openTalk();
   if (a.dataset.act === 'brochure') openBrochure(a.dataset.t);
@@ -808,7 +826,7 @@ document.addEventListener('click', e => {
   if (a.dataset.act === 'lb-prev') { lbGo(-1); return; }
   if (a.dataset.act === 'lb-next') { lbGo(1); return; }
   if (a.dataset.act === 'lb-close') closeLb();
-  if (a.dataset.act === 'take') { S.docs = [...new Set(S.docs.concat(BYID[a.dataset.t].docs))]; go('docs'); }
+  if (a.dataset.act === 'take') { S.docs = BYID[a.dataset.t].docs.slice(0, 1); go('docs'); }
 });
 $('#review').addEventListener('click', e => e.stopPropagation());
 document.querySelectorAll('#review [data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
